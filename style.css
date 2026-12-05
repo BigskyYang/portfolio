@@ -145,6 +145,11 @@ blockquote cite { display: block; font-size: 13px; font-weight: 400; color: var(
 /* about */
 .about { padding: 72px 0; }
 .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
+.me .photo { width: 168px; height: auto; margin: 22px 0 12px; border: 1px solid var(--line); filter: grayscale(.15); }
+.me-name { font-weight: 700; margin: 0; }
+.me-mail { margin: 0; font-size: 14px; }
+.me-mail a { text-decoration: none; }
+.cv dd .muted { display: block; font-size: 14px; }
 .cv h3 { font-size: 13px; color: var(--sub); letter-spacing: .04em; margin: 0 0 8px; font-weight: 600; }
 .cv dl { display: grid; grid-template-columns: 150px 1fr; margin: 0 0 30px; border-top: 1px solid var(--line); }
 .cv dt, .cv dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -172,4 +177,6 @@ blockquote cite { display: block; font-size: 13px; font-weight: 400; color: var(
   .ledger tr:last-child { border-bottom: 2px solid var(--line-strong); }
   .ledger td, .ledger tr:last-child td { border: 0; padding: 2px 0; width: auto; }
   .lead { font-size: 16px; }
+  .cv dl { grid-template-columns: 96px 1fr; }
+  .cv dt { font-size: 13px; }
 }
