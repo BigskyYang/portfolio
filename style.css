@@ -146,7 +146,7 @@ blockquote cite { display: block; font-size: 13px; font-weight: 400; color: var(
 .about { padding: 72px 0; }
 .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
 .cv h3 { font-size: 13px; color: var(--sub); letter-spacing: .04em; margin: 0 0 8px; font-weight: 600; }
-.cv dl { display: grid; grid-template-columns: 110px 1fr; margin: 0 0 30px; border-top: 1px solid var(--line); }
+.cv dl { display: grid; grid-template-columns: 150px 1fr; margin: 0 0 30px; border-top: 1px solid var(--line); }
 .cv dt, .cv dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .cv dt { color: var(--sub); font-size: 14px; }
 
