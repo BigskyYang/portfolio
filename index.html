@@ -36,49 +36,50 @@
   <p class="kicker">데이터 · AI 개발 / AX</p>
   <h1>숫자가 맞는지부터 봅니다.</h1>
   <p class="lead">
-    세무학을 전공하고 개발을 배웠습니다. 올해 9월부터 구청 정책 담당자, 마을 협동조합 사무국,
-    공연장 주차 운영자, 은행 영업점이 쓸 도구를 만들었습니다. AI가 낸 결과는 원래 데이터와 맞춰 본 다음에 내보냅니다.
+    세무학을 전공하고 SSAFY에서 개발을 배웠습니다. 올해 9월부터 구청 정책 담당자, 공연장 주차 운영자,
+    은행 영업점, 마을 협동조합 사무국이 쓸 도구를 만들었습니다. AI가 낸 결과는 원래 데이터와 맞춰 본 다음에 내보냅니다.
   </p>
   <div class="cta">
-    <a class="btn" href="https://github.com/BigskyYang">GitHub</a>
+    <a class="btn" href="#projects">프로젝트 보기</a>
+    <a class="btn ghost" href="https://github.com/BigskyYang">GitHub</a>
     <a class="btn ghost" href="portfolio.pdf">PDF로 보기</a>
     <a class="btn ghost" href="mailto:bigskyyang@gmail.com">bigskyyang@gmail.com</a>
   </div>
 
-  <div class="ledger" aria-label="프로젝트별 대조 기록">
+  <div class="ledger">
     <div class="ledger-head">
       <span>대조 기록</span>
       <span class="muted">무엇을 무엇과 맞춰 봤는지</span>
     </div>
-    <table>
+    <table aria-label="프로젝트별 대조 기록">
       <thead>
-        <tr><th>프로젝트</th><th>확인한 것</th><th>결과</th></tr>
+        <tr><th scope="col">프로젝트</th><th scope="col">확인한 것</th><th scope="col">결과</th></tr>
       </thead>
       <tbody>
-        <tr>
-          <td><a href="#olflow">OLFLOW</a></td>
-          <td>입출차 기록 중 8·9·12월 파일의 행 수가 엑셀 행 한도(65,536행)에 걸려 있던 것</td>
-          <td><b>잘린 자료로 보고 해당 월을 분석에서 제외</b></td>
-        </tr>
         <tr>
           <td><a href="#jeongcheck">정Check</a></td>
           <td>기관마다 다른 좌표계 5종과 SGIS의 소값 마스킹</td>
           <td><b>EPSG:5179로 통일, 빈칸은 0이 아닌 결측으로 유지</b></td>
         </tr>
         <tr>
-          <td><a href="#chaeum">채움</a></td>
-          <td>AI가 쓴 보고서 초안의 횟수·인원</td>
-          <td><b>집계 값과 37개 중 37개 일치</b></td>
+          <td><a href="#olflow">OLFLOW</a></td>
+          <td>입출차 기록 중 8·9·12월만 건수가 65,534건 안팎으로, 엑셀 행 한도(65,536행)에 붙어 있던 것</td>
+          <td><b>원천에서 잘린 것으로 보고 절대 수치 분석은 3~7월로 한정</b></td>
         </tr>
         <tr>
           <td><a href="#nbti">NBTI</a></td>
           <td>브라우저에서 다시 계산한 유형 배정과 확률</td>
-          <td><b>파이썬 분석과 군집 100% 일치, 확률 차이 1e-8 미만</b></td>
+          <td><b>유형 배정은 파이썬과 100% 일치, 예시 응답 60명의 확률 차이 1e-8 미만</b></td>
         </tr>
         <tr>
           <td><a href="#oneteam">원팀</a></td>
           <td>법인 고객 패널에서 기록이 없는 달</td>
           <td><b>이탈로 세지 않고 결측으로 둔 채 원인을 따로 검증</b></td>
+        </tr>
+        <tr>
+          <td><a href="#chaeum">채움</a></td>
+          <td>시제품이 만든 보고서 초안 3종의 횟수·인원</td>
+          <td><b>사업·날짜별 집계 값과 37개 중 37개 일치</b></td>
         </tr>
       </tbody>
     </table>
@@ -102,9 +103,9 @@
       </p>
       <h4>제가 맡은 일</h4>
       <ul>
-        <li>SGIS 500m 격자 8,692개에 상가·음식점 인허가 점 자료 215,453건을 붙이는 데이터 파이프라인</li>
-        <li>상권 4축 8유형 분류와 캐시백 0/3/5%p 배분. 처음 만든 경쟁 압력 지표가 수요 지표와 분모를 공유해 상관계수가 0.87이 나와서, 분모를 인구+종사자로 바꿨습니다.</li>
-        <li>React·Leaflet 웹 화면과, AI 서버와 화면 사이에 주고받을 데이터 형식 정의</li>
+        <li>데이터 파이프라인. 상가·인허가 점 자료 215,453건 중 좌표가 있고 격자 안에 드는 211,474건을 SGIS 500m 격자 8,692개에 결합했습니다.</li>
+        <li>상권을 4개 축으로 8개 유형으로 나누고 캐시백을 0/3/5%p로 배분했습니다. 처음 만든 경쟁 압력 지표가 수요 지표와 분모가 같아 상관계수가 0.87이 나왔고, 분모를 인구와 종사자 수의 합으로 바꿨습니다.</li>
+        <li>React·Leaflet 웹 화면 전부. AI 서버 담당 팀원과 계획·결과 JSON과 SSE 이벤트 형식을 먼저 정했고, 화면 쪽 수신 코드와 mock·replay·live 전환을 만들었습니다. Claude 호출과 서버 도구는 팀원이 맡았습니다.</li>
       </ul>
       <p class="links">
         <a href="https://youtu.be/qsHHuV-lYqg">시연 영상</a>
@@ -112,52 +113,16 @@
       </p>
       <p class="stack">Python, pandas, GeoPandas, React 19, Vite, Leaflet, Recharts, Node.js, Claude API</p>
     </div>
-    <figure class="proj-media">
-      <img src="assets/jc-plan.webp" alt="정Check 분석 계획서 화면" loading="lazy" width="1400" height="875">
-      <figcaption>AI가 먼저 내는 분석 계획서. 데이터별 적합도와 한계, 대체안을 보여 주고 승인을 받습니다.</figcaption>
-      <img src="assets/jc-map.webp" alt="정Check 격자 지도 화면" loading="lazy" width="1400" height="875">
-      <figcaption>500m 격자별 추가 캐시백 구간</figcaption>
-    </figure>
-  </article>
-
-  <!-- 채움 -->
-  <article id="chaeum" class="proj wrap">
-    <div class="proj-text">
-      <p class="meta">2026.11 · 3인 팀, 총괄 · 대구 로컬 AI 그라운드 출품</p>
-      <h3>채움</h3>
-      <p class="one">
-        도시재생 거점시설을 운영하는 마을 협동조합을 위한 AI 서류비서입니다. 활동이 끝나면 AI가 먼저 묻고,
-        휴대폰으로 짧게 답한 기록이 쌓이면 구청, 문화재단, 경영공시처럼 기관마다 다른 서식의 초안을 만듭니다.
-      </p>
-      <blockquote>
-        "인력이 너무 없거든요."
-        <cite>대구창의도시재생위크 현장에서 만난 협동조합 국장 (2026.11.20)</cite>
-      </blockquote>
-      <h4>제가 맡은 일</h4>
-      <ul>
-        <li>기획과 총괄. 대구 마을관리 사회적협동조합 14곳의 경영공시를 모아 보니 5곳은 직원이 한 명도 없었습니다.</li>
-        <li>실제 보고 서식 5종을 칸 단위로 나눠, 약 3분의 2는 평소 기록만으로 채울 수 있다는 것을 확인</li>
-        <li>React·TypeScript 화면 시제품과 자료 수집·분석 스크립트</li>
-      </ul>
-      <h4>결과</h4>
-      <ul>
-        <li>초안 3종의 횟수·인원 37개가 모두 집계와 일치. 기록에 없는 23곳은 지어내지 않고 '확인 필요'로 남김</li>
-        <li>자유 문장 응답 30건(사투리 9건 포함)에서 활동·날짜·인원을 모두 맞게 읽음</li>
-      </ul>
-      <p class="links">
-        <a href="demo/chaeum.html">시제품 눌러 보기</a>
-        <a href="https://github.com/BigskyYang/chaeum-daegu">GitHub</a>
-      </p>
-      <p class="stack">React 19, TypeScript, Vite, Vitest, Python, pandas, Kakao Map API, SGIS API, Claude</p>
+    <div class="proj-media">
+      <figure class="screen">
+        <a href="assets/jc-plan.webp" target="_blank" rel="noopener"><img src="assets/jc-plan.webp" alt="정Check 분석 계획서 화면" loading="lazy" width="1400" height="875"></a>
+        <figcaption>AI가 먼저 내는 분석 계획서. 데이터별 적합도와 한계, 대체안을 보여 주고 승인을 받습니다.</figcaption>
+      </figure>
+      <figure class="screen">
+        <a href="assets/jc-map.webp" target="_blank" rel="noopener"><img src="assets/jc-map.webp" alt="정Check 격자 지도 화면" loading="lazy" width="1400" height="875"></a>
+        <figcaption>500m 격자별 추가 캐시백 구간</figcaption>
+      </figure>
     </div>
-    <figure class="proj-media">
-      <img src="assets/ch-main.webp" alt="채움 보고서 초안 확인 화면" loading="lazy" width="1400" height="933">
-      <figcaption>서식을 고르면 초안이 나오고, 담당자는 '확인 필요' 칸만 채웁니다.</figcaption>
-      <div class="phones">
-        <img src="assets/ch-m1.webp" alt="활동 후 먼저 묻는 모바일 화면" loading="lazy" width="560" height="1212">
-        <img src="assets/ch-m3.webp" alt="사업별 집계 모바일 화면" loading="lazy" width="560" height="1212">
-      </div>
-    </figure>
   </article>
 
   <!-- OLFLOW -->
@@ -171,9 +136,9 @@
       </p>
       <h4>제가 한 일 (혼자 진행)</h4>
       <ul>
-        <li>2025년 입출차 기록 949,180건 정제. 8·9·12월 파일이 엑셀 행 한도에서 잘린 것을 찾아 분석에서 뺐습니다.</li>
-        <li>장소별 평균 곡선에 관객 규모를 곱한 기준선이 표본 외 검증에서 MAPE 22.1%, LightGBM이 27.8%였습니다. 복잡한 모델이 낫다는 근거가 없어 기준선을 서비스에 썼습니다.</li>
-        <li>출발 분산 모의실험: 가장 붐비는 30분의 차량 20%가 30분 늦게 나가면 최대 출차량이 평균 7.6% 줄어듭니다.</li>
+        <li>2025년 입출차 기록 949,180건 정제. 8·9·12월 자료가 엑셀 행 한도 바로 아래에서 끊겨 있어 원천 잘림으로 보고, 절대 수치 분석은 3~7월로 한정했습니다.</li>
+        <li>3~6월 공연 47개 묶음으로 만들고 7월 12개 묶음으로 검증했습니다. 피크 15분 출차량 오차(MAPE)는 장소별 평균 곡선에 관객 규모를 곱한 기준선이 22.1%, LightGBM이 27.8%였습니다. LightGBM이 낫다는 근거가 없어 기준선을 서비스에 썼습니다.</li>
+        <li>출발 분산 모의실험. 가장 붐비는 30분 구간의 공연 차량 20%가 30분 늦게 나간다고 두면, 피크 15분 출차량이 평균 7.6% 줄었습니다.</li>
         <li>Next.js 화면 3종. 운영자가 안내를 승인·취소하고, 비상 시에는 모든 화면을 "안내 요원의 지시에 따라 주세요"로 바꿉니다.</li>
       </ul>
       <p class="links">
@@ -182,12 +147,16 @@
       </p>
       <p class="stack">Python, pandas, LightGBM, Next.js, TypeScript, Leaflet, Recharts, 공공데이터 API(KOPIS, 기상청, 서울시)</p>
     </div>
-    <figure class="proj-media">
-      <img src="assets/ol-signage.webp" alt="OLFLOW 로비 안내 화면" loading="lazy" width="1400" height="788">
-      <figcaption>로비 안내 화면. 출구별 예상 대기와 권장 출발 시각을 보여 줍니다.</figcaption>
-      <img src="assets/ol-admin.webp" alt="OLFLOW 운영 화면" loading="lazy" width="1400" height="875">
-      <figcaption>운영 화면. 화면별 안내 출구 승인과 비상 모드</figcaption>
-    </figure>
+    <div class="proj-media">
+      <figure class="screen">
+        <a href="assets/ol-signage.webp" target="_blank" rel="noopener"><img src="assets/ol-signage.webp" alt="OLFLOW 로비 안내 화면" loading="lazy" width="1400" height="788"></a>
+        <figcaption>로비 안내 화면. 출구별 예상 대기 시간과 권장 출발 시각을 보여 줍니다.</figcaption>
+      </figure>
+      <figure class="screen">
+        <a href="assets/ol-admin.webp" target="_blank" rel="noopener"><img src="assets/ol-admin.webp" alt="OLFLOW 운영 화면" loading="lazy" width="1400" height="875"></a>
+        <figcaption>운영 화면. 화면마다 안내할 출구를 승인하고, 비상 모드로 바꿀 수 있습니다.</figcaption>
+      </figure>
+    </div>
   </article>
 
   <!-- NBTI -->
@@ -202,13 +171,13 @@
       <h4>제가 맡은 일</h4>
       <ul>
         <li>팀장으로 기획과 일정 관리</li>
-        <li>군집 결과 검증. 7유형안과 12유형안을 비교하고, 단순 규칙으로 나눈 대조군보다 나은지 확인했습니다.</li>
-        <li>웹 서비스 설계·구현·배포. 서버 없이 휴대폰 안에서 계산하도록 모델을 옮겼고, 파이썬 결과와 군집 100%, 확률 차이 1e-8 미만으로 맞췄습니다.</li>
+        <li>군집 결과 검증. 더 안정적인 7유형 비교안을 따로 만들어 팀원의 12유형안과 맞대 봤습니다. 영양 설명력은 비슷했고 7유형은 흡연·음주가 유형을 좌우해, 운동·좌식·스트레스를 담는 12유형을 택했습니다.</li>
+        <li>웹 서비스 설계·구현·배포. 서버 없이 휴대폰 안에서 계산하도록 모델을 옮겼습니다. 유형 배정은 파이썬 결과와 100% 같았고, 예시 응답 60명의 확률 차이는 1e-8 미만이었습니다.</li>
       </ul>
-      <h4>결과</h4>
+      <h4>팀 결과</h4>
       <ul>
-        <li>12개 생활습관 유형. 유형을 더하면 성별·나이만 쓸 때보다 15개 중 13개 영양소에서 예측이 좋아짐 (2024년 자료로 검증)</li>
-        <li>식약처 건강기능식품 신고 19,165개를 9단계 규칙으로 걸러 2,227개만 안내</li>
+        <li>2022~23년 자료로 만들고 2024년 자료로 검증한 결과, 생활습관 유형을 함께 쓴 모델이 성별·나이만 쓴 모델보다 15개 중 13개 영양소에서 AUC가 유의하게 높았습니다 (+0.014~0.040).</li>
+        <li>식약처 건강기능식품 신고 19,165개를 9단계 규칙으로 걸러 2,227개만 안내합니다.</li>
       </ul>
       <p class="links">
         <a href="https://matchum.vercel.app">서비스 열기</a>
@@ -217,12 +186,12 @@
       <p class="stack">Python, pandas, scikit-learn, React, Tailwind CSS, Vitest, Vercel</p>
     </div>
     <figure class="proj-media phones-only">
-      <div class="phones three">
+      <div class="phones three" tabindex="0" role="region" aria-label="NBTI 화면 모음">
         <img src="assets/mt-survey.webp" alt="생활습관 설문 화면" loading="lazy" width="560" height="1212">
         <img src="assets/mt-type.webp" alt="유형 결과 화면" loading="lazy" width="560" height="1212">
         <img src="assets/mt-personal.webp" alt="개인 결과 화면" loading="lazy" width="560" height="1212">
       </div>
-      <figcaption>설문, 유형 결과, 개인 결과 화면 (예시 응답으로 캡처)</figcaption>
+      <figcaption>설문, 유형 결과, 개인 결과 화면 (예시 응답으로 캡처). 좁은 화면에서는 옆으로 넘겨 볼 수 있습니다.</figcaption>
     </figure>
   </article>
 
@@ -232,15 +201,15 @@
       <p class="meta">2026.09 – 10 · 5인 팀, 분석 기획 · iM Digital Banker Academy · 은행 제공 반출 제한 자료</p>
       <h3>원팀: 법인 고객 관계 약화 조기 탐지</h3>
       <p class="one">
-        법인 고객은 계좌를 닫지 않고 그냥 쓰지 않는 방식으로 떠납니다. 계좌 해지 기준으로는 관계가 식어 가는 과정을 놓치기 때문에,
-        이탈을 "작년 같은 시기보다 거래가 크게 줄어든 상태"로 다시 정의하고 대응 절차까지 설계했습니다.
+        법인 고객은 계좌를 해지하지 않은 채 거래를 줄이는 경우가 많아, 해지 여부만 보면 거래가 줄어드는 과정을 놓칩니다.
+        이탈을 "작년 같은 시기보다 거래가 크게 줄어든 상태"로 다시 정의하고, 영업점이 상담에서 원인을 확인하는 대응 절차까지 설계했습니다.
       </p>
       <div class="two-col">
         <div>
           <h4>제가 맡은 일</h4>
           <ul>
             <li>36개월 법인×월 패널의 구조 파악부터 신호 정의, 임계값 검증, 대응 설계까지 16단계 분석 스크립트</li>
-            <li>해지 기준 이탈이 법인에 맞는지 먼저 판단(go / no-go)하고, 감소 신호가 계절 효과에 오염됐는지 따로 검증</li>
+            <li>계좌 해지를 법인 이탈 기준으로 써도 되는지부터 판단했고, 거래 감소가 계절 때문인지 따로 검증했습니다.</li>
           </ul>
         </div>
         <div>
@@ -259,6 +228,49 @@
       <p class="stack">Python, pandas, NumPy, matplotlib</p>
     </div>
   </article>
+
+  <!-- 채움 -->
+  <article id="chaeum" class="proj wrap">
+    <div class="proj-text">
+      <p class="meta">2026.11 · 3인 팀, 총괄 · 대구 로컬 AI 그라운드 출품</p>
+      <h3>채움</h3>
+      <p class="one">
+        도시재생 거점시설을 운영하는 마을 협동조합을 위한 AI 서류비서 기획입니다. 활동이 끝나면 휴대폰으로 짧게 답하고,
+        쌓인 기록으로 구청·문화재단 실적 보고서와 경영공시 초안을 만드는 흐름을 시제품으로 만들었습니다.
+        화면 시제품은 정해 둔 규칙으로 움직이고, AI의 응답 읽기와 초안 작성은 따로 시험했습니다.
+      </p>
+      <blockquote>
+        "인력이 너무 없거든요."
+        <cite>대구창의도시재생위크 현장에서 만난 협동조합 국장 (2026.11.20)</cite>
+      </blockquote>
+      <h4>제가 맡은 일</h4>
+      <ul>
+        <li>기획과 총괄. 팀원이 모은 2025년 경영공시로는 대구 마을관리 사회적협동조합 14곳 중 5곳이 직원 0명이었습니다.</li>
+        <li>실제 보고 서식 5종을 칸 단위로 나눠, 활동 기록으로 채울 칸과 한 번만 등록하면 되는 기본정보 칸을 구분했습니다.</li>
+        <li>React·TypeScript 화면 시제품과 자료 수집·분석 스크립트</li>
+      </ul>
+      <h4>결과</h4>
+      <ul>
+        <li>시제품 초안 3종에 나온 횟수·인원 37개가 사업·날짜별 집계와 모두 같았습니다. 이 대조는 테스트 코드로 고정했습니다.</li>
+        <li>AI가 새로 만든 응답 40건으로 읽기 시험을 했습니다. 규칙으로 답이 정해지는 30건은 사투리 9건을 포함해 모두 맞았고, 나머지 10건 중 3건은 열리지 않은 활동을 '진행'으로 적었습니다. 실제 담당자 응답으로는 아직 시험하지 않았습니다.</li>
+      </ul>
+      <p class="links">
+        <a href="demo/chaeum.html">시제품 눌러 보기</a>
+        <a href="https://github.com/BigskyYang/chaeum-daegu">GitHub</a>
+      </p>
+      <p class="stack">React 19, TypeScript, Vite, Vitest, Python, pandas, Kakao Map API, SGIS API, Claude</p>
+    </div>
+    <div class="proj-media">
+      <figure class="screen">
+        <a href="assets/ch-main.webp" target="_blank" rel="noopener"><img src="assets/ch-main.webp" alt="채움 보고서 초안 확인 화면" loading="lazy" width="1400" height="933"></a>
+        <figcaption>서식을 고르면 초안이 나오고, 담당자는 '확인 필요' 칸을 채웁니다. 규칙으로 움직이는 흐름 시제품입니다.</figcaption>
+      </figure>
+      <div class="phones">
+        <img src="assets/ch-m1.webp" alt="활동 후 진행 내용을 묻는 모바일 화면" loading="lazy" width="560" height="1212">
+        <img src="assets/ch-m3.webp" alt="사업별 집계 모바일 화면" loading="lazy" width="560" height="1212">
+      </div>
+    </div>
+  </article>
 </section>
 
 <section id="how" class="how">
@@ -267,7 +279,7 @@
     <div class="how-grid">
       <div>
         <h3>더 복잡한 쪽을 고르려면 근거가 있어야 합니다</h3>
-        <p>OLFLOW에서 LightGBM을 버리고 평균 곡선 기준선을 쓴 것처럼, 성능 차이가 검증되지 않으면 설명하기 쉬운 쪽을 고릅니다. NBTI에서도 단순 규칙 대조군을 먼저 세워 두고 군집이 그보다 나은지 확인했습니다.</p>
+        <p>OLFLOW에서 LightGBM을 버리고 평균 곡선 기준선을 쓴 것처럼, 성능 차이가 검증되지 않으면 설명하기 쉬운 쪽을 고릅니다. NBTI에서도 단순 규칙 대조군을 먼저 세웠고, 영양 예측력이 비슷하게 나와 군집은 생활습관을 설명하는 데만 썼습니다.</p>
       </div>
       <div>
         <h3>AI에게는 계산을 맡기지 않습니다</h3>
@@ -275,7 +287,7 @@
       </div>
       <div>
         <h3>AI 도구와 함께 일하는 규칙을 먼저 씁니다</h3>
-        <p>저장소마다 사람과 AI 코딩 도구가 같이 지킬 규칙(원본 자료는 읽기만, 인증키는 저장소 밖, 결정은 문서로)을 정해 두고 시작합니다. OLFLOW는 이 방식으로 혼자 수집, 분석, 화면, 기획서까지 마쳤습니다.</p>
+        <p>저장소마다 사람과 AI 코딩 도구가 같이 지킬 규칙을 먼저 적습니다. 원본 자료는 고치지 않고, 인증 키는 저장소 밖에 두고, 정한 내용은 문서로 남깁니다. OLFLOW는 이 규칙으로 혼자 데이터를 모아 분석하고 화면과 기획서까지 만들었습니다.</p>
       </div>
     </div>
   </div>
