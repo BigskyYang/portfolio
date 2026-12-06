@@ -35,20 +35,24 @@ LEGACY_IDS = {"olflow": "olflow", "jeongcheck": "jeongcheck", "chaeum": "chaeum"
 
 def load():
     site = yaml.safe_load((SRC / "content" / "site.yaml").read_text(encoding="utf-8"))
+    site.setdefault("tools", None)
     projects = yaml.safe_load((SRC / "content" / "projects.yaml").read_text(encoding="utf-8"))
     for p in projects:
         for k, v in {"wide": False, "alias": None, "card_one": None, "links": [], "thumb": None,
-                     "thumb_mode": "cover", "thumb_flow": [], "featured": None, "print_compact": False, "source": None}.items():
+                     "thumb_mode": "cover", "thumb_flow": [], "featured": None, "print_compact": False, "source": None,
+                     "print_thumb": False, "thumb_alt": None, "print_shot": None}.items():
             p.setdefault(k, v)
         for s in p["sections"]:
             s.setdefault("kind", None)
             s.setdefault("note", None)
             s.setdefault("print_skip", False)
+            s.setdefault("intro", None)
             for g in s.get("shots", []):
                 g.setdefault("full", False)
     for p in projects:
         alts = [g["alt"] for s in p["sections"] for g in s.get("shots", []) if g["src"] == p["thumb"]]
-        p["thumb_alt"] = alts[0] if alts else p["name"] + " 화면"
+        if not p["thumb_alt"]:
+            p["thumb_alt"] = alts[0] if alts else p["name"] + " 화면"
     for a in site["activities"]:
         a.setdefault("link", None)
     for a in site["awards"] + site["certs"]:
@@ -112,20 +116,36 @@ def build_pdf():
     def absu(u):
         return site["url"] + u if u.startswith("/") else u
 
-    html = env.get_template("print.html.j2").render(
-        site=site, projects=projects, featured=featured, others=others,
-        base=ROOT.as_uri() + "/", abs=absu)
-    tmp = pathlib.Path(tempfile.mkdtemp(prefix="pf-print-"))
-    page = tmp / "print.html"
-    page.write_text(html, encoding="utf-8")
-    pdf = ROOT / "portfolio.pdf"
-    prof = tempfile.mkdtemp(prefix="edge-pdf-")
-    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                    "--virtual-time-budget=10000", f"--user-data-dir={prof}",
-                    f"--print-to-pdf={pdf}", page.as_uri()], check=True, capture_output=True)
-    shutil.rmtree(tmp, ignore_errors=True)
-    # Edge는 원본 해상도로 이미지를 넣으므로 150dpi로 다시 압축 (텍스트 레이어는 그대로)
     import pymupdf
+    pdf = ROOT / "portfolio.pdf"
+
+    def render(pages):
+        html = env.get_template("print.html.j2").render(
+            site=site, projects=projects, featured=featured, others=others,
+            base=ROOT.as_uri() + "/", abs=absu, pages=pages)
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="pf-print-"))
+        page = tmp / "print.html"
+        page.write_text(html, encoding="utf-8")
+        prof = tempfile.mkdtemp(prefix="edge-pdf-")
+        subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                        "--virtual-time-budget=10000", f"--user-data-dir={prof}",
+                        f"--print-to-pdf={pdf}", page.as_uri()], check=True, capture_output=True)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 1쪽 안내의 쪽 번호: 한 번 찍어 각 페이지 머리말로 시작 쪽을 찾은 뒤 다시 찍는다
+    render({})
+    found = {}
+    with pymupdf.open(pdf) as d:
+        for i, pg in enumerate(d):
+            head = pg.get_text()[:200]
+            for k, p in enumerate(featured, 1):
+                if f"대표 프로젝트 {k}" in head and p["slug"] not in found:
+                    found[p["slug"]] = i + 1
+            if "그 밖의 프로젝트" in head and "others" not in found:
+                found["others"] = i + 1
+    render(found)
+    print("PDF 쪽:", found)
+    # Edge는 원본 해상도로 이미지를 넣으므로 150dpi로 다시 압축 (텍스트 레이어는 그대로)
     doc = pymupdf.open(pdf)
     doc.rewrite_images(dpi_threshold=160, dpi_target=150, quality=80)
     doc.set_metadata({"title": f"{site['name']} 포트폴리오", "author": site["name"]})

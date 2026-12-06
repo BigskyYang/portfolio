@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>법인 고객 거래 위축 신호 분석 | 양대천 포트폴리오</title>
-<meta name="description" content="법인 고객은 계좌를 해지하지 않은 채 거래를 줄이는 경우가 많아, 해지 여부만 보면 거래가 줄어드는 과정을 놓칩니다. 거래 건수가 크게 줄어든 상태를 위축 신호로 정의하고, 영업점 상담 우선순위를 고르는 데 쓸 수 있는지 확인했습니다.">
+<meta name="description" content="은행이 제공한 법인 고객 거래 자료로 거래가 줄어드는 신호를 정의하고, 영업 현장에서 쓸 수 있는지 검토한 팀 과제입니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/oneteam/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="법인 고객 거래 위축 신호 분석 | 양대천 포트폴리오">
-<meta property="og:description" content="법인 고객은 계좌를 해지하지 않은 채 거래를 줄이는 경우가 많아, 해지 여부만 보면 거래가 줄어드는 과정을 놓칩니다. 거래 건수가 크게 줄어든 상태를 위축 신호로 정의하고, 영업점 상담 우선순위를 고르는 데 쓸 수 있는지 확인했습니다.">
+<meta property="og:description" content="은행이 제공한 법인 고객 거래 자료로 거래가 줄어드는 신호를 정의하고, 영업 현장에서 쓸 수 있는지 검토한 팀 과제입니다.">
 <meta property="og:url" content="https://bigskyyang.vercel.app/projects/oneteam/">
 <meta property="og:image" content="https://bigskyyang.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061226">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061315">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -39,7 +39,7 @@
   <header class="phead">
     <p class="ctx">iM Digital Banker Academy 팀 프로젝트 · 은행 제공 반출 제한 자료</p>
     <h1>법인 고객 거래 위축 신호 분석 <span class="alias">원팀</span></h1>
-    <p class="one">법인 고객은 계좌를 해지하지 않은 채 거래를 줄이는 경우가 많아, 해지 여부만 보면 거래가 줄어드는 과정을 놓칩니다. 거래 건수가 크게 줄어든 상태를 위축 신호로 정의하고, 영업점 상담 우선순위를 고르는 데 쓸 수 있는지 확인했습니다.</p>
+    <p class="one">은행이 제공한 법인 고객 거래 자료로 거래가 줄어드는 신호를 정의하고, 영업 현장에서 쓸 수 있는지 검토한 팀 과제입니다.</p>
     <dl class="pmeta">
       <div><dt>기간</dt><dd>2026.09 – 10</dd></div>
       <div><dt>인원</dt><dd>5인 팀</dd></div>
@@ -52,7 +52,7 @@
 
 <div class="wrap pbody">
   <nav class="toc" aria-label="이 페이지 목차">
-    <a href="#role">맡은 일</a><a href="#conclusion">결론</a><a href="#data">제한 자료를 다룬 방식</a>
+    <a href="#role">맡은 일</a><a href="#data">공개 범위</a>
     <a href="#stack">기술</a>
   </nav>
   <div>
@@ -60,21 +60,14 @@
     <section class="psec" id="role">
       <h2>맡은 일</h2>
       
-        <ul><li>법인×월 패널의 구조를 파악하고, 계좌 해지를 법인 이탈 기준으로 써도 되는지부터 판단했습니다. 법인은 해지 없이 거래를 줄이는 경우가 많아 해지 기준을 쓰지 않았습니다.</li><li>처음에는 예금 입금액 변화로 신호를 만들었고, 최종 분석에서는 거래 건수 감소를 기준으로 위축 지표를 다시 설계했습니다. 기준값을 바꿔 가며 결과가 얼마나 달라지는지, 감소가 계절 때문인지 따로 확인했습니다.</li><li>기록이 비는 한 달을 이탈로 잘못 세지 않도록, 3개월 넘게 돌아오지 않는 경우만 이탈로 봤습니다.</li></ul>
-      
-    </section>
-    
-    <section class="psec" id="conclusion">
-      <h2>결론</h2>
-      
-        <ul><li>위축 신호는 원인이나 조기 경보가 아니라 거래 감소와 함께 나타나는 신호였습니다. 다만 거래가 이미 줄고 있는 법인을 해지 전에 빠르게 찾아낼 수 있어, 영업점이 먼저 상담할 고객을 고르는 선별 도구로 쓸 수 있다고 결론 냈습니다.</li></ul>
+        <ul><li>분석 기획과 거래 위축 지표 설계를 맡았습니다.</li></ul>
       
     </section>
     
     <section class="psec" id="data">
-      <h2>제한 자료를 다룬 방식</h2>
+      <h2>공개 범위</h2>
       
-        <ul><li>은행이 반출을 제한한 자료라 자료, 결과 수치, 화면은 공개하지 않습니다.</li><li>데이터 경로는 인자로만 받고, 개별 행을 출력하는 코드를 두지 않았습니다. 빈도가 낮은 범주는 재식별 위험이 있어 합쳤습니다.</li><li>원본과 같은 구조의 가상 패널로 끝까지 돌려 보는 자가검증 모드를 만들었습니다.</li></ul>
+        <ul><li>은행이 반출을 제한한 자료로 진행한 과제입니다. 과정의 공개 허용 범위를 확인하기 전까지 분석 방법과 결론, 수치, 화면, 저장소는 싣지 않습니다.</li></ul>
       
     </section>
     

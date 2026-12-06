@@ -18,11 +18,13 @@ img { display: block; max-width: 100%; }
 .page:last-child { break-after: auto; }
 .top { display: flex; justify-content: space-between; font-size: 8pt; color: var(--sub); border-bottom: 1px solid var(--line); padding-bottom: 5pt; margin-bottom: 14pt; }
 .kicker { color: var(--accent-ink); font-weight: 600; font-size: 10pt; margin-bottom: 6pt; }
-.cover { display: grid; grid-template-columns: 1fr 44mm; gap: 10mm; align-items: start; }
-.cover h1 { font-size: 24pt; margin-bottom: 8pt; }
-.cover .intro p { font-size: 10.5pt; margin-bottom: 6pt; }
-.cover img { width: 44mm; aspect-ratio: 3/4; object-fit: cover; border-radius: 4pt; }
-.facts { display: grid; grid-template-columns: 16mm 1fr; gap: 3pt 8pt; margin-top: 10pt; font-size: 9.4pt; }
+.cover { display: grid; grid-template-columns: 1fr 40mm; gap: 10mm; align-items: start; }
+.cover h1 { font-size: 22pt; margin-bottom: 6pt; }
+.cover .intro p { font-size: 10pt; margin-bottom: 4pt; }
+.p1 td { padding-top: 2pt; padding-bottom: 2pt; }
+.p1 td.n span { font-size: 7.9pt; }
+.cover img { width: 40mm; aspect-ratio: 3/4; object-fit: cover; border-radius: 4pt; }
+.facts { display: grid; grid-template-columns: 16mm 1fr; gap: 2pt 8pt; margin-top: 7pt; font-size: 9.2pt; }
 .facts dt { color: var(--sub); }
 .facts dd { margin: 0; }
 h2.sec { font-size: 12pt; margin: 12pt 0 6pt; padding-bottom: 4pt; border-bottom: 1.2pt solid var(--ink); }
@@ -77,6 +79,23 @@ td.w { white-space: nowrap; color: var(--sub); }
 .compact .psec { margin-bottom: 5pt; }
 .compact .flow li { font-size: 8.3pt; padding: 2pt 0; }
 .acts { display: grid; grid-template-columns: 1fr; gap: 6pt; }
+.guide { margin-top: 9pt; border: 1px solid var(--line); border-radius: 4pt; padding: 8pt 10pt; background: var(--soft); }
+.guide h2 { font-size: 10.5pt; margin-bottom: 4pt; }
+.guide ol { list-style: none; margin: 0; padding: 0; }
+.guide li { display: grid; grid-template-columns: 1fr 13mm; gap: 6pt; padding: 1.5pt 0; border-top: 1px solid var(--line); font-size: 8.8pt; }
+.guide li:first-child { border-top: 0; }
+.guide a { color: var(--ink); }
+.guide a b { color: var(--accent-ink); margin-right: 4pt; }
+.guide .pg { text-align: right; color: var(--accent-ink); font-weight: 600; }
+.guide .r { color: var(--sub); }
+.hero-shot { margin: 0 0 8pt; }
+.hero-shot img { width: 100%; max-height: 54mm; object-fit: contain; background: var(--soft); border: 1px solid var(--line); border-radius: 3pt; }
+.shots.lead { display: block; margin-bottom: 5pt; }
+.shots.lead figure { max-width: 100%; }
+.shots.lead img { height: auto; max-height: 70mm; object-fit: contain; }
+.shots.rest img { height: 36mm; }
+.others .half { break-inside: avoid; }
+.tools { font-size: 8.4pt; color: var(--sub); margin-top: 4pt; }
 .act b { color: var(--ink); }
 .act .when { color: var(--sub); font-size: 8.4pt; }
 </style>
@@ -99,12 +118,20 @@ td.w { white-space: nowrap; color: var(--sub); }
     <img src="{{ base }}{{ site.photo }}" alt="{{ site.name }} 사진">
   </div>
 
+  <div class="guide">
+    <h2>대표 프로젝트 바로 가기</h2>
+    <ol>
+      {% for p in featured %}<li><a href="#p-{{ p.slug }}"><b>{{ loop.index }}</b>{{ p.name }} <span class="r">· {{ p.role }}</span></a><a class="pg" href="#p-{{ p.slug }}">{{ pages.get(p.slug, '') }}쪽</a></li>{% endfor %}
+      <li><a href="#others"><b>+</b>그 밖의 프로젝트 {{ others|length }}개</a><a class="pg" href="#others">{{ pages.get('others', '') }}쪽</a></li>
+    </ol>
+  </div>
+
   <h2 class="sec">프로젝트</h2>
-  <table>
+  <table class="p1">
     <thead><tr><th>기간</th><th>프로젝트 · 맡은 일</th><th>인원</th><th>결과 · 공개</th></tr></thead>
     <tbody>
     {% for p in projects %}
-    <tr><td class="w">{{ p.when }}</td><td class="n"><b>{{ p.name }}</b><span>{{ p.role }}</span></td><td class="w">{{ p.team }}</td><td class="r">{{ p.result }}</td></tr>
+    <tr><td class="w">{{ p.when }}</td><td class="n"><b>{% if p.featured %}<a href="#p-{{ p.slug }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</b><span>{{ p.role }}</span></td><td class="w">{{ p.team }}</td><td class="r">{{ p.result }}</td></tr>
     {% endfor %}
     </tbody>
   </table>
@@ -132,6 +159,7 @@ td.w { white-space: nowrap; color: var(--sub); }
   <h2 class="sec">기술</h2>
   <ul class="rows">
     {% for g in site.skills %}<li><span class="when">{{ g.group }}</span><span class="sk">{% for name, where in g["items"] %}<b>{{ name }}</b> ({{ where }}){% if not loop.last %} · {% endif %}{% endfor %}</span></li>{% endfor %}
+    {% if site.tools %}<li><span class="when">개발 도구</span><span class="sk">{{ site.tools }}</span></li>{% endif %}
   </ul>
   <h2 class="sec">활동</h2>
   <div class="acts">
@@ -140,7 +168,7 @@ td.w { white-space: nowrap; color: var(--sub); }
 </section>
 
 {% for p in featured %}
-<section class="page proj{% if p.print_compact %} compact{% endif %}">
+<section class="page proj{% if p.print_compact %} compact{% endif %}" id="p-{{ p.slug }}">
   <div class="top"><span>{{ site.name }} 포트폴리오</span><span>대표 프로젝트 {{ loop.index }}</span></div>
   <p class="ctx">{{ p.org }}</p>
   <h1>{{ p.name }}{% if p.alias %} <span style="font-size:11pt;color:var(--sub);font-weight:500">{{ p.alias }}</span>{% endif %}</h1>
@@ -152,18 +180,25 @@ td.w { white-space: nowrap; color: var(--sub); }
     <div><dt>결과 · 공개</dt><dd>{{ p.result }}</dd></div>
   </dl>
   {% if p.links %}<p class="links">{% for label, url in p.links %}<a href="{{ abs(url) }}">{{ label }}: {{ abs(url) | replace("https://", "") }}</a>{% endfor %}</p>{% endif %}
+  {% if p.print_thumb %}<figure class="hero-shot"><img src="{{ base }}{{ p.thumb }}" alt="{{ p.thumb_alt }}"></figure>{% endif %}
   {% for s in p.sections %}
-    {% if s.type == "gallery" and s.print_skip %}
-    {% elif s.type == "gallery" %}
-      <div class="shots{% if s.kind == 'phones' %} phones{% endif %}{% if p.wide %} big{% endif %}">
-        {% for g in (s.shots if s.kind == 'phones' else s.shots[:3]) %}<figure><img src="{{ base }}{{ g.src }}" alt="{{ g.alt }}"><figcaption>{{ g.cap }}</figcaption></figure>{% endfor %}
+    {% if s.print_skip %}
+    {% elif s.type == "gallery" and s.kind == 'phones' %}
+      <div class="shots phones">
+        {% for g in s.shots %}<figure><img src="{{ base }}{{ g.src }}" alt="{{ g.alt }}"><figcaption>{{ g.cap }}</figcaption></figure>{% endfor %}
       </div>
+    {% elif s.type == "gallery" and p.print_shot %}
+      <div class="shots lead"><figure><img src="{{ base }}{{ p.print_shot[0] }}" alt="{{ p.print_shot[1] }}"><figcaption>{{ p.print_shot[2] }}</figcaption></figure></div>
+    {% elif s.type == "gallery" %}
+      {% set g0 = s.shots[0] %}
+      <div class="shots lead"><figure><img src="{{ base }}{{ g0.src }}" alt="{{ g0.alt }}"><figcaption>{{ g0.cap }}</figcaption></figure></div>
+
     {% else %}
     <div class="psec">
       <h3>{{ s.title }}</h3>
       {% if s.type == "text" %}{% for para in s.paras %}<p>{{ para }}</p>{% endfor %}
       {% elif s.type == "list" %}<ul>{% for it in s["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
-      {% elif s.type == "decisions" %}{% for d in s["items"] %}<div class="dec"><b>{{ d.h }}</b>{{ d.p }}</div>{% endfor %}
+      {% elif s.type == "decisions" or s.type == "compare" %}{% for d in s["items"] %}<div class="dec"><b>{{ d.h }}</b>{{ d.p }}</div>{% endfor %}
       {% elif s.type == "flow" %}<ol class="flow">{% for h, d in s.steps %}<li><b>{{ h }}</b><span>{{ d }}</span></li>{% endfor %}</ol>{% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
       {% endif %}
     </div>
@@ -174,10 +209,9 @@ td.w { white-space: nowrap; color: var(--sub); }
 </section>
 {% endfor %}
 
-{% for pair in others|batch(2) %}
-<section class="page">
+<section class="page others" id="others">
   <div class="top"><span>{{ site.name }} 포트폴리오</span><span>그 밖의 프로젝트</span></div>
-  {% for p in pair %}
+  {% for p in others %}
   <div class="half proj">
     <p class="ctx">{{ p.org }}</p>
     <h2>{{ p.name }}{% if p.alias %} <span style="font-size:10pt;color:var(--sub);font-weight:500">{{ p.alias }}</span>{% endif %}</h2>
@@ -200,7 +234,6 @@ td.w { white-space: nowrap; color: var(--sub); }
   </div>
   {% endfor %}
 </section>
-{% endfor %}
 
 </body>
 </html>

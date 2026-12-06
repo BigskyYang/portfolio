@@ -43,7 +43,26 @@
           {% for h, d in s.steps %}<li><b>{{ h }}</b><span>{{ d }}</span></li>{% endfor %}
         </ol>
         {% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
+      {% elif s.type == "compare" %}
+        {% if s.intro %}<p class="lead">{{ s.intro }}</p>{% endif %}
+        <div class="compare">
+          {% for c in s["items"] %}
+          <div class="cmp">
+            <h3>{{ c.h }}</h3>
+            <p>{{ c.p }}</p>
+            {% if c.get("single") %}
+            <figure class="shot one">{{ img(c.single[0], c.single[1]) }}<figcaption>{{ c.single[2] }}</figcaption></figure>
+            {% elif c.get("before") %}
+            <div class="pair">
+              <figure class="shot"><span class="tag">전</span>{{ img(c.before[0], c.before[1]) }}<figcaption>{{ c.before[2] }}</figcaption></figure>
+              <figure class="shot"><span class="tag after">후</span>{{ img(c.after[0], c.after[1]) }}<figcaption>{{ c.after[2] }}</figcaption></figure>
+            </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
       {% elif s.type == "gallery" %}
+        {% if s.note %}<p class="lead">{{ s.note }}</p>{% endif %}
         <div class="gallery{% if s.kind == 'phones' %} phones{% endif %}">
           {% for g in s.shots %}
           <figure class="shot{% if g.full %} full{% endif %}">

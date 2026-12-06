@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BATANG | 양대천 포트폴리오</title>
-<meta name="description" content="건축가가 올린 기획 단계 설계안에 건축주가 의견을 남기는 설계 소통 웹 플랫폼입니다. 말로 들어온 설계 변경 요청을 구조화하고 검증해 도면에 반영하는 부분을 맡았습니다.">
+<meta name="description" content="건축주가 말로 남긴 설계 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다. 건축가와 건축주를 잇는 설계 소통 웹 플랫폼입니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/batang/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="BATANG | 양대천 포트폴리오">
-<meta property="og:description" content="건축가가 올린 기획 단계 설계안에 건축주가 의견을 남기는 설계 소통 웹 플랫폼입니다. 말로 들어온 설계 변경 요청을 구조화하고 검증해 도면에 반영하는 부분을 맡았습니다.">
+<meta property="og:description" content="건축주가 말로 남긴 설계 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다. 건축가와 건축주를 잇는 설계 소통 웹 플랫폼입니다.">
 <meta property="og:url" content="https://bigskyyang.vercel.app/projects/batang/">
 <meta property="og:image" content="https://bigskyyang.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061226">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061315">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -39,7 +39,7 @@
   <header class="phead">
     <p class="ctx">SSAFY 2학기 자율 프로젝트</p>
     <h1>BATANG</h1>
-    <p class="one">건축가가 올린 기획 단계 설계안에 건축주가 의견을 남기는 설계 소통 웹 플랫폼입니다. 말로 들어온 설계 변경 요청을 구조화하고 검증해 도면에 반영하는 부분을 맡았습니다.</p>
+    <p class="one">건축주가 말로 남긴 설계 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다. 건축가와 건축주를 잇는 설계 소통 웹 플랫폼입니다.</p>
     <dl class="pmeta">
       <div><dt>기간</dt><dd>2026.05</dd></div>
       <div><dt>인원</dt><dd>7인 팀</dd></div>
@@ -52,7 +52,7 @@
 
 <div class="wrap pbody">
   <nav class="toc" aria-label="이 페이지 목차">
-    <a href="#problem">문제</a><a href="#flow">변경 요청 처리 흐름 (맡은 부분)</a><a href="#decisions">고민한 지점</a><a href="#result">결과</a>
+    <a href="#problem">문제</a><a href="#flow">변경 요청 처리 흐름 (맡은 부분)</a><a href="#diagram">설명용 도식</a><a href="#decisions">고민한 지점</a><a href="#result">결과</a>
     <a href="#stack">기술</a>
   </nav>
   <div>
@@ -71,6 +71,21 @@
           <li><b>자연어 요청</b><span>사용자가 말로 변경을 요청</span></li><li><b>형식 정리</b><span>LLM으로 작업·공간·층을 나누고 Pydantic과 instructor로 응답 형식을 고정</span></li><li><b>대상 확인</b><span>요청한 층과 공간이 있는지, 후보가 여럿인지 확인. 1층과 2층에 모두 거실이 있으면 어느 층인지 다시 물음</span></li><li><b>배치 확인</b><span>Shapely로 경계를 벗어나거나 기존 요소와 겹치는지 계산</span></li><li><b>반영 또는 안내</b><span>통과하면 도면에 반영하고, 실패하면 이유를 보여 줌</span></li>
         </ol>
         <p class="note">코드와 화면은 SSAFY 팀 저장소에 있어 공개하지 않습니다. 이 흐름은 설명을 위해 다시 정리한 것입니다.</p>
+      
+    </section>
+    
+    <section class="psec" id="diagram">
+      <h2>설명용 도식</h2>
+      
+        
+        <div class="gallery">
+          
+          <figure class="shot full">
+            <img src="../../assets/img/projects/batang-diagram.webp" alt="변경 요청 처리 도식. 거실에 창문 요청, 층이 빠져 다시 묻기, 도면에서 경계와 겹침 검증" width="1120" height="700" loading="lazy" decoding="async">
+            <figcaption>설명을 위해 다시 그린 도식입니다. 실제 서비스 화면이 아닙니다.</figcaption>
+          </figure>
+          
+        </div>
       
     </section>
     

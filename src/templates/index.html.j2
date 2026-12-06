@@ -8,14 +8,10 @@
       <div class="intro">
         {% for p in site.hero.intro %}<p>{{ p }}</p>{% endfor %}
       </div>
-      <dl class="facts">
-        {% for k, v in site.hero.facts %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
-        <dt>연락</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
-      </dl>
       <div class="btns">
-        <a class="btn primary" href="#projects">대표 프로젝트</a>
-        <a class="btn" href="{{ root }}portfolio.pdf">PDF 포트폴리오</a>
+        <a class="btn primary" href="{{ root }}portfolio.pdf">PDF 포트폴리오</a>
         <a class="btn" href="{{ site.github }}">GitHub</a>
+        <a class="btn" href="mailto:{{ site.email }}" aria-label="메일 보내기 {{ site.email }}">메일</a>
       </div>
     </div>
     <figure class="portrait">
@@ -45,8 +41,8 @@
         <div class="body">
           <p class="ctx">{{ p.when }} · {{ p.team }} · {{ p.org }}</p>
           <h3>{{ p.name }}{% if p.alias %} <span class="alias">{{ p.alias }}</span>{% endif %}</h3>
-          <p class="one">{{ p.card_one or p.one }}</p>
           <p class="role"><b>맡은 일</b> {{ p.role }}</p>
+          <p class="one">{{ p.card_one or p.one }}</p>
           <span class="status{% if p.access != 'public' %} muted{% endif %}">{{ p.status }}</span>
         </div>
       </a>
@@ -91,6 +87,7 @@
       </div>
       {% endfor %}
     </div>
+    {% if site.tools %}<p class="tools"><b>개발 도구</b> {{ site.tools }}</p>{% endif %}
   </div>
 </section>
 
@@ -100,7 +97,12 @@
       <h2 id="path-title">걸어온 길</h2>
     </div>
     <div class="story">
-      <div class="text">{% for p in site.story %}<p>{{ p }}</p>{% endfor %}</div>
+      <div class="text">
+        {% for p in site.story %}<p>{{ p }}</p>{% endfor %}
+        <dl class="facts">
+          {% for k, v in site.hero.facts %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+        </dl>
+      </div>
       <ol class="timeline">
         {% for e in site.education %}
         <li><p class="when">{{ e.when }}</p><p class="what">{{ e.what }}</p><p class="note">{{ e.note }}</p></li>

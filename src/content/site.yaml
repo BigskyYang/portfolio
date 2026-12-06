@@ -17,15 +17,19 @@ hero:
   kicker: 데이터 분석 · AI 서비스 · 소프트웨어 개발
   heading: 안녕하세요, 양대천입니다.
   intro:
-    - 세무학을 전공하고 SSAFY 14기에서 웹·앱 개발을 배워 우수 수료했습니다. 지금은 iM Digital Banker Academy에서 데이터 분석을 공부하고 있습니다.
-    - 공공·금융 데이터를 정리하고 분석하는 일부터 웹 서비스로 만들고 필요한 곳에 LLM 기능을 붙이는 일까지 해 왔습니다. 혼자 만든 AI 사주 서비스는 지인과 오픈채팅방 참여자 30여 명에게 무료로 풀이해 주며 고쳐 가고 있습니다.
+    - 세무학을 전공한 뒤 SSAFY 14기에서 1년 동안 웹·앱 개발을 배우며 팀 프로젝트 네 개를 했고, 우수 수료했습니다.
+    - 지금은 iM Digital Banker Academy에서 데이터 분석을 배우며, 공공·금융 데이터를 분석해 서비스로 만드는 프로젝트를 하고 있습니다.
   facts:
     - [교육, "SSAFY 14기 우수 수료 (2026.06) · iM Digital Banker Academy 수강 중"]
     - [전공, "서울시립대학교 세무학과 (2024.08 졸업)"]
     - [수상, "SSAFY 프로젝트 우수상 2회, 1학기 성적우수상"]
     - [자격, "ADsP, SQLD"]
 
-# 첫 화면 아래 짧은 경로 이야기 (About)
+# 웹에서는 첫 화면이 아니라 '걸어온 길'에, PDF에서는 표지에 보인다
+# 개발 도구: 기술 목록과 분리해 한 줄로만 적는다
+tools: Git·GitHub, Vercel, Claude Code, Codex
+
+# 짧은 경로 이야기 (About)
 story:
   - 주식과 가상자산에 투자하며 기술적 분석을 공부하던 때, 감정에 휘둘리는 매매를 줄이려고 보조지표로 신호를 만들어 자동으로 주문하는 프로그램을 짰고, 이것이 처음 해 본 개발이었습니다. 수익은 좋지 않았지만, 혼자 공부하는 데 한계를 느끼고 개발을 제대로 배우기로 했습니다.
   - SSAFY 14기에서 1년 동안 Python, Django·Vue, React, Kotlin으로 팀 프로젝트 네 개를 했고, 그중 두 개가 우수상을 받았습니다. 같은 기간 반 자치회를 맡았습니다.
@@ -98,7 +102,7 @@ activities:
 skills:
   - group: 데이터 분석
     items:
-      - [Python · pandas, "OLFLOW 입출차 기록 정제, 정Check 격자 결합, 법인 고객 패널 분석"]
+      - [Python · pandas, "OLFLOW 입출차 기록 정제, 정Check 격자 결합, NBTI 군집 결과 검증"]
       - [scikit-learn · LightGBM, "NBTI 군집·예측 모델, OLFLOW 출차량 예보 비교"]
       - [GeoPandas · 공간 데이터, "정Check 상가 점 자료를 500m 격자에 결합"]
       - [SQL, "SQLD 취득, 프로그래머스 SQL 57문제"]
@@ -108,7 +112,6 @@ skills:
       - [Python 백엔드, "AI 사주 FastAPI 서버, 머니빈 Django"]
       - [Vue.js, "머니빈 프론트엔드"]
       - [Kotlin Android, "빌리지 화면, Keystore와 생체인증"]
-      - [AI 코딩 도구, "Claude Code·Codex로 AI 사주 서비스와 OLFLOW를 혼자 구현"]
   - group: LLM 기능 개발
     items:
       - [LLM API 연동, "AI 사주 풀이 문장 작성, 머니빈 예·적금 상품 안내, Draft-Go 팀 분석"]
@@ -117,4 +120,4 @@ skills:
   - group: 도메인
     items:
       - [세무·회계, "세무학 전공 (세법·회계·경제 과목)"]
-      - [금융 데이터, "iM 아카데미 법인 고객 패널(반출 제한 자료) 분석"]
+      - [금융 데이터, "iM 아카데미 은행 제공 자료 팀 과제 (반출 제한, 내용 비공개)"]

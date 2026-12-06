@@ -271,6 +271,51 @@ section[id], tr[id], article[id] { scroll-margin-top: 80px; }
 .phead { padding-bottom: 24px; }
 .pbody { padding-top: 40px; }
 
+/* 2026-12 revision: compact hero, role first in cards, compare blocks */
+.hero { padding: 44px 0 40px; }
+.hero .wrap { grid-template-columns: minmax(0, 1fr) 200px; gap: 48px; align-items: center; }
+.hero h1 { margin-bottom: 16px; }
+.hero .intro { font-size: 17px; }
+.hero .intro p + p { margin-top: 6px; }
+.hero .btns { margin-top: 24px; }
+#projects.section { padding-top: 44px; }
+.sec-head { margin-bottom: 22px; }
+.pcard .role { padding-top: 0; border-top: 0; margin-top: -2px; font-size: 15px; color: var(--sub); }
+.pcard .role b { color: var(--accent-ink); margin-right: 4px; }
+.pcard .status { margin-top: auto; }
+.pcard.wide .thumb { min-height: 320px; }
+.story .facts { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
+.tools { margin-top: 28px; font-size: 15px; color: var(--sub); }
+.tools b { color: var(--ink); font-weight: 600; margin-right: 8px; }
+.psec .lead { color: var(--sub); font-size: 15px; margin-bottom: 18px; }
+.compare { display: grid; gap: 40px; }
+.cmp h3 { font-size: 18px; margin-bottom: 6px; }
+.cmp > p { font-size: 15px; margin-bottom: 14px; }
+.cmp .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.cmp .shot { margin: 0; position: relative; }
+.cmp .shot.one { max-width: 420px; }
+.cmp .tag { position: absolute; left: 10px; top: 10px; z-index: 1; font-size: 13px; font-weight: 700; background: #fff; color: var(--sub); border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 8px; }
+.cmp .tag.after { color: #fff; background: var(--accent); border-color: var(--accent); }
+.cmp .pair img { max-height: 560px; width: auto; margin: 0 auto; }
+@media (max-width: 760px) {
+  .hero { padding: 24px 0 28px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) 76px; gap: 0 16px; align-items: start; }
+  .portrait { order: 0; width: 76px; margin: 0; grid-column: 2; grid-row: 1; }
+  .hero-text { grid-column: 1 / -1; grid-row: 1; }
+  .hero .kicker { font-size: 13px; margin-bottom: 8px; padding-right: 92px; }
+  .hero h1 { font-size: 27px; margin-bottom: 12px; padding-right: 92px; }
+  .hero .intro { font-size: 15px; line-height: 1.6; }
+  .hero .btns { margin-top: 16px; gap: 8px; }
+  .hero .btn { height: 38px; padding: 0 12px; font-size: 14px; }
+  .portrait img { aspect-ratio: 1 / 1; border-radius: 50%; }
+  #projects.section { padding-top: 28px; }
+  .sec-head { margin-bottom: 14px; }
+  .pcard .thumb { aspect-ratio: 16 / 9; }
+  .pcard.wide .thumb { aspect-ratio: 16 / 9; min-height: 0; }
+  #projects .sec-head { flex-direction: row; align-items: baseline; }
+  .cmp .pair { gap: 10px; }
+}
+
 /* print (PDF uses its own template; this only tidies browser printing) */
 @media print {
   .site-head, .site-foot, .toc, .pnav { display: none; }
