@@ -5,7 +5,7 @@
 <div class="wrap">
   <p class="crumb"><a href="{{ root }}#all">← 전체 프로젝트</a></p>
   <header class="phead">
-    <p class="ctx">{{ p.org }}</p>
+    <p class="ctx">{% if p.kind %}<span class="kind">{{ p.kind }}</span> {% endif %}{{ p.org }}</p>
     <h1>{{ p.name }}{% if p.alias %} <span class="alias">{{ p.alias }}</span>{% endif %}</h1>
     <p class="one">{{ p.one }}</p>
     <dl class="pmeta">

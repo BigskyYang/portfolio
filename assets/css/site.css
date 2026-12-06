@@ -95,7 +95,7 @@ section[id], li[id], article[id] { scroll-margin-top: 80px; }
 .fact dd { margin: 0; font-size: 15px; color: var(--ink); line-height: 1.55; text-wrap: pretty; }
 .b-nav { grid-column: 1 / -1; padding: 16px 20px; display: flex; align-items: center; gap: 20px; }
 .b-label { font-size: 13px; font-weight: 700; color: var(--sub); white-space: nowrap; }
-.b-nav ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; flex: 1; }
+.b-nav ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; flex: 1; }
 .b-nav a { display: flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; text-decoration: none; height: 100%; }
 .b-nav a:hover { background: var(--soft); }
 .bthumb { display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--tb); margin-bottom: 8px; }
@@ -123,9 +123,9 @@ section[id], li[id], article[id] { scroll-margin-top: 80px; }
 .show h3 a:hover { color: var(--accent-ink); }
 .show .org { font-size: 14px; color: var(--sub); margin-top: -6px; }
 .show .what { font-size: 16px; color: var(--ink); line-height: 1.65; }
-.kfig { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.kfig b { font-size: 26px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.02em; white-space: nowrap; }
-.kfig span { font-size: 13.5px; color: var(--sub); line-height: 1.5; }
+.point { margin: 2px 0; padding: 12px 16px; background: var(--accent-soft); border-radius: 10px; font-size: 14.5px; line-height: 1.65; color: var(--ink); text-wrap: pretty; }
+.point b { display: block; font-size: 13px; font-weight: 700; color: var(--accent-ink); margin-bottom: 3px; }
+.kind { display: inline-flex; font-size: 12px; font-weight: 700; color: #7a4b00; background: #fdf1dc; border: 1px solid #f1d7a6; border-radius: 4px; padding: 0 7px; line-height: 1.6; vertical-align: 1px; }
 .show .role { font-size: 14.5px; color: var(--sub); }
 .show .role b { color: var(--accent-ink); font-weight: 600; margin-right: 4px; }
 .show .more { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -398,7 +398,7 @@ section[id], li[id], article[id] { scroll-margin-top: 80px; }
   .b-photo { grid-column: 9 / 13; }
   .b-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .b-nav { flex-direction: column; align-items: stretch; gap: 8px; }
-  .b-nav ol { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .b-nav ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .show, .show:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
   .show:nth-child(even) .show-media { order: 0; }
   .pbody { grid-template-columns: minmax(0, 1fr); }
@@ -434,19 +434,19 @@ section[id], li[id], article[id] { scroll-margin-top: 80px; }
   .hero .intro { font-size: 15.5px; line-height: 1.65; }
   .hero .btns { margin-top: 18px; gap: 8px; flex-wrap: nowrap; }
   .hero .btn { height: 42px; padding: 0 10px; font-size: 14px; flex: 1 1 auto; }
-  .b-facts { gap: 10px; }
-  .fact { padding: 12px 14px; }
-  .fact dd { font-size: 13.5px; }
-  .b-nav { padding: 12px 10px; }
-  .b-label { padding-left: 6px; }
-  .b-nav ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .b-nav a { flex-direction: row; align-items: baseline; gap: 10px; padding: 7px 8px; }
-  .b-nav .org, .bthumb { display: none; }
+  /* 휴대폰: 짧은 사실은 한 칸 두 줄로 줄이고(교육·전공은 소개 글에 있음), 바로 가기는 빼서 대표 프로젝트 화면이 빨리 보이게 */
+  .b-facts { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 10px 16px; background: #fff; border-radius: var(--r2); box-shadow: var(--shadow); }
+  .fact { display: flex; gap: 12px; padding: 4px 0; background: none; box-shadow: none; border-radius: 0; animation: none !important; }
+  .fact.f-intro { display: none; }
+  .fact dt { flex: 0 0 auto; margin: 0; font-size: 12.5px; line-height: 1.6; }
+  .fact dd { font-size: 13.5px; line-height: 1.55; }
+  .b-nav { display: none; }
+  #projects { padding-top: 28px; }
 
   .show-body { padding: 20px 20px 22px; gap: 8px; }
   .show h3 { font-size: 23px; }
   .show .what { font-size: 15px; }
-  .kfig b { font-size: 22px; }
+  .point { font-size: 14px; padding: 11px 14px; }
 
   .story { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .srow { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 0; }

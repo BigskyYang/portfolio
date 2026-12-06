@@ -19,7 +19,7 @@
     <figure class="tile b-photo" style="--i:1">{{ img(site.photo, site.name ~ " 사진", eager=True) }}</figure>
     <dl class="b-facts">
       {% for k, v in site.hero.facts %}
-      <div class="tile fact" style="--i:{{ loop.index + 1 }}"><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
+      <div class="tile fact{% if k in ('교육', '전공') %} f-intro{% endif %}" style="--i:{{ loop.index + 1 }}"><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
       {% endfor %}
     </dl>
     <nav class="tile b-nav" style="--i:6" aria-label="대표 프로젝트 바로 가기">
@@ -47,11 +47,11 @@
           <span class="vt" style="view-transition-name: pv-{{ p.slug }}">{{ img(p.thumb, p.thumb_alt, eager=loop.first) }}</span>
         </a>
         <div class="show-body">
-          <p class="ctx"><span class="num">{{ "%02d"|format(loop.index) }}</span>{{ p.when }} · {{ p.team }}</p>
+          <p class="ctx"><span class="num">{{ "%02d"|format(loop.index) }}</span>{{ p.when }} · {{ p.team }}{% if p.kind %} <span class="kind">{{ p.kind }}</span>{% endif %}</p>
           <h3><a href="{{ root }}projects/{{ p.slug }}/">{{ p.name }}{% if p.alias %} <span class="alias">{{ p.alias }}</span>{% endif %}</a></h3>
           <p class="org">{{ p.org }}</p>
           {% if p.tagline %}<p class="what">{{ p.tagline }}</p>{% endif %}
-          {% if p.key_fig %}<p class="kfig"><b>{{ p.key_fig[0] }}</b><span>{{ p.key_fig[1] }}</span></p>{% endif %}
+          {% if p.point %}<p class="point"><b>{{ p.point[0] }}</b>{{ p.point[1] }}</p>{% endif %}
           <p class="role"><b>맡은 일</b> {{ p.role }}</p>
           <p class="more"><a href="{{ root }}projects/{{ p.slug }}/" aria-label="{{ p.name }} 자세히 보기">자세히 보기<span class="arr" aria-hidden="true">→</span></a><span class="status{% if p.access != 'public' %} muted{% endif %}">{{ p.status }}</span></p>
         </div>
@@ -118,7 +118,7 @@
       <li id="{{ legacy_ids.get(p.slug, 'p-' ~ p.slug) }}" data-tags="{{ p.tags|join(' ') }}">
         <a href="{{ root }}projects/{{ p.slug }}/">
           <span class="when">{{ p.when }}</span>
-          <span class="name"><b>{{ p.name }}</b>{% if p.alias %} <span class="alias">{{ p.alias }}</span>{% endif %}<span class="one">{{ p.role }}</span></span>
+          <span class="name"><b>{{ p.name }}</b>{% if p.alias %} <span class="alias">{{ p.alias }}</span>{% endif %}{% if p.kind %} <span class="kind">{{ p.kind }}</span>{% endif %}<span class="one">{{ p.role }}</span></span>
           <span class="org">{{ p.org }}<span>{{ p.team }}</span></span>
           <span class="res">{{ p.result }}</span>
         </a>

@@ -34,7 +34,7 @@ EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 PROFILE_REPO = ROOT.parent / "BigskyYang"
 
 # 예전 한 페이지 시절 앵커를 목록 행 id로 유지한다 (#olflow 등 외부 링크 보호)
-TAGS = [("data", "데이터 분석"), ("llm", "LLM 활용"), ("web", "웹·앱 개발")]
+TAGS = [("data", "데이터 분석"), ("llm", "LLM 활용"), ("web", "웹·앱 개발"), ("plan", "AI·AX 기획")]
 CHART_DATA = chartlib.load_charts()
 
 LEGACY_IDS = {"olflow": "olflow", "jeongcheck": "jeongcheck", "chaeum": "chaeum", "nbti": "nbti", "oneteam": "oneteam"}
@@ -52,7 +52,7 @@ def load():
         for k, v in {"wide": False, "alias": None, "card_one": None, "links": [], "thumb": None,
                      "thumb_mode": "cover", "tagline": None, "cover": None, "thumb_bg": None, "readme_thumb_mode": None, "readme_sentence": None, "print_cover_row": False, "thumb_flow": [], "featured": None, "print_compact": False, "source": None,
                      "print_thumb": False, "thumb_alt": None, "print_shot": None, "team_stack": [],
-                     "tags": [], "key_fig": None}.items():
+                     "tags": [], "point": None, "kind": None}.items():
             p.setdefault(k, v)
         for s in p["sections"]:
             s.setdefault("kind", None)
@@ -220,7 +220,7 @@ def build_pdf():
         prof = tempfile.mkdtemp(prefix="edge-pdf-")
         subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                         "--virtual-time-budget=10000", f"--user-data-dir={prof}",
-                        f"--print-to-pdf={pdf}", page.as_uri()], check=True, capture_output=True)
+                        f"--print-to-pdf={pdf}", page.as_uri()], check=True, capture_output=True, timeout=120)
         shutil.rmtree(tmp, ignore_errors=True)
 
     # 1쪽 안내의 쪽 번호: 한 번 찍어 각 페이지 머리말로 시작 쪽을 찾은 뒤 다시 찍는다
@@ -269,7 +269,7 @@ def render_flow_thumb(p, dst):
     subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=400,250",
                     "--force-device-scale-factor=2", "--virtual-time-budget=6000",
                     f"--user-data-dir={tempfile.mkdtemp(prefix='edge-')}", f"--screenshot={png}",
-                    (tmp / "f.html").as_uri()], check=True, capture_output=True)
+                    (tmp / "f.html").as_uri()], check=True, capture_output=True, timeout=120)
     Image.open(png).convert("RGB").crop((0, 0, 800, 500)).save(dst, "WEBP", quality=85, method=6)
 
 
@@ -359,7 +359,7 @@ def render_banner(site, featured, theme, dst):
     subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=720,210",
                     "--force-device-scale-factor=2", "--virtual-time-budget=6000",
                     f"--user-data-dir={tempfile.mkdtemp(prefix='edge-')}", f"--screenshot={png}", (tmp / "b.html").as_uri()],
-                   check=True, capture_output=True)
+                   check=True, capture_output=True, timeout=120)
     im = Image.open(png).convert("RGB")
     im.crop((0, 0, min(im.width, 1440), min(im.height, 420))).save(dst, optimize=True)
 
@@ -373,7 +373,7 @@ def build_og():
     png = tmp / "og.png"
     subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=1200,630",
                     "--virtual-time-budget=6000", f"--user-data-dir={tempfile.mkdtemp(prefix='edge-')}",
-                    f"--screenshot={png}", (tmp / "og.html").as_uri()], check=True, capture_output=True)
+                    f"--screenshot={png}", (tmp / "og.html").as_uri()], check=True, capture_output=True, timeout=120)
     Image.open(png).convert("RGB").crop((0, 0, 1200, 630)).save(ROOT / "og.png", optimize=True)
     print("og.png")
 

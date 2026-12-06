@@ -50,7 +50,7 @@ td.w { white-space: nowrap; color: var(--sub); }
 .links { font-size: 8.6pt; margin: -4pt 0 10pt; color: var(--sub); }
 .links a { margin-right: 10pt; }
 .psec { margin-bottom: 7pt; }
-.psec h3 { font-size: 10.6pt; margin-bottom: 4pt; }
+.psec h3 { font-size: 10.6pt; margin-bottom: 4pt; break-after: avoid; }
 .psec ul { margin: 0; padding-left: 13pt; }
 .psec li { margin-bottom: 3pt; }
 .dec { border-left: 2pt solid var(--accent); padding-left: 8pt; margin-bottom: 6pt; }
@@ -100,7 +100,7 @@ td.w { white-space: nowrap; color: var(--sub); }
 .shots.row3 img { height: 44mm; object-fit: contain; }
 .shots.row3 figure.wide img { object-fit: cover; object-position: left center; background: #0f1b2d; }
 .compact .pcover { padding: 2.5mm; }
-.compact .pcover img { max-height: 40mm; }
+.compact .pcover img { max-height: 36mm; }
 .compact .pchart .ch-sub { display: none; }
 .shots.pair figure { max-width: none; }
 .shots.pair img { height: 48mm; object-fit: contain; }
@@ -129,6 +129,10 @@ td.w { white-space: nowrap; color: var(--sub); }
 .rows.tgrid li.wide { grid-column: 1 / -1; }
 /* 차트: 웹과 같은 마크업을 인쇄 크기로 줄인다 (움직임·툴팁·표 열기 없음) */
 .pchart { break-inside: avoid; margin: 2pt 0 7pt; }
+.pscrolly { display: grid; grid-template-columns: 52% 1fr; gap: 6mm; align-items: center; break-inside: avoid; }
+.pscrolly .pchart { margin: 0; }
+.pscrolly ol { margin: 0; padding-left: 4.5mm; font-size: 8.8pt; line-height: 1.5; }
+.pscrolly li + li { margin-top: 3pt; }
 .pchart .chart { zoom: .6; padding: 12px 18px 10px; }
 .pchart .ch-note { font-size: 13px; margin-top: 8px; }
 .pchart .ch-row { min-height: 28px; }
@@ -209,7 +213,7 @@ td.w { white-space: nowrap; color: var(--sub); }
 {% for p in featured %}
 <section class="page proj{% if p.print_compact %} compact{% endif %}" id="p-{{ p.slug }}">
   <div class="top"><span>{{ site.name }} 포트폴리오</span><span>대표 프로젝트 {{ loop.index }}</span></div>
-  <p class="ctx">{{ p.org }}</p>
+  <p class="ctx">{% if p.kind %}{{ p.kind }} · {% endif %}{{ p.org }}</p>
   <h1>{{ p.name }}{% if p.alias %} <span style="font-size:11pt;color:var(--sub);font-weight:500">{{ p.alias }}</span>{% endif %}</h1>
   <p class="one">{{ p.one }}</p>
   <dl class="meta">
@@ -248,6 +252,7 @@ td.w { white-space: nowrap; color: var(--sub); }
       {% elif s.type == "table" %}{% if s.intro %}<p>{{ s.intro }}</p>{% endif %}<table class="mtable"><thead><tr>{% for h in s.head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in s.rows %}<tr>{% for c in r %}{% if loop.first %}<th>{{ c }}</th>{% else %}<td>{{ c }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table>{% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
       {% elif s.type == "flow" %}<ol class="flow">{% for h, d in s.steps %}<li><b>{{ h }}</b><span>{{ d }}</span></li>{% endfor %}</ol>{% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
       {% elif s.type == "chart" %}{% if s.intro %}<p>{{ s.intro }}</p>{% endif %}<div class="pchart">{{ charts[s.chart] }}</div>{% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
+      {% elif s.type == "scrolly" %}<div class="pscrolly"><div class="pchart">{{ charts[s.chart] }}</div><ol>{% for st in chart_data[s.chart].steps %}<li>{{ st }}</li>{% endfor %}</ol></div>
       {% endif %}
     </div>
     {% endif %}

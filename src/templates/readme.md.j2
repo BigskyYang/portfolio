@@ -19,9 +19,9 @@
   <img src="assets/projects/{{ p.slug }}.webp" alt="{{ p.thumb_alt }}" width="{{ 400 if row|length == 1 else '100%' }}">
 </picture></a>
 <p><b><a href="{{ site.url }}/projects/{{ p.slug }}/">{{ p.name }}</a></b>{% if p.alias %} <sub>{{ p.alias }}</sub>{% endif %}<br>
-<sub>{{ p.when }} · {{ p.team }} · {{ p.org }}</sub></p>
+<sub>{% if p.kind %}<b>{{ p.kind }}</b> · {% endif %}{{ p.when }} · {{ p.team }} · {{ p.org }}</sub></p>
 <p>{{ p.tagline or p.readme_one }}</p>
-{% if p.key_fig %}<p><b>{{ p.key_fig[0] }}</b> <sub>{{ p.key_fig[1] }}</sub></p>
+{% if p.point %}<p><b>{{ p.point[0] }}</b><br>{{ p.point[1] }}</p>
 {% endif %}<p><sub><b>맡은 일</b> {{ p.role }}<br>
 <a href="{{ site.url }}/projects/{{ p.slug }}/">상세 보기</a>{% for label, url in p.links %} · <a href="{{ url if url.startswith('http') else site.url ~ url }}">{{ '저장소' if url.startswith('https://github.com') else label }}</a>{% endfor %}{% if '비공개' in p.status %} · {{ p.status }}{% endif %}</sub></p>
 </td>
@@ -32,11 +32,11 @@
 
 ## 전체 프로젝트
 
-| 기간 | 프로젝트 | 맡은 일 | 결과 |
-|---|---|---|---|
-{% for p in projects -%}
-| {{ p.when_short }} | [**{{ p.name }}**]({{ site.url }}/projects/{{ p.slug }}/)<br><sub>{{ p.team }} · {{ p.org }}</sub> | {{ p.role }} | {{ p.result }} |
-{% endfor %}
+{% for p in projects %}
+- **[{{ p.name }}]({{ site.url }}/projects/{{ p.slug }}/)**{% if p.kind %} `{{ p.kind }}`{% endif %} <sub>{{ p.when_short }} · {{ p.team }} · {{ p.org }}</sub><br>
+  {{ p.role }} → {{ p.result }}
+{%- endfor %}
+
 <sub>SSAFY 팀 프로젝트(BATANG, BILLAGE, Draft-Go, 머니빈)의 코드는 SSAFY 저장소에 있어 공개하지 않고, 웹 포트폴리오에 화면과 맡은 일을 정리했습니다. AI 사주 서비스는 출시 준비 중이라 소스를 공개하지 않습니다.</sub>
 
 ## 기술
