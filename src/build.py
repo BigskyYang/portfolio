@@ -336,20 +336,28 @@ def build_readme():
 
 
 def algo_svg(a, theme):
-    """알고리즘 풀이 수 막대 (GitHub README용 정적 SVG, 실제 풀이 수만)."""
-    ink, mu, line, bg = ("#f0f6fc", "#9198a1", "#30363d", "#161b22") if theme == "dark" else ("#15181c", "#59636e", "#d8e2df", "#f4f7f6")
-    total = sum(n for _, n, _ in a["langs"])
-    W, x0, bw = 420, 20, 380
-    parts, x = [], x0
-    for name, n, col in a["langs"]:
-        w = bw * n / total
-        parts.append(f'<rect x="{x:.1f}" y="56" width="{w - 2:.1f}" height="14" rx="3" fill="#{col}"/>'
-                     f'<text x="{x:.1f}" y="90" font-size="12.5" fill="{ink}" font-weight="700">{escape(name)} {n}</text>')
-        x += w
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="104" viewBox="0 0 {W} 104" role="img" aria-label="{escape(a["name"])} {total}문제">'
-            f'<rect x="0.5" y="0.5" width="{W - 1}" height="103" rx="10" fill="{bg}" stroke="{line}"/>'
+    """알고리즘 풀이 수 막대 (GitHub README용 정적 SVG, 실제 풀이 수만). 사이트별 한 줄."""
+    ink, mu, line, bg, bar, track = (("#f0f6fc", "#9198a1", "#30363d", "#161b22", "#2dd4bf", "#21262d") if theme == "dark"
+                                     else ("#15181c", "#59636e", "#d8e2df", "#f4f7f6", "#0f766e", "#e3ebe9"))
+    rows = a["platforms"]
+    total = sum(n for _, n, _ in rows)
+    top = max(n for _, n, _ in rows)
+    W, x0, lab, bw, rh = 420, 20, 104, 196, 36
+    H = 52 + rh * len(rows) + 8
+    parts = []
+    for i, (name, n, note) in enumerate(rows):
+        y = 52 + i * rh
+        w = max(bw * n / top, 3)
+        parts.append(f'<text x="{x0}" y="{y + 11}" font-size="13" font-weight="700" fill="{ink}">{escape(name)}</text>'
+                     f'<rect x="{x0 + lab}" y="{y}" width="{bw}" height="12" rx="3" fill="{track}"/>'
+                     f'<rect x="{x0 + lab}" y="{y}" width="{w:.1f}" height="12" rx="3" fill="{bar}"/>'
+                     f'<text x="{W - 20}" y="{y + 11}" font-size="13" font-weight="700" fill="{ink}" text-anchor="end">{n}</text>'
+                     f'<text x="{x0 + lab}" y="{y + 25}" font-size="10.5" fill="{mu}">{escape(note)}</text>')
+    label = ", ".join(f"{name} {n}문제" for name, n, _ in rows)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="알고리즘 풀이 {total}문제: {escape(label)}">'
+            f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="10" fill="{bg}" stroke="{line}"/>'
             f'<g font-family="Pretendard, -apple-system, Segoe UI, Malgun Gothic, sans-serif">'
-            f'<text x="{x0}" y="30" font-size="13" fill="{mu}">{escape(a["name"])} 풀이 · {escape(a["period"])}</text>'
+            f'<text x="{x0}" y="30" font-size="13" fill="{mu}">알고리즘 풀이 · {escape(a["period"])}</text>'
             f'<text x="{W - 20}" y="30" font-size="20" font-weight="800" fill="{ink}" text-anchor="end">{total}문제</text>'
             + "".join(parts) + "</g></svg>" + chr(10))
 

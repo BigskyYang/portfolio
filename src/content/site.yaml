@@ -29,8 +29,16 @@ hero:
 
 # 웹에서는 첫 화면이 아니라 '걸어온 길'에, PDF에서는 표지에 보인다
 # 알고리즘 풀이 기록 (저장소가 비공개라 링크 없이 숫자만)
-algo: 프로그래머스 115문제 (Python 58, SQL 57 · 2026.07 – 2026.11)
-algo_detail: {name: 프로그래머스, period: "2026.07 – 2026.11", langs: [[Python, 58, "3776AB"], [SQL, 57, "0F766E"]]}
+# 알고리즘 풀이(README 그림). 백준·SWEA는 BigskyYang/algorithm-study의 bigsky 폴더(커밋 144개, 2025.08–2026.04,
+# 문제 번호 기준 중복 제외), 프로그래머스는 기존 집계(Python 58, SQL 57)
+algo: 백준 116문제, 프로그래머스 115문제, SWEA 14문제 (2025.08 – 2026.11)
+algo_detail:
+  period: "2025.08 – 2026.11"
+  code_url: https://github.com/BigskyYang/algorithm-study/tree/master/bigsky
+  platforms:
+    - [백준, 116, "Python 81 · C++ 23 · Java 15"]
+    - [프로그래머스, 115, "Python 58 · SQL 57"]
+    - [SWEA, 14, "Python"]
 
 # 짧은 경로 이야기 (About)
 story:
@@ -87,29 +95,29 @@ certs:
 activities:
   - id: ca
     when: "2025.07 – 2026.06"
-    title: SSAFY 반 자치회
-    body: 서울 2반 자치회를 1년 동안 맡았습니다. 매달 동기 두세 명씩 돌아가며 만나 불편한 점을 듣고, 간식 구성과 반 행사, 학급비 쓰임에 반영했습니다. 2학기에는 교육생 전체 행사 기획 회의에 참여했습니다.
+    title: SSAFY 서울 2반 자치회
+    body: 1년 동안 반 동기들의 이야기를 듣고 반 운영에 반영하는 역할을 맡았습니다. 매달 두세 명씩 돌아가며 만나 불편한 점을 듣고 간식, 반 행사, 학급비 쓰임을 정했습니다. 2학기에는 교육생 전체 행사 기획 회의에도 참여했습니다.
     photo: assets/img/activities/ca-broadcast.webp
     photo_cap: SSAFY 로비 방송 촬영 (2026.01)
     photo_slot: 자치회 활동 사진 (4:3, 가로 1600px 이상)
   - id: class
     print: false
     when: "2025.11"
-    title: SSAFY 14기 반 동기들과
-    body: 1학기를 마칠 무렵, 1년을 함께한 서울 2반 동기들과 찍었습니다.
+    title: 1년을 함께한 SSAFY 서울 2반
+    body: 자치회를 맡았던 반입니다. 1학기를 마칠 무렵 반 동기들과 함께 찍었습니다.
     photo: assets/img/activities/ssafy-class.webp
     photo_slot: ""
   - id: futsal
     print: false
     when: "2026.11"
-    title: iM Digital Banker Academy 동기들과 함께한 풋살
-    body: 데이터 분석 과정을 함께 듣는 동기들과 풋살을 했습니다.
+    title: 새 과정에서도 동기들과 함께
+    body: iM Digital Banker Academy 과정 동기들과 풋살을 했습니다. 새로 만난 사람들과도 금방 어울리는 편입니다.
     photo: assets/img/activities/im-futsal.webp
     photo_slot: ""
   - id: blood
     when: ""
     title: 전혈 헌혈 20회
-    body: 대한적십자사에서 전혈 헌혈을 20회 했습니다.
+    body: 대한적십자사에서 전혈 헌혈을 20회 했습니다. 몇 년에 걸쳐 꾸준히 이어 온 일입니다.
     photo: assets/img/activities/blood-certs.webp
     photo_fit: contain
     photo_cap: 헌혈증서 20장
@@ -117,7 +125,7 @@ activities:
   - id: meeting
     when: "2025.10"
     title: 부총리 SSAFY 방문 교육생 간담회 참석
-    body: 부총리 겸 기획재정부 장관이 SSAFY를 찾아 연 교육생 간담회에 참석했습니다. 자치회 교육생 사전 면담을 거쳐 참석자로 뽑혔고, 세무학을 전공하고 AI와 IT를 함께 공부하는 진로에 대해 질문하고 이야기를 나눴습니다.
+    body: 자치회 교육생 사전 면담을 거쳐 참석자로 뽑혔습니다. 부총리에게 세무학을 전공하고 AI와 IT를 함께 공부하는 진로에 대해 질문하고 이야기를 나눴습니다.
     photo: ""
     photo_slot: 활동 사진 칸은 두지 않음. 관련 기사는 아래 press 묶음이 이 카드 안에 링크 미리보기로 붙는다
 

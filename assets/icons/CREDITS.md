@@ -35,3 +35,8 @@
 | Vite | vite.svg | #9135FF | - | - |
 | Vitest | vitest.svg | #00FF74 | - | - |
 | Vue.js | vuedotjs.svg | #4FC08D | CC-BY-NC-SA-4.0 | https://github.com/vuejs/art/blob/a1c78b74569b70a25300925b4eacfefcc143b8f6/README.md |
+| JavaScript | javascript.svg | #F7DF1E | MIT | - |
+| C++ | cplusplus.svg | #00599C | - | - |
+| MySQL | mysql.svg | #4479A1 | - | https://www.mysql.com/about/legal/logos.html |
+| Flutter | flutter.svg | #02569B | - | https://flutter.dev/brand |
+| GitLab | gitlab.svg | #FC6D26 | - | https://about.gitlab.com/handbook/marketing/corporate-marketing/brand-activation/trademark-guidelines/ |
