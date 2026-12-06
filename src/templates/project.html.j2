@@ -1,0 +1,71 @@
+{% extends "base.html.j2" %}
+{% macro link_href(u) %}{% if u.startswith('/') %}{{ root }}{{ u[1:] }}{% else %}{{ u }}{% endif %}{% endmacro %}
+{% block main %}
+<div class="wrap">
+  <p class="crumb"><a href="{{ root }}#all">← 전체 프로젝트</a></p>
+  <header class="phead">
+    <p class="ctx">{{ p.org }}</p>
+    <h1>{{ p.name }}{% if p.alias %} <span class="alias">{{ p.alias }}</span>{% endif %}</h1>
+    <p class="one">{{ p.one }}</p>
+    <dl class="pmeta">
+      <div><dt>기간</dt><dd>{{ p.when }}</dd></div>
+      <div><dt>인원</dt><dd>{{ p.team }}</dd></div>
+      <div><dt>맡은 일</dt><dd>{{ p.role }}</dd></div>
+      <div><dt>결과 · 공개</dt><dd>{{ p.result }}<br><span class="sub">{{ p.status }}</span></dd></div>
+    </dl>
+    {% if p.links %}
+    <div class="btns plinks">
+      {% for label, url in p.links %}<a class="btn{% if loop.first %} primary{% endif %}" href="{{ link_href(url) }}">{{ label }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </header>
+</div>
+
+<div class="wrap pbody">
+  <nav class="toc" aria-label="이 페이지 목차">
+    {% for s in p.sections %}<a href="#{{ s.id }}">{{ s.title }}</a>{% endfor %}
+    <a href="#stack">기술</a>
+  </nav>
+  <div>
+    {% for s in p.sections %}
+    <section class="psec" id="{{ s.id }}">
+      <h2>{{ s.title }}</h2>
+      {% if s.type == "text" %}
+        {% for para in s.paras %}<p>{{ para }}</p>{% endfor %}
+      {% elif s.type == "list" %}
+        <ul>{% for it in s["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
+      {% elif s.type == "decisions" %}
+        <div class="decisions">
+          {% for d in s["items"] %}<div class="decision"><h3>{{ d.h }}</h3><p>{{ d.p }}</p></div>{% endfor %}
+        </div>
+      {% elif s.type == "flow" %}
+        <ol class="flow">
+          {% for h, d in s.steps %}<li><b>{{ h }}</b><span>{{ d }}</span></li>{% endfor %}
+        </ol>
+        {% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
+      {% elif s.type == "gallery" %}
+        <div class="gallery{% if s.kind == 'phones' %} phones{% endif %}">
+          {% for g in s.shots %}
+          <figure class="shot{% if g.full %} full{% endif %}">
+            {{ img(g.src, g.alt) }}
+            <figcaption>{{ g.cap }}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+    {% endfor %}
+    <section class="psec" id="stack">
+      <h2>기술</h2>
+      <p class="pstack">{{ p.stack|join(", ") }}</p>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="다른 프로젝트">
+    {% if prev %}<a class="prev" href="{{ root }}projects/{{ prev.slug }}/">이전 프로젝트<b>{{ prev.name }}</b></a>{% endif %}
+    {% if next %}<a class="next" href="{{ root }}projects/{{ next.slug }}/">다음 프로젝트<b>{{ next.name }}</b></a>{% endif %}
+  </nav>
+</div>
+{% endblock %}

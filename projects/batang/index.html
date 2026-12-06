@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BATANG | 양대천 포트폴리오</title>
+<meta name="description" content="건축가가 기획 단계 설계안을 보여 주고 건축주가 확인하고 의견을 남기는 건축 설계 소통 웹 플랫폼입니다. 말로 들어온 설계 변경 요청을 구조화하고 검증해 도면에 반영하는 부분을 맡았습니다.">
+<link rel="canonical" href="https://bigskyyang.vercel.app/projects/batang/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="BATANG | 양대천 포트폴리오">
+<meta property="og:description" content="건축가가 기획 단계 설계안을 보여 주고 건축주가 확인하고 의견을 남기는 건축 설계 소통 웹 플랫폼입니다. 말로 들어온 설계 변경 요청을 구조화하고 검증해 도면에 반영하는 부분을 맡았습니다.">
+<meta property="og:url" content="https://bigskyyang.vercel.app/projects/batang/">
+<meta property="og:image" content="https://bigskyyang.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061154">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">양대천</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../#projects">프로젝트</a>
+      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#activities">활동</a>
+      <a href="../../#contact">연락</a>
+      <a class="pdf" href="../../portfolio.pdf">PDF</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <p class="crumb"><a href="../../#all">← 전체 프로젝트</a></p>
+  <header class="phead">
+    <p class="ctx">SSAFY 2학기 자율 프로젝트</p>
+    <h1>BATANG</h1>
+    <p class="one">건축가가 기획 단계 설계안을 보여 주고 건축주가 확인하고 의견을 남기는 건축 설계 소통 웹 플랫폼입니다. 말로 들어온 설계 변경 요청을 구조화하고 검증해 도면에 반영하는 부분을 맡았습니다.</p>
+    <dl class="pmeta">
+      <div><dt>기간</dt><dd>2026.05</dd></div>
+      <div><dt>인원</dt><dd>7인 팀</dd></div>
+      <div><dt>맡은 일</dt><dd>LLM 변경 요청 구조화, 검증 후 도면 반영</dd></div>
+      <div><dt>결과 · 공개</dt><dd>2학기 자율 프로젝트 우수상 (팀)<br><span class="sub">팀 수상 · 코드 비공개(SSAFY)</span></dd></div>
+    </dl>
+    
+  </header>
+</div>
+
+<div class="wrap pbody">
+  <nav class="toc" aria-label="이 페이지 목차">
+    <a href="#problem">문제</a><a href="#flow">변경 요청 처리 흐름 (맡은 부분)</a><a href="#decisions">고민한 지점</a><a href="#result">결과</a>
+    <a href="#stack">기술</a>
+  </nav>
+  <div>
+    
+    <section class="psec" id="problem">
+      <h2>문제</h2>
+      
+        <p>건축주가 &#34;거실에 창문 달아줘&#34;처럼 말로 변경을 요청하면 어느 층, 어느 벽인지 같은 정보가 자주 빠집니다. 그대로 도면에 반영하면 엉뚱한 곳이 바뀌거나 겹치는 배치가 생깁니다.</p>
+      
+    </section>
+    
+    <section class="psec" id="flow">
+      <h2>변경 요청 처리 흐름 (맡은 부분)</h2>
+      
+        <ol class="flow">
+          <li><b>자연어 요청</b><span>사용자가 말로 변경을 요청</span></li><li><b>형식 정리</b><span>LLM으로 작업·공간·층을 나누고 Pydantic과 instructor로 응답 형식을 고정</span></li><li><b>대상 확인</b><span>요청한 층과 공간이 있는지, 후보가 여럿인지 확인. 1층과 2층에 모두 거실이 있으면 어느 층인지 다시 물음</span></li><li><b>배치 확인</b><span>Shapely로 경계를 벗어나거나 기존 요소와 겹치는지 계산</span></li><li><b>반영 또는 안내</b><span>통과하면 도면에 반영하고, 실패하면 이유를 보여 줌</span></li>
+        </ol>
+        <p class="note">코드와 화면은 SSAFY 팀 저장소에 있어 공개하지 않습니다. 이 흐름은 설명을 위해 다시 정리한 것입니다.</p>
+      
+    </section>
+    
+    <section class="psec" id="decisions">
+      <h2>고민한 지점</h2>
+      
+        <div class="decisions">
+          <div class="decision"><h3>검증 조건의 강도</h3><p>조건이 엄격하면 정상 요청인데도 창문이 생기지 않았고, 느슨하면 의도와 다른 곳에 창문이 생겼습니다. 조건을 하나씩 바꿔 가며 같은 요청의 결과를 비교하고, 결과 도면에서 요소가 겹치는 곳이 없는지 직접 확인했습니다. 별도의 정량 지표는 두지 않았습니다.</p></div><div class="decision"><h3>현업 의견 반영</h3><p>건축학과 학생에게 사용성과 현업과의 차이를 여러 번 물어 기능 범위를 정했습니다.</p></div>
+        </div>
+      
+    </section>
+    
+    <section class="psec" id="result">
+      <h2>결과</h2>
+      
+        <ul><li>팀 결과로 SSAFY 2학기 자율 프로젝트 우수상(서울 2반 3등, 2026.05.21)을 받았습니다.</li><li>서비스의 나머지 기능과 배포는 팀원들이 나눠 맡았고, 이 페이지의 내용은 제가 맡은 변경 요청 처리 부분입니다.</li></ul>
+      
+    </section>
+    
+    <section class="psec" id="stack">
+      <h2>기술</h2>
+      <p class="pstack">Python, FastAPI, Pydantic, instructor, Shapely, LLM API</p>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="다른 프로젝트">
+    <a class="prev" href="../../projects/jeongcheck/">이전 프로젝트<b>대구 정Check</b></a>
+    <a class="next" href="../../projects/billage/">다음 프로젝트<b>빌리지</b></a>
+  </nav>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>양대천 · <a href="mailto:bigskyyang@gmail.com">bigskyyang@gmail.com</a> · <a href="https://github.com/BigskyYang">GitHub</a></p>
+    <p>2026.12 갱신</p>
+  </div>
+</footer>
+</body>
+</html>

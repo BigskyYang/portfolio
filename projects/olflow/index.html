@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLFLOW | 양대천 포트폴리오</title>
+<meta name="description" content="공연이 끝나면 관객 차량이 같은 출구로 몰립니다. 올림픽공원 입출차 기록으로 출구별 출차량을 예보하고, 로비·운영자·모바일 화면으로 출구와 출발 시각을 나눠 안내합니다.">
+<link rel="canonical" href="https://bigskyyang.vercel.app/projects/olflow/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="OLFLOW | 양대천 포트폴리오">
+<meta property="og:description" content="공연이 끝나면 관객 차량이 같은 출구로 몰립니다. 올림픽공원 입출차 기록으로 출구별 출차량을 예보하고, 로비·운영자·모바일 화면으로 출구와 출발 시각을 나눠 안내합니다.">
+<meta property="og:url" content="https://bigskyyang.vercel.app/projects/olflow/">
+<meta property="og:image" content="https://bigskyyang.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061154">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">양대천</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../#projects">프로젝트</a>
+      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#activities">활동</a>
+      <a href="../../#contact">연락</a>
+      <a class="pdf" href="../../portfolio.pdf">PDF</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <p class="crumb"><a href="../../#all">← 전체 프로젝트</a></p>
+  <header class="phead">
+    <p class="ctx">한국체육산업개발 공공데이터 활용 경진대회 출품</p>
+    <h1>OLFLOW</h1>
+    <p class="one">공연이 끝나면 관객 차량이 같은 출구로 몰립니다. 올림픽공원 입출차 기록으로 출구별 출차량을 예보하고, 로비·운영자·모바일 화면으로 출구와 출발 시각을 나눠 안내합니다.</p>
+    <dl class="pmeta">
+      <div><dt>기간</dt><dd>2026.11 – 12</dd></div>
+      <div><dt>인원</dt><dd>개인</dd></div>
+      <div><dt>맡은 일</dt><dd>데이터 수집·분석, 예보 모델, 화면 3종</dd></div>
+      <div><dt>결과 · 공개</dt><dd>대회 출품<br><span class="sub">코드 공개 · 데모</span></dd></div>
+    </dl>
+    
+    <div class="btns plinks">
+      <a class="btn primary" href="https://olflow.vercel.app/demo">데모 보기</a><a class="btn" href="https://github.com/BigskyYang/olflow">GitHub</a>
+    </div>
+    
+  </header>
+</div>
+
+<div class="wrap pbody">
+  <nav class="toc" aria-label="이 페이지 목차">
+    <a href="#problem">문제</a><a href="#decisions">데이터를 보며 내린 판단</a><a href="#screens">화면</a><a href="#role">한 일</a>
+    <a href="#stack">기술</a>
+  </nav>
+  <div>
+    
+    <section class="psec" id="problem">
+      <h2>문제</h2>
+      
+        <p>올림픽공원은 공연이 끝나면 관객 차량이 한꺼번에 같은 출구로 나갑니다. 공연 일정, 날씨 자료와 2025년 입출차 기록으로 공연별 출구 출차량을 미리 계산하고, 차량 일부가 조금 늦게 출발하도록 안내하면 혼잡이 얼마나 줄어드는지 봤습니다.</p><p>입출차 기록은 원천 241만 건 중 공개 API로 받을 수 있었던 95.6만 건을 정제해 94.9만 건을 썼습니다. 달마다 받은 비율이 35~100%로 달라, 받은 비율의 역수로 가중해 보정했습니다.</p>
+      
+    </section>
+    
+    <section class="psec" id="decisions">
+      <h2>데이터를 보며 내린 판단</h2>
+      
+        <div class="decisions">
+          <div class="decision"><h3>엑셀 행 한도에서 끊긴 달을 뺐습니다</h3><p>8·9·12월 자료만 건수가 65,534건 안팎으로, 엑셀 행 한도(65,536행) 바로 아래에서 끊겨 있었습니다. 원천 파일에서 잘린 것으로 보고 절대 수치를 쓰는 분석은 3~7월 자료로 한정했습니다.</p></div><div class="decision"><h3>복잡한 모델 대신 기준선을 썼습니다</h3><p>3~6월 공연 47개 묶음으로 만들고 7월 12개 묶음으로 검증했습니다. 피크 15분 출차량 오차(MAPE)는 장소별 평균 곡선에 관객 규모를 곱한 기준선이 22.1%, LightGBM이 27.8%였습니다. 출차가 끝나는 시각의 오차는 LightGBM이 16.2분으로 기준선(23.8분)보다 작았지만, 미리 정한 주 지표는 피크 오차였고 검증 묶음이 12개뿐이라 설명하기 쉬운 기준선을 서비스에 썼습니다.</p></div><div class="decision"><h3>출발 분산 효과는 모의실험으로만 제시했습니다</h3><p>가장 붐비는 30분 구간의 공연 차량 20%가 30분 늦게 나간다고 두면 피크 15분 출차량이 평균 7.6% 줄었습니다. 실제 관객이 안내를 따를지는 검증하지 못했으므로 가정으로 표시했습니다.</p></div>
+        </div>
+      
+    </section>
+    
+    <section class="psec" id="screens">
+      <h2>화면</h2>
+      
+        <div class="gallery">
+          
+          <figure class="shot full">
+            <img src="../../assets/ol-signage.webp" alt="OLFLOW 로비 안내 화면" width="1400" height="788" loading="lazy" decoding="async">
+            <figcaption>로비 안내 화면. 출구별 예상 대기 시간과 권장 출발 시각</figcaption>
+          </figure>
+          
+          <figure class="shot">
+            <img src="../../assets/ol-admin.webp" alt="OLFLOW 운영 화면" width="1400" height="875" loading="lazy" decoding="async">
+            <figcaption>운영 화면. 화면마다 안내할 출구를 승인하고 비상 모드로 전환</figcaption>
+          </figure>
+          
+          <figure class="shot">
+            <img src="../../assets/ol-mobile.webp" alt="OLFLOW 모바일 화면" width="375" height="812" loading="lazy" decoding="async">
+            <figcaption>관객용 모바일 화면</figcaption>
+          </figure>
+          
+        </div>
+      
+    </section>
+    
+    <section class="psec" id="role">
+      <h2>한 일</h2>
+      
+        <ul><li>혼자 진행했습니다. 공공데이터 API(KOPIS 공연, 기상청, 서울시) 수집, 입출차 기록 정제, 예보 모델 비교, 모의실험, 기획서를 맡았습니다.</li><li>Next.js로 화면 3종을 만들었습니다. 운영자가 안내를 승인하거나 취소하고, 비상 시에는 모든 화면을 &#34;안내 요원의 지시에 따라 주세요&#34;로 바꿉니다.</li><li>구현에는 AI 코딩 도구를 썼고, 자료에서 뺄 달, 모델 선택, 모의실험 가정은 직접 정했습니다.</li></ul>
+      
+    </section>
+    
+    <section class="psec" id="stack">
+      <h2>기술</h2>
+      <p class="pstack">Python, pandas, LightGBM, Next.js, TypeScript, Leaflet, Recharts, 공공데이터 API</p>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="다른 프로젝트">
+    <a class="prev" href="../../projects/saju/">이전 프로젝트<b>AI 사주 풀이 서비스</b></a>
+    <a class="next" href="../../projects/chaeum/">다음 프로젝트<b>채움</b></a>
+  </nav>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>양대천 · <a href="mailto:bigskyyang@gmail.com">bigskyyang@gmail.com</a> · <a href="https://github.com/BigskyYang">GitHub</a></p>
+    <p>2026.12 갱신</p>
+  </div>
+</footer>
+</body>
+</html>

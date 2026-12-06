@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>{{ site.name }} 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@page { size: A4; margin: 12mm 14mm 11mm; }
+:root { --ink:#15181c; --text:#2b3036; --sub:#5b636c; --line:#e2e5e8; --accent:#0f766e; --accent-ink:#0b5e58; --soft:#f5f6f4; --accent-soft:#e7f3f1; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; color: var(--text); font-size: 8.9pt; line-height: 1.55; word-break: keep-all; }
+h1, h2, h3 { color: var(--ink); margin: 0; letter-spacing: -0.02em; line-height: 1.3; }
+p { margin: 0; }
+a { color: var(--accent-ink); text-decoration: none; }
+img { display: block; max-width: 100%; }
+.page { break-after: page; position: relative; }
+.page:last-child { break-after: auto; }
+.top { display: flex; justify-content: space-between; font-size: 8pt; color: var(--sub); border-bottom: 1px solid var(--line); padding-bottom: 5pt; margin-bottom: 14pt; }
+.kicker { color: var(--accent-ink); font-weight: 600; font-size: 10pt; margin-bottom: 6pt; }
+.cover { display: grid; grid-template-columns: 1fr 44mm; gap: 10mm; align-items: start; }
+.cover h1 { font-size: 24pt; margin-bottom: 8pt; }
+.cover .intro p { font-size: 10.5pt; margin-bottom: 6pt; }
+.cover img { width: 44mm; aspect-ratio: 3/4; object-fit: cover; border-radius: 4pt; }
+.facts { display: grid; grid-template-columns: 16mm 1fr; gap: 3pt 8pt; margin-top: 10pt; font-size: 9.4pt; }
+.facts dt { color: var(--sub); }
+.facts dd { margin: 0; }
+h2.sec { font-size: 12pt; margin: 12pt 0 6pt; padding-bottom: 4pt; border-bottom: 1.2pt solid var(--ink); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li { display: grid; grid-template-columns: 22mm 1fr; gap: 6pt; padding: 2.5pt 0; border-bottom: 1px solid var(--line); font-size: 9pt; }
+.rows .when { color: var(--sub); }
+.rows .note { display: block; color: var(--sub); font-size: 8.4pt; }
+table { width: 100%; border-collapse: collapse; font-size: 8.3pt; }
+th { text-align: left; color: var(--sub); font-weight: 600; border-bottom: 1.2pt solid var(--ink); padding: 4pt 6pt 4pt 0; }
+td { border-bottom: 1px solid var(--line); padding: 3pt 6pt 3pt 0; vertical-align: top; }
+td.n b { color: var(--ink); }
+td.n span, td.r span { display: block; color: var(--sub); font-size: 8.2pt; }
+td.w { white-space: nowrap; color: var(--sub); }
+.proj h1 { font-size: 19pt; margin-bottom: 5pt; }
+.proj .ctx { color: var(--accent-ink); font-weight: 600; font-size: 9pt; margin-bottom: 3pt; }
+.proj .one { font-size: 10pt; margin-bottom: 8pt; }
+.meta { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.2pt solid var(--ink); border-bottom: 1px solid var(--line); margin-bottom: 10pt; }
+.meta div { padding: 5pt 6pt 5pt 0; font-size: 8.8pt; }
+.meta dt { color: var(--sub); font-size: 7.8pt; }
+.meta dd { margin: 0; color: var(--ink); }
+.links { font-size: 8.6pt; margin: -4pt 0 10pt; color: var(--sub); }
+.links a { margin-right: 10pt; }
+.psec { margin-bottom: 7pt; }
+.psec h3 { font-size: 10.6pt; margin-bottom: 4pt; }
+.psec ul { margin: 0; padding-left: 13pt; }
+.psec li { margin-bottom: 3pt; }
+.dec { border-left: 2pt solid var(--accent); padding-left: 8pt; margin-bottom: 6pt; }
+.dec b { color: var(--ink); display: block; }
+.flow { list-style: none; margin: 0; padding: 0; counter-reset: f; }
+.flow li { counter-increment: f; display: grid; grid-template-columns: 6mm 26mm 1fr; gap: 4pt; padding: 3pt 0; border-bottom: 1px solid var(--line); font-size: 8.8pt; }
+.flow li::before { content: counter(f); color: var(--accent-ink); font-weight: 700; }
+.flow b { color: var(--ink); }
+.note { color: var(--sub); font-size: 8.4pt; margin-top: 4pt; }
+.shots { display: flex; gap: 6pt; margin: 4pt 0 8pt; align-items: flex-start; }
+.shots figure { margin: 0; flex: 1; }
+.shots img { border: 1px solid var(--line); border-radius: 3pt; width: 100%; height: 46mm; object-fit: cover; object-position: top; background: var(--soft); }
+.shots.big img { height: 62mm; }
+.shots.phones img { height: 62mm; object-fit: contain; }
+.shots figcaption { font-size: 7.8pt; color: var(--sub); margin-top: 2pt; }
+.stack { font-size: 8.6pt; color: var(--sub); }
+.half { break-inside: avoid; padding-bottom: 8pt; margin-bottom: 10pt; border-bottom: 1px solid var(--line); }
+.half:last-child { border-bottom: 0; }
+.half h2 { font-size: 14pt; margin-bottom: 3pt; }
+.acts { display: grid; grid-template-columns: 1fr; gap: 6pt; }
+.act b { color: var(--ink); }
+.act .when { color: var(--sub); font-size: 8.4pt; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="top"><span>{{ site.name }} 포트폴리오</span><span>{{ site.url | replace("https://", "") }} · {{ site.updated }}</span></div>
+  <div class="cover">
+    <div>
+      <p class="kicker">{{ site.hero.kicker }}</p>
+      <h1>{{ site.hero.heading }}</h1>
+      <div class="intro">{% for p in site.hero.intro %}<p>{{ p }}</p>{% endfor %}</div>
+      <dl class="facts">
+        {% for k, v in site.hero.facts %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+        <dt>연락</dt><dd>{{ site.email }}</dd>
+        <dt>웹</dt><dd><a href="{{ site.url }}">{{ site.url | replace("https://", "") }}</a> · <a href="{{ site.github }}">{{ site.github | replace("https://", "") }}</a></dd>
+      </dl>
+    </div>
+    <img src="{{ base }}{{ site.photo }}" alt="{{ site.name }} 사진">
+  </div>
+
+  <h2 class="sec">프로젝트</h2>
+  <table>
+    <thead><tr><th>기간</th><th>프로젝트 · 맡은 일</th><th>인원</th><th>결과 · 공개</th></tr></thead>
+    <tbody>
+    {% for p in projects %}
+    <tr><td class="w">{{ p.when }}</td><td class="n"><b>{{ p.name }}</b><span>{{ p.role }}</span></td><td class="w">{{ p.team }}</td><td class="r">{{ p.result }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="page">
+  <div class="top"><span>{{ site.name }} 포트폴리오</span><span>이력</span></div>
+  <h2 class="sec" style="margin-top:0">걸어온 길</h2>
+  <div class="cols">
+    <div>{% for p in site.story %}<p style="margin-bottom:6pt">{{ p }}</p>{% endfor %}</div>
+    <ul class="rows">
+      {% for e in site.education %}<li><span class="when">{{ e.when }}</span><span>{{ e.what }}<span class="note">{{ e.note }}</span></span></li>{% endfor %}
+    </ul>
+  </div>
+  <div class="cols">
+    <div>
+      <h2 class="sec">수상</h2>
+      <ul class="rows">{% for a in site.awards %}<li><span class="when">{{ a.when }}</span><span>{{ a.what }}<span class="note">{{ a.note }}</span></span></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h2 class="sec">자격</h2>
+      <ul class="rows">{% for c in site.certs %}<li><span class="when">{{ c.when }}</span><span>{{ c.what }}{% if c.note %}<span class="note">{{ c.note }}</span>{% endif %}</span></li>{% endfor %}</ul>
+    </div>
+  </div>
+  <h2 class="sec">기술</h2>
+  <ul class="rows">
+    {% for g in site.skills %}<li><span class="when">{{ g.group }}</span><span>{% for name, where in g["items"] %}{{ name }}{% if not loop.last %}, {% endif %}{% endfor %}</span></li>{% endfor %}
+  </ul>
+  <h2 class="sec">활동</h2>
+  <div class="acts">
+    {% for a in site.activities %}<p class="act"><b>{{ a.title }}</b> <span class="when">{{ a.when }}</span><br>{{ a.body }}</p>{% endfor %}
+  </div>
+</section>
+
+{% for p in featured %}
+<section class="page proj">
+  <div class="top"><span>{{ site.name }} 포트폴리오</span><span>대표 프로젝트 {{ loop.index }}</span></div>
+  <p class="ctx">{{ p.org }}</p>
+  <h1>{{ p.name }}{% if p.alias %} <span style="font-size:11pt;color:var(--sub);font-weight:500">{{ p.alias }}</span>{% endif %}</h1>
+  <p class="one">{{ p.one }}</p>
+  <dl class="meta">
+    <div><dt>기간</dt><dd>{{ p.when }}</dd></div>
+    <div><dt>인원</dt><dd>{{ p.team }}</dd></div>
+    <div><dt>맡은 일</dt><dd>{{ p.role }}</dd></div>
+    <div><dt>결과 · 공개</dt><dd>{{ p.result }}</dd></div>
+  </dl>
+  {% if p.links %}<p class="links">{% for label, url in p.links %}<a href="{{ abs(url) }}">{{ label }}: {{ abs(url) | replace("https://", "") }}</a>{% endfor %}</p>{% endif %}
+  {% for s in p.sections %}
+    {% if s.type == "gallery" %}
+      <div class="shots{% if s.kind == 'phones' %} phones{% endif %}{% if p.wide %} big{% endif %}">
+        {% for g in (s.shots if s.kind == 'phones' else s.shots[:3]) %}<figure><img src="{{ base }}{{ g.src }}" alt="{{ g.alt }}"><figcaption>{{ g.cap }}</figcaption></figure>{% endfor %}
+      </div>
+    {% else %}
+    <div class="psec">
+      <h3>{{ s.title }}</h3>
+      {% if s.type == "text" %}{% for para in s.paras %}<p>{{ para }}</p>{% endfor %}
+      {% elif s.type == "list" %}<ul>{% for it in s["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
+      {% elif s.type == "decisions" %}{% for d in s["items"] %}<div class="dec"><b>{{ d.h }}</b>{{ d.p }}</div>{% endfor %}
+      {% elif s.type == "flow" %}<ol class="flow">{% for h, d in s.steps %}<li><b>{{ h }}</b><span>{{ d }}</span></li>{% endfor %}</ol>{% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
+      {% endif %}
+    </div>
+    {% endif %}
+  {% endfor %}
+  <p class="stack">기술: {{ p.stack|join(", ") }}</p>
+</section>
+{% endfor %}
+
+{% for pair in others|batch(2) %}
+<section class="page">
+  <div class="top"><span>{{ site.name }} 포트폴리오</span><span>그 밖의 프로젝트</span></div>
+  {% for p in pair %}
+  <div class="half proj">
+    <p class="ctx">{{ p.org }}</p>
+    <h2>{{ p.name }}{% if p.alias %} <span style="font-size:10pt;color:var(--sub);font-weight:500">{{ p.alias }}</span>{% endif %}</h2>
+    <p class="one">{{ p.one }}</p>
+    <dl class="meta">
+      <div><dt>기간</dt><dd>{{ p.when }}</dd></div>
+      <div><dt>인원</dt><dd>{{ p.team }}</dd></div>
+      <div><dt>맡은 일</dt><dd>{{ p.role }}</dd></div>
+      <div><dt>결과 · 공개</dt><dd>{{ p.result }}</dd></div>
+    </dl>
+    {% for s in p.sections if s.type in ["list", "decisions"] %}{% if loop.index <= 1 %}
+    <div class="psec"><h3>{{ s.title }}</h3>
+      {% if s.type == "list" %}<ul>{% for it in s["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
+      {% else %}{% for d in s["items"] %}<div class="dec"><b>{{ d.h }}</b>{{ d.p }}</div>{% endfor %}{% endif %}
+    </div>
+    {% endif %}{% endfor %}
+    {% if p.links %}<p class="links">{% for label, url in p.links %}<a href="{{ abs(url) }}">{{ label }}</a>{% endfor %}</p>{% endif %}
+    <p class="stack">기술: {{ p.stack|join(", ") }}</p>
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
+
+</body>
+</html>

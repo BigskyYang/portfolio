@@ -1,0 +1,119 @@
+# 공개 데이터: 웹, GitHub 프로필 README, PDF가 모두 이 파일과 projects.yaml을 읽는다.
+# 비공개 메모·확인 질문은 이 저장소에 두지 않는다.
+
+name: 양대천
+name_en: Yang Daecheon
+url: https://bigskyyang.vercel.app
+email: bigskyyang@gmail.com
+github: https://github.com/BigskyYang
+github_user: BigskyYang
+updated: 2026.12
+photo: assets/profile.webp
+
+title: 양대천 포트폴리오
+description: 데이터 분석부터 서비스 구현까지. 세무학 전공, SSAFY 14기 우수 수료, iM Digital Banker Academy 데이터 분석 과정. AI 사주 서비스, OLFLOW, BATANG, NBTI 등 프로젝트.
+
+hero:
+  kicker: 데이터 분석 · AI 서비스 · 소프트웨어 개발
+  heading: 안녕하세요, 양대천입니다.
+  intro:
+    - 세무학을 전공하고 SSAFY 14기에서 웹·앱 개발을 배워 우수 수료했습니다. 지금은 iM Digital Banker Academy에서 데이터 분석을 공부하고 있습니다.
+    - 공공·금융 데이터를 정리하고 분석하는 일부터 그 결과를 웹 화면과 LLM 기능으로 만드는 일까지 해 왔습니다. 혼자 만든 AI 사주 서비스는 지인 30여 명에게 무료로 풀이해 주고, 받은 의견으로 고쳐 가고 있습니다.
+  facts:
+    - [교육, "SSAFY 14기 우수 수료 (2026.06) · iM Digital Banker Academy 수강 중"]
+    - [전공, "서울시립대학교 세무학과 (2024.08 졸업)"]
+    - [수상, "SSAFY 프로젝트 우수상 2회, 1학기 성적우수상"]
+    - [자격, "ADsP, SQLD"]
+
+# 첫 화면 아래 짧은 경로 이야기 (About)
+story:
+  - 주식, 채권, 가상자산에 투자하며 단기 트레이딩과 기술적 분석에 빠져 있던 시기가 있었습니다. 감정에 휘둘리는 매매를 줄이려고 보조지표로 신호를 만들어 자동으로 주문하는 프로그램을 짰고, 이것이 처음 해 본 개발이었습니다. 수익은 좋지 않았지만, 혼자 공부하는 데 한계를 느끼고 개발을 제대로 배우기로 했습니다.
+  - SSAFY 14기에서 1년 동안 Python, Django·Vue, React, Kotlin으로 팀 프로젝트 네 개를 했고, 그중 두 개가 우수상을 받았습니다. 같은 기간 반 자치회를 맡았습니다.
+  - 수료 후에는 iM Digital Banker Academy에서 데이터 분석을 배우며 공공데이터 공모전과 팀 과제를 하고 있고, 따로 AI 사주 서비스를 혼자 만들고 있습니다. 세무학 전공과 새로 배운 기술을 함께 쓸 수 있는 일을 찾고 있습니다.
+
+education:
+  - when: "2026.08 – 수강 중"
+    what: iM Digital Banker Academy
+    note: iM뱅크 데이터분석 전문가 양성과정
+  - when: "2025.07 – 2026.06"
+    what: 삼성청년SW·AI아카데미(SSAFY) 14기
+    note: 1,628시간 · 우수 수료(상위 30%) · SW역량테스트 모의 A등급
+  - when: "2017.02 – 2024.08"
+    what: 서울시립대학교 세무학과
+    note: 세무학사 · 회계, 세법, 경제 전공
+
+awards:
+  - when: "2026.05"
+    what: SSAFY 2학기 자율 프로젝트 우수상
+    note: 삼성전자 · 서울 2반 3등 · 팀(BATANG)
+  - when: "2025.12"
+    what: SSAFY 1학기 관통 프로젝트 우수상
+    note: 삼성전자 · 서울 2반 2등 · 팀(머니빈)
+  - when: "2025.12"
+    what: SSAFY 1학기 성적우수상
+    note: 삼성전자 · 서울 2반 3등 · 개인
+  - when: "2022.09"
+    what: 이 달의 우수 사회복무요원
+    note: 경인지방병무청 · 노인 주간보호센터 복무
+    link: https://www.kihoilbo.co.kr/news/articleView.html?idxno=995004
+    link_label: 기사
+
+certs:
+  - when: "2026.05"
+    what: TOEIC Speaking IH (150)
+  - when: "2026.03"
+    what: SQLD
+    note: 한국데이터산업진흥원
+  - when: "2026.03"
+    what: ADsP
+    note: 한국데이터산업진흥원
+  - when: "2026.03"
+    what: 정보처리기사 필기 합격
+    note: 실기 결과 발표 전
+
+# 활동. photo가 비어 있으면 공개 빌드에서는 사진 칸 없이 글만 보이고,
+# --draft 빌드에서만 노란 사진 자리 표시가 보인다.
+activities:
+  - id: ca
+    when: "2025.07 – 2026.06"
+    title: SSAFY 반 자치회
+    body: 서울 2반 자치회를 1년 동안 맡았습니다. 매달 동기 두세 명씩 돌아가며 만나 불편한 점을 듣고, 간식 구성과 반 행사, 학급비 쓰임에 반영했습니다. 2학기에는 교육생 전체 행사 기획 회의에 참여했습니다.
+    photo: ""
+    photo_slot: 자치회 활동 사진 (4:3, 가로 1600px 이상)
+  - id: meeting
+    when: "2025.10"
+    title: 부총리 SSAFY 방문 교육생 간담회 참석
+    body: 부총리 겸 기획재정부 장관이 SSAFY를 찾아 연 교육생 간담회에 참석했습니다. 자치회 교육생 사전 면담을 거쳐 참석자로 뽑혔고, 세무학 전공자로서 AI와 IT를 함께 공부하는 진로를 두고 질문하고 이야기를 나눴습니다.
+    link: https://www.etoday.co.kr/news/view/2512471
+    link_label: 이투데이 사진 기사
+    photo: ""
+    photo_slot: 간담회 본인 사진 (4:3, 제3자 얼굴 동의 또는 흐림 처리)
+  - id: blood
+    when: "대한적십자사"
+    title: 전혈 헌혈 20회
+    body: 꾸준히 전혈 헌혈을 해 왔고, 지금까지 20회 참여했습니다.
+    photo: ""
+    photo_slot: 헌혈증서 모음 사진 (4:3, 이름·번호 가림)
+
+skills:
+  - group: 데이터 분석
+    items:
+      - [Python · pandas, "OLFLOW 입출차 기록 정제, 정Check 격자 결합, 법인 고객 패널 분석"]
+      - [scikit-learn · LightGBM, "NBTI 군집·예측 모델, OLFLOW 출차량 예보 비교"]
+      - [GeoPandas · 공간 데이터, "정Check 상가 점 자료를 500m 격자에 결합"]
+      - [SQL, "SQLD 취득, 프로그래머스 SQL 57문제"]
+  - group: 서비스 개발
+    items:
+      - [React · TypeScript, "AI 사주 웹, OLFLOW 화면 3종, NBTI, 채움 시제품, Draft-Go"]
+      - [Python 백엔드, "AI 사주 FastAPI 서버, 머니빈 Django"]
+      - [Vue.js, "머니빈 프론트엔드"]
+      - [Kotlin Android, "빌리지 화면, Keystore와 생체인증"]
+  - group: AI·LLM 기능
+    items:
+      - [LLM 출력 구조화, "BATANG 변경 요청을 Pydantic 필드로 고정, Draft-Go SWOT 형식"]
+      - [LLM 결과 검사, "AI 사주 풀이 문장과 계산 결과 자동 대조"]
+      - [AI 코딩 도구, "Claude Code·Codex로 구현하고 판단 기준과 검증은 직접 정함"]
+  - group: 도메인
+    items:
+      - [세무·회계, "세무학 전공, 금융 데이터 해석"]
+      - [금융 데이터, "iM 아카데미 법인 고객 패널(반출 제한 자료) 분석"]

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대구 정Check | 양대천 포트폴리오</title>
+<meta name="description" content="정책 담당자가 검토할 정책을 말로 입력하면 AI가 가진 데이터로 무엇을 확인할 수 있는지 먼저 따져 분석 계획서를 내고, 담당자가 승인하면 서버의 분석 도구가 실제 데이터로 계산하는 시제품입니다.">
+<link rel="canonical" href="https://bigskyyang.vercel.app/projects/jeongcheck/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="대구 정Check | 양대천 포트폴리오">
+<meta property="og:description" content="정책 담당자가 검토할 정책을 말로 입력하면 AI가 가진 데이터로 무엇을 확인할 수 있는지 먼저 따져 분석 계획서를 내고, 담당자가 승인하면 서버의 분석 도구가 실제 데이터로 계산하는 시제품입니다.">
+<meta property="og:url" content="https://bigskyyang.vercel.app/projects/jeongcheck/">
+<meta property="og:image" content="https://bigskyyang.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061154">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">양대천</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../#projects">프로젝트</a>
+      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#activities">활동</a>
+      <a href="../../#contact">연락</a>
+      <a class="pdf" href="../../portfolio.pdf">PDF</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <p class="crumb"><a href="../../#all">← 전체 프로젝트</a></p>
+  <header class="phead">
+    <p class="ctx">2026 AI Blockchain Challenge in Daegu 출품</p>
+    <h1>대구 정Check</h1>
+    <p class="one">정책 담당자가 검토할 정책을 말로 입력하면 AI가 가진 데이터로 무엇을 확인할 수 있는지 먼저 따져 분석 계획서를 내고, 담당자가 승인하면 서버의 분석 도구가 실제 데이터로 계산하는 시제품입니다.</p>
+    <dl class="pmeta">
+      <div><dt>기간</dt><dd>2026.09</dd></div>
+      <div><dt>인원</dt><dd>4인 팀</dd></div>
+      <div><dt>맡은 일</dt><dd>데이터 정제·결합, 상권 유형 설계, React 웹 화면</dd></div>
+      <div><dt>결과 · 공개</dt><dd>대회 출품<br><span class="sub">코드 공개 · 시연 영상</span></dd></div>
+    </dl>
+    
+    <div class="btns plinks">
+      <a class="btn primary" href="https://youtu.be/qsHHuV-lYqg">시연 영상</a><a class="btn" href="https://github.com/BigskyYang/daegu-jeongcheck">GitHub</a>
+    </div>
+    
+  </header>
+</div>
+
+<div class="wrap pbody">
+  <nav class="toc" aria-label="이 페이지 목차">
+    <a href="#overview">개요</a><a href="#role">맡은 일</a><a href="#screens">화면</a>
+    <a href="#stack">기술</a>
+  </nav>
+  <div>
+    
+    <section class="psec" id="overview">
+      <h2>개요</h2>
+      
+        <p>대구로페이 캐시백을 상권별로 차등 지원하는 정책을 예시로 만들었습니다. AI는 분석 계획과 설명을 맡고, 숫자는 서버의 분석 도구가 데이터로 계산합니다. 구청 정책 담당자를 사용자로 가정한 공모전 시제품입니다.</p>
+      
+    </section>
+    
+    <section class="psec" id="role">
+      <h2>맡은 일</h2>
+      
+        <ul><li>데이터 정제·결합. 상가·인허가 점 자료 215,453건 중 좌표가 있고 격자 안에 드는 211,474건을 SGIS 500m 격자 8,692개에 결합했습니다. 기관마다 다른 좌표계 5종을 하나로 맞추고, 작은 값이 가려진 통계 칸은 0이 아닌 결측으로 두었습니다.</li><li>상권 지표 4개 중 3개로 8개 유형을 나누고 나머지 하나로 유형 안 순위를 매겨 캐시백을 0/3/5%p로 배분했습니다. 처음 만든 경쟁 압력 지표가 수요 지표와 분모가 같아 둘의 순위 상관이 0.87로 나왔고, 분모를 인구와 종사자 수의 합으로 바꿔 0.48로 낮췄습니다.</li><li>React·Leaflet 웹 화면. AI 서버 담당 팀원과 계획·결과 JSON과 SSE 이벤트 형식을 먼저 정하고, 화면 쪽 수신 코드와 mock·replay·live 전환을 만들었습니다. Claude API 호출과 서버 도구는 팀원이 맡았습니다.</li></ul>
+      
+    </section>
+    
+    <section class="psec" id="screens">
+      <h2>화면</h2>
+      
+        <div class="gallery">
+          
+          <figure class="shot full">
+            <img src="../../assets/jc-plan.webp" alt="정Check 분석 계획서 화면" width="1400" height="875" loading="lazy" decoding="async">
+            <figcaption>AI가 먼저 내는 분석 계획서. 데이터별 적합도와 한계, 대체안을 보여 주고 승인을 받습니다.</figcaption>
+          </figure>
+          
+          <figure class="shot">
+            <img src="../../assets/jc-map.webp" alt="정Check 격자 지도 화면" width="1400" height="875" loading="lazy" decoding="async">
+            <figcaption>500m 격자별 추가 캐시백 구간</figcaption>
+          </figure>
+          
+          <figure class="shot">
+            <img src="../../assets/jc-report.webp" alt="정Check 결과 보고 화면" width="1400" height="875" loading="lazy" decoding="async">
+            <figcaption>분석 결과 보고 화면</figcaption>
+          </figure>
+          
+        </div>
+      
+    </section>
+    
+    <section class="psec" id="stack">
+      <h2>기술</h2>
+      <p class="pstack">Python, pandas, GeoPandas, React 19, Vite, Leaflet, Recharts</p>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="다른 프로젝트">
+    <a class="prev" href="../../projects/oneteam/">이전 프로젝트<b>법인 고객 거래 위축 신호 분석</b></a>
+    <a class="next" href="../../projects/batang/">다음 프로젝트<b>BATANG</b></a>
+  </nav>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>양대천 · <a href="mailto:bigskyyang@gmail.com">bigskyyang@gmail.com</a> · <a href="https://github.com/BigskyYang">GitHub</a></p>
+    <p>2026.12 갱신</p>
+  </div>
+</footer>
+</body>
+</html>

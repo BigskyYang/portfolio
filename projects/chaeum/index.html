@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>채움 | 양대천 포트폴리오</title>
+<meta name="description" content="도시재생 거점시설을 운영하는 마을 협동조합을 위한 AI 서류비서 기획입니다. 활동이 끝나면 휴대폰으로 짧게 답하고, 쌓인 기록으로 구청·문화재단 실적 보고서와 경영공시 초안을 만드는 흐름을 시제품으로 만들었습니다.">
+<link rel="canonical" href="https://bigskyyang.vercel.app/projects/chaeum/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="채움 | 양대천 포트폴리오">
+<meta property="og:description" content="도시재생 거점시설을 운영하는 마을 협동조합을 위한 AI 서류비서 기획입니다. 활동이 끝나면 휴대폰으로 짧게 답하고, 쌓인 기록으로 구청·문화재단 실적 보고서와 경영공시 초안을 만드는 흐름을 시제품으로 만들었습니다.">
+<meta property="og:url" content="https://bigskyyang.vercel.app/projects/chaeum/">
+<meta property="og:image" content="https://bigskyyang.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061154">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">양대천</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../#projects">프로젝트</a>
+      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#activities">활동</a>
+      <a href="../../#contact">연락</a>
+      <a class="pdf" href="../../portfolio.pdf">PDF</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <p class="crumb"><a href="../../#all">← 전체 프로젝트</a></p>
+  <header class="phead">
+    <p class="ctx">대구 로컬 AI 그라운드 출품</p>
+    <h1>채움</h1>
+    <p class="one">도시재생 거점시설을 운영하는 마을 협동조합을 위한 AI 서류비서 기획입니다. 활동이 끝나면 휴대폰으로 짧게 답하고, 쌓인 기록으로 구청·문화재단 실적 보고서와 경영공시 초안을 만드는 흐름을 시제품으로 만들었습니다.</p>
+    <dl class="pmeta">
+      <div><dt>기간</dt><dd>2026.11</dd></div>
+      <div><dt>인원</dt><dd>3인 팀 (총괄)</dd></div>
+      <div><dt>맡은 일</dt><dd>기획·총괄, 화면 시제품, 자료 수집·분석</dd></div>
+      <div><dt>결과 · 공개</dt><dd>대회 출품<br><span class="sub">코드 공개 · 시제품</span></dd></div>
+    </dl>
+    
+    <div class="btns plinks">
+      <a class="btn primary" href="../../demo/chaeum.html">시제품 눌러 보기</a><a class="btn" href="https://github.com/BigskyYang/chaeum-daegu">GitHub</a>
+    </div>
+    
+  </header>
+</div>
+
+<div class="wrap pbody">
+  <nav class="toc" aria-label="이 페이지 목차">
+    <a href="#problem">문제</a><a href="#role">맡은 일</a><a href="#test">AI 응답 읽기 시험</a><a href="#screens">화면</a>
+    <a href="#stack">기술</a>
+  </nav>
+  <div>
+    
+    <section class="psec" id="problem">
+      <h2>문제</h2>
+      
+        <p>팀원이 대구창의도시재생위크 현장에서 만난 협동조합 실무자는 &#34;인력이 너무 없거든요&#34;라고 했습니다. 사람이 적은 조직에서 활동 기록과 보고 서류 작성이 큰 부담이라는 점에서 출발했습니다.</p>
+      
+    </section>
+    
+    <section class="psec" id="role">
+      <h2>맡은 일</h2>
+      
+        <ul><li>기획과 총괄을 맡았습니다.</li><li>React·TypeScript 화면 시제품(보고서 초안 확인 화면 등)과 자료 수집·분석 스크립트를 만들었습니다. 사업 구분과 서식별 초안 고르기 화면은 팀원이 만들었습니다.</li><li>시제품은 정해 둔 규칙으로 움직이고, 초안에 적힌 횟수·인원이 활동 기록 집계와 같은지는 테스트 코드로 확인하게 했습니다.</li></ul>
+      
+    </section>
+    
+    <section class="psec" id="test">
+      <h2>AI 응답 읽기 시험</h2>
+      
+        <ul><li>AI가 새로 만든 응답 40건으로 읽기 시험을 했습니다. 규칙으로 답이 정해지는 30건은 사투리 9건을 포함해 모두 맞았고, 나머지 10건 중 3건은 열리지 않은 활동을 &#39;진행&#39;으로 적었습니다.</li><li>실제 담당자 응답으로는 아직 시험하지 않았습니다.</li></ul>
+      
+    </section>
+    
+    <section class="psec" id="screens">
+      <h2>화면</h2>
+      
+        <div class="gallery">
+          
+          <figure class="shot full">
+            <img src="../../assets/ch-main.webp" alt="채움 보고서 초안 확인 화면" width="1400" height="933" loading="lazy" decoding="async">
+            <figcaption>서식을 고르면 초안이 나오고, 담당자는 &#39;확인 필요&#39; 칸을 채웁니다.</figcaption>
+          </figure>
+          
+          <figure class="shot">
+            <img src="../../assets/ch-m1.webp" alt="활동 후 진행 내용을 묻는 모바일 화면" width="560" height="1212" loading="lazy" decoding="async">
+            <figcaption>활동 후 묻는 화면</figcaption>
+          </figure>
+          
+          <figure class="shot">
+            <img src="../../assets/ch-m3.webp" alt="사업별 집계 모바일 화면" width="560" height="1212" loading="lazy" decoding="async">
+            <figcaption>사업별 집계</figcaption>
+          </figure>
+          
+        </div>
+      
+    </section>
+    
+    <section class="psec" id="stack">
+      <h2>기술</h2>
+      <p class="pstack">React 19, TypeScript, Vite, Vitest, Python, pandas, Kakao Map API, SGIS API</p>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="다른 프로젝트">
+    <a class="prev" href="../../projects/olflow/">이전 프로젝트<b>OLFLOW</b></a>
+    <a class="next" href="../../projects/nbti/">다음 프로젝트<b>NBTI 영양 유형 검사</b></a>
+  </nav>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>양대천 · <a href="mailto:bigskyyang@gmail.com">bigskyyang@gmail.com</a> · <a href="https://github.com/BigskyYang">GitHub</a></p>
+    <p>2026.12 갱신</p>
+  </div>
+</footer>
+</body>
+</html>

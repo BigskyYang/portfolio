@@ -1,0 +1,175 @@
+{% extends "base.html.j2" %}
+{% block main %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="kicker">{{ site.hero.kicker }}</p>
+      <h1 id="hero-title">{{ site.hero.heading }}</h1>
+      <div class="intro">
+        {% for p in site.hero.intro %}<p>{{ p }}</p>{% endfor %}
+      </div>
+      <dl class="facts">
+        {% for k, v in site.hero.facts %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+        <dt>연락</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+      </dl>
+      <div class="btns">
+        <a class="btn primary" href="#projects">대표 프로젝트</a>
+        <a class="btn" href="{{ root }}portfolio.pdf">PDF 포트폴리오</a>
+        <a class="btn" href="{{ site.github }}">GitHub</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      {{ img(site.photo, site.name ~ " 사진", eager=True) }}
+    </figure>
+  </div>
+</section>
+
+<section id="projects" class="section soft" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="projects-title">대표 프로젝트</h2>
+      <p><a href="#all">전체 {{ projects|length }}개 보기</a></p>
+    </div>
+    <div class="featured">
+      {% for p in featured %}
+      <a class="pcard{% if p.wide %} wide{% endif %}" href="{{ root }}projects/{{ p.slug }}/">
+        {% if p.thumb_mode == "flow" %}
+        <div class="thumb flowthumb" aria-hidden="true">
+          <ol>{% for s in p.thumb_flow %}<li>{{ s }}</li>{% endfor %}</ol>
+        </div>
+        {% else %}
+        <div class="thumb{% if p.thumb_mode == 'contain' %} contain{% endif %}">
+          {{ img(p.thumb, p.name ~ " 화면", eager=loop.first) }}
+        </div>
+        {% endif %}
+        <div class="body">
+          <p class="ctx">{{ p.when }} · {{ p.team }} · {{ p.org }}</p>
+          <h3>{{ p.name }}{% if p.alias %} <span class="alias">{{ p.alias }}</span>{% endif %}</h3>
+          <p class="one">{{ p.card_one or p.one }}</p>
+          <p class="role"><b>맡은 일</b> {{ p.role }}</p>
+          <span class="status{% if p.access != 'public' %} muted{% endif %}">{{ p.status }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="all" class="section" aria-labelledby="all-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="all-title">전체 프로젝트</h2>
+      <p>최근 순</p>
+    </div>
+    <table class="ptable">
+      <thead><tr><th scope="col">기간</th><th scope="col">프로젝트</th><th scope="col">구분</th><th scope="col">인원</th><th scope="col">결과 · 공개</th></tr></thead>
+      <tbody>
+        {% for p in projects %}
+        <tr id="{{ legacy_ids.get(p.slug, 'p-' ~ p.slug) }}">
+          <td class="when">{{ p.when }}</td>
+          <td class="name"><a href="{{ root }}projects/{{ p.slug }}/">{{ p.name }}</a><span>{{ p.role }}</span></td>
+          <td class="org">{{ p.org }}</td>
+          <td class="team">{{ p.team }}</td>
+          <td class="res">{{ p.result }}<span>{{ p.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="skills" class="section soft" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="skills-title">기술과 쓴 곳</h2>
+    </div>
+    <div class="skills">
+      {% for g in site.skills %}
+      <div class="skill">
+        <h3>{{ g.group }}</h3>
+        <ul>{% for name, where in g["items"] %}<li><b>{{ name }}</b><span>{{ where }}</span></li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="path" class="section" aria-labelledby="path-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="path-title">걸어온 길</h2>
+    </div>
+    <div class="story">
+      <div class="text">{% for p in site.story %}<p>{{ p }}</p>{% endfor %}</div>
+      <ol class="timeline">
+        {% for e in site.education %}
+        <li><p class="when">{{ e.when }}</p><p class="what">{{ e.what }}</p><p class="note">{{ e.note }}</p></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="records" class="section" aria-labelledby="records-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="records-title">수상과 자격</h2>
+    </div>
+    <div class="records">
+      <div>
+        <h3>수상</h3>
+        <ul class="rec">
+          {% for a in site.awards %}
+          <li><span class="when">{{ a.when }}</span><span>{{ a.what }}<span class="note">{{ a.note }}{% if a.link %} · <a href="{{ a.link }}">{{ a.link_label }}</a>{% endif %}</span></span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3>자격</h3>
+        <ul class="rec">
+          {% for c in site.certs %}
+          <li><span class="when">{{ c.when }}</span><span>{{ c.what }}{% if c.note %}<span class="note">{{ c.note }}</span>{% endif %}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="activities" class="section soft" aria-labelledby="act-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="act-title">활동</h2>
+    </div>
+    <div class="acts">
+      {% for a in site.activities %}
+      <article class="act">
+        {% if a.photo %}
+        <div class="photo">{{ img(a.photo, a.title ~ " 사진") }}</div>
+        {% elif draft %}
+        <div class="photo slot">사진 자리 · {{ a.photo_slot }}</div>
+        {% endif %}
+        <p class="when">{{ a.when }}</p>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.body }}</p>
+        {% if a.link %}<a class="src" href="{{ a.link }}">{{ a.link_label }}</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div>
+      <h2 id="contact-title">연락처</h2>
+      <p class="sub">채용 관련 연락은 메일로 부탁드립니다.</p>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a class="btn" href="{{ site.github }}">GitHub</a>
+      <a class="btn" href="{{ root }}portfolio.pdf">PDF</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

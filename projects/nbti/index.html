@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBTI 영양 유형 검사 | 양대천 포트폴리오</title>
+<meta name="description" content="국민건강영양조사 성인 자료로 생활습관 유형을 나누고, 혈액검사나 식단 기록 없이 설문만으로 먼저 살필 영양소와 실천할 습관을 알려 주는 웹 서비스입니다.">
+<link rel="canonical" href="https://bigskyyang.vercel.app/projects/nbti/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="NBTI 영양 유형 검사 | 양대천 포트폴리오">
+<meta property="og:description" content="국민건강영양조사 성인 자료로 생활습관 유형을 나누고, 혈액검사나 식단 기록 없이 설문만으로 먼저 살필 영양소와 실천할 습관을 알려 주는 웹 서비스입니다.">
+<meta property="og:url" content="https://bigskyyang.vercel.app/projects/nbti/">
+<meta property="og:image" content="https://bigskyyang.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061154">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../">양대천</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../#projects">프로젝트</a>
+      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#activities">활동</a>
+      <a href="../../#contact">연락</a>
+      <a class="pdf" href="../../portfolio.pdf">PDF</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <p class="crumb"><a href="../../#all">← 전체 프로젝트</a></p>
+  <header class="phead">
+    <p class="ctx">iM Digital Banker Academy 팀 프로젝트</p>
+    <h1>NBTI 영양 유형 검사 <span class="alias">Matchum</span></h1>
+    <p class="one">국민건강영양조사 성인 자료로 생활습관 유형을 나누고, 혈액검사나 식단 기록 없이 설문만으로 먼저 살필 영양소와 실천할 습관을 알려 주는 웹 서비스입니다.</p>
+    <dl class="pmeta">
+      <div><dt>기간</dt><dd>2026.10 – 11</dd></div>
+      <div><dt>인원</dt><dd>5인 팀 (팀장)</dd></div>
+      <div><dt>맡은 일</dt><dd>팀장, 군집 결과 검증, 웹 서비스 구현·배포</dd></div>
+      <div><dt>결과 · 공개</dt><dd>배포 (matchum.vercel.app)<br><span class="sub">코드 공개 · 서비스 운영 중</span></dd></div>
+    </dl>
+    
+    <div class="btns plinks">
+      <a class="btn primary" href="https://matchum.vercel.app">서비스 열기</a><a class="btn" href="https://github.com/BigskyYang/Matchum">GitHub</a>
+    </div>
+    
+  </header>
+</div>
+
+<div class="wrap pbody">
+  <nav class="toc" aria-label="이 페이지 목차">
+    <a href="#overview">개요</a><a href="#decisions">맡은 일과 판단</a><a href="#team-result">팀 결과</a><a href="#screens">화면</a>
+    <a href="#stack">기술</a>
+  </nav>
+  <div>
+    
+    <section class="psec" id="overview">
+      <h2>개요</h2>
+      
+        <p>국민건강영양조사 2022~2024년 성인 15,062명의 생활습관과 식사 기록을 분석했습니다. 생활습관 설문에 답하면 12가지 유형 중 하나로 나누고, 그 유형에서 부족하기 쉬운 영양소와 실천할 습관을 보여 줍니다.</p>
+      
+    </section>
+    
+    <section class="psec" id="decisions">
+      <h2>맡은 일과 판단</h2>
+      
+        <div class="decisions">
+          <div class="decision"><h3>12유형을 고른 이유</h3><p>팀원이 만든 12유형안과 비교하려고 더 안정적인 7유형안을 따로 만들었습니다. 영양 설명력은 비슷했지만 7유형은 흡연과 음주가 유형을 좌우했습니다. 서비스가 다루려는 운동, 좌식 시간, 스트레스를 담을 수 있는 12유형을 택했습니다.</p></div><div class="decision"><h3>서버 없이 휴대폰에서 계산</h3><p>군집 배정을 계수 몇 개로 된 식으로 바꿔, 서버 없이 휴대폰 브라우저 안에서 계산하게 했습니다. 응답은 기기에만 저장됩니다. 15,062명 전원의 유형 배정이 파이썬 결과와 같은지 대조했습니다.</p></div><div class="decision"><h3>팀장 역할</h3><p>기획과 일정 관리를 맡고, 웹 서비스 설계·구현·배포를 직접 했습니다.</p></div>
+        </div>
+      
+    </section>
+    
+    <section class="psec" id="team-result">
+      <h2>팀 결과</h2>
+      
+        <ul><li>유형 정보를 더하면 성별·나이만 쓸 때보다 영양소 부족 예측이 조금 나아졌지만(AUC 0.600에서 0.632), 설문 응답을 그대로 쓰는 모델(0.663)보다는 낮았습니다. 그래서 유형은 예측이 아니라 생활습관을 설명하는 데 썼습니다.</li><li>식약처 건강기능식품 신고 19,165개를 9단계 규칙으로 걸러 2,227개만 안내합니다.</li></ul>
+      
+    </section>
+    
+    <section class="psec" id="screens">
+      <h2>화면</h2>
+      
+        <div class="gallery phones">
+          
+          <figure class="shot">
+            <img src="../../assets/mt-survey.webp" alt="생활습관 설문 화면" width="560" height="1212" loading="lazy" decoding="async">
+            <figcaption>설문</figcaption>
+          </figure>
+          
+          <figure class="shot">
+            <img src="../../assets/mt-type.webp" alt="유형 결과 화면" width="560" height="1212" loading="lazy" decoding="async">
+            <figcaption>유형 결과</figcaption>
+          </figure>
+          
+          <figure class="shot">
+            <img src="../../assets/mt-personal.webp" alt="개인 결과 화면" width="560" height="1212" loading="lazy" decoding="async">
+            <figcaption>개인 결과 (예시 응답)</figcaption>
+          </figure>
+          
+        </div>
+      
+    </section>
+    
+    <section class="psec" id="stack">
+      <h2>기술</h2>
+      <p class="pstack">Python, pandas, scikit-learn, React, Tailwind CSS, Vitest, Vercel</p>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="다른 프로젝트">
+    <a class="prev" href="../../projects/chaeum/">이전 프로젝트<b>채움</b></a>
+    <a class="next" href="../../projects/oneteam/">다음 프로젝트<b>법인 고객 거래 위축 신호 분석</b></a>
+  </nav>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>양대천 · <a href="mailto:bigskyyang@gmail.com">bigskyyang@gmail.com</a> · <a href="https://github.com/BigskyYang">GitHub</a></p>
+    <p>2026.12 갱신</p>
+  </div>
+</footer>
+</body>
+</html>

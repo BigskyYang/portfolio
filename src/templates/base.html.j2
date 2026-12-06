@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site.url }}{{ path }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ path }}">
+<meta property="og:image" content="{{ site.url }}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="{{ root }}assets/css/site.css?v={{ build_id }}">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="{{ root }}">{{ site.name }}</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="{{ root }}#projects">프로젝트</a>
+      <a class="hide-sm" href="{{ root }}#path">이력</a>
+      <a class="hide-sm" href="{{ root }}#activities">활동</a>
+      <a href="{{ root }}#contact">연락</a>
+      <a class="pdf" href="{{ root }}portfolio.pdf">PDF</a>
+    </nav>
+  </div>
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>{{ site.name }} · <a href="mailto:{{ site.email }}">{{ site.email }}</a> · <a href="{{ site.github }}">GitHub</a></p>
+    <p>{{ site.updated }} 갱신</p>
+  </div>
+</footer>
+</body>
+</html>

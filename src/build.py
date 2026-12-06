@@ -1,0 +1,235 @@
+"""포트폴리오 정적 생성기.
+
+src/content/*.yaml 하나를 읽어 다음을 만든다.
+  /index.html                     첫 화면
+  /projects/<slug>/index.html     프로젝트 상세
+  /portfolio.pdf                  인쇄용 템플릿을 Edge 헤드리스로 PDF 변환 (--pdf)
+  ../BigskyYang/README.md         GitHub 프로필 README (--readme)
+
+사용법 (portfolio-web 폴더에서):
+  python src/build.py             웹만
+  python src/build.py --all       웹 + PDF + README
+  python src/build.py --draft     사진 자리 표시가 보이는 비공개 미리보기 (_draft/ 에 생성, 커밋하지 않음)
+"""
+import argparse
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+import yaml
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup, escape
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+PROFILE_REPO = ROOT.parent / "BigskyYang"
+
+# 예전 한 페이지 시절 앵커를 목록 행 id로 유지한다 (#olflow 등 외부 링크 보호)
+LEGACY_IDS = {"olflow": "olflow", "jeongcheck": "jeongcheck", "chaeum": "chaeum", "nbti": "nbti", "oneteam": "oneteam"}
+
+
+def load():
+    site = yaml.safe_load((SRC / "content" / "site.yaml").read_text(encoding="utf-8"))
+    projects = yaml.safe_load((SRC / "content" / "projects.yaml").read_text(encoding="utf-8"))
+    for p in projects:
+        for k, v in {"wide": False, "alias": None, "card_one": None, "links": [], "thumb": None,
+                     "thumb_mode": "cover", "thumb_flow": [], "featured": None}.items():
+            p.setdefault(k, v)
+        for s in p["sections"]:
+            s.setdefault("kind", None)
+            s.setdefault("note", None)
+            for g in s.get("shots", []):
+                g.setdefault("full", False)
+    for a in site["activities"]:
+        a.setdefault("link", None)
+    for a in site["awards"] + site["certs"]:
+        a.setdefault("link", None)
+        a.setdefault("note", None)
+    slugs = [p["slug"] for p in projects]
+    assert len(slugs) == len(set(slugs)), "slug 중복"
+    featured = sorted([p for p in projects if p.get("featured")], key=lambda p: p["featured"])
+    others = [p for p in projects if not p.get("featured")]
+    return site, projects, featured, others
+
+
+def make_env(out_root, page_root):
+    env = Environment(loader=FileSystemLoader(SRC / "templates"), undefined=StrictUndefined,
+                      autoescape=lambda name: name is not None and name.endswith(".html.j2"),
+                      trim_blocks=False, lstrip_blocks=False)
+
+    def img(src, alt, eager=False):
+        path = out_root / src
+        if not path.exists():
+            raise FileNotFoundError(f"이미지 없음: {src}")
+        w, h = Image.open(path).size
+        loading = "" if eager else ' loading="lazy" decoding="async"'
+        return Markup(f'<img src="{escape(page_root + src)}" alt="{escape(alt)}" width="{w}" height="{h}"{loading}>')
+
+    env.globals["img"] = img
+    return env
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def build_web(out, draft):
+    site, projects, featured, others = load()
+    build_id = time.strftime("%Y%m%d%H%M")
+    common = dict(site=site, projects=projects, featured=featured, others=others, draft=draft,
+                  build_id=build_id, legacy_ids=LEGACY_IDS)
+
+    env = make_env(ROOT, "")
+    html = env.get_template("index.html.j2").render(
+        **common, root="", path="/", title=site["title"], description=site["description"])
+    write(out / "index.html", html)
+
+    env = make_env(ROOT, "../../")
+    for i, p in enumerate(projects):
+        prev = projects[i - 1] if i > 0 else None
+        nxt = projects[i + 1] if i + 1 < len(projects) else None
+        html = env.get_template("project.html.j2").render(
+            **common, root="../../", path=f"/projects/{p['slug']}/", p=p, prev=prev, next=nxt,
+            title=f"{p['name']} | {site['name']} 포트폴리오", description=p["one"])
+        write(out / "projects" / p["slug"] / "index.html", html)
+    print(f"웹: index + 상세 {len(projects)}개 -> {out}")
+
+
+def build_pdf():
+    site, projects, featured, others = load()
+    env = make_env(ROOT, "")
+
+    def absu(u):
+        return site["url"] + u if u.startswith("/") else u
+
+    html = env.get_template("print.html.j2").render(
+        site=site, projects=projects, featured=featured, others=others,
+        base=ROOT.as_uri() + "/", abs=absu)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="pf-print-"))
+    page = tmp / "print.html"
+    page.write_text(html, encoding="utf-8")
+    pdf = ROOT / "portfolio.pdf"
+    prof = tempfile.mkdtemp(prefix="edge-pdf-")
+    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                    "--virtual-time-budget=10000", f"--user-data-dir={prof}",
+                    f"--print-to-pdf={pdf}", page.as_uri()], check=True, capture_output=True)
+    shutil.rmtree(tmp, ignore_errors=True)
+    # Edge는 원본 해상도로 이미지를 넣으므로 150dpi로 다시 압축 (텍스트 레이어는 그대로)
+    import pymupdf
+    doc = pymupdf.open(pdf)
+    doc.rewrite_images(dpi_threshold=160, dpi_target=150, quality=80)
+    doc.set_metadata({"title": f"{site['name']} 포트폴리오", "author": site["name"]})
+    small = pdf.with_suffix(".tmp.pdf")
+    doc.save(small, garbage=4, deflate=True)
+    doc.close()
+    small.replace(pdf)
+    print(f"PDF: {pdf} ({pdf.stat().st_size // 1024} KB)")
+
+
+def render_flow_thumb(p, dst):
+    """설계 흐름 카드(코드·화면 비공개 프로젝트)를 웹과 같은 CSS로 그려 800x500 이미지로 저장."""
+    css = (ROOT / "assets" / "css" / "site.css").as_uri()
+    items = "".join(f"<li>{escape(x)}</li>" for x in p["thumb_flow"])
+    html = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
+            f'<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">'
+            f'<link rel="stylesheet" href="{css}"><style>body{{margin:0}}.pcard .thumb.flowthumb{{width:400px;height:250px;aspect-ratio:auto;border:0;padding:20px 40px}}'
+            f'.flowthumb li{{font-size:15px;padding:5px 0 5px 34px}}.flowthumb li::before{{top:5px}}</style></head>'
+            f'<body><div class="pcard"><div class="thumb flowthumb"><ol>{items}</ol></div></div></body></html>')
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="flow-"))
+    (tmp / "f.html").write_text(html, encoding="utf-8")
+    png = tmp / "f.png"
+    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=400,250",
+                    "--force-device-scale-factor=2", "--virtual-time-budget=6000",
+                    f"--user-data-dir={tempfile.mkdtemp(prefix='edge-')}", f"--screenshot={png}",
+                    (tmp / "f.html").as_uri()], check=True, capture_output=True)
+    Image.open(png).convert("RGB").crop((0, 0, 800, 500)).save(dst, "WEBP", quality=85, method=6)
+
+
+def build_readme():
+    site, projects, featured, others = load()
+    env = make_env(ROOT, "")
+    md = env.get_template("readme.md.j2").render(site=site, projects=projects, featured=featured)
+    while "\n\n\n" in md:
+        md = md.replace("\n\n\n", "\n\n")
+    write(PROFILE_REPO / "README.md", md)
+    # 대표 프로젝트 썸네일 (프로필 저장소 assets/projects/)
+    dst = PROFILE_REPO / "assets" / "projects"
+    dst.mkdir(parents=True, exist_ok=True)
+    for p in featured:
+        src = ROOT / "assets" / "img" / "readme" / f"{p['slug']}.webp"
+        src.parent.mkdir(parents=True, exist_ok=True)
+        if p["thumb_mode"] == "flow":
+            render_flow_thumb(p, src)
+        else:
+            im = Image.open(ROOT / p["thumb"]).convert("RGB")
+            w, h = im.size
+            th = int(w * 10 / 16)
+            if p["thumb_mode"] == "contain":
+                im.thumbnail((w, th))
+                canvas = Image.new("RGB", (w, th), (245, 246, 244))
+                canvas.paste(im, ((w - im.width) // 2, (th - im.height) // 2))
+                im = canvas
+            elif h < th:  # 가로로 긴 이미지: 가운데를 16:10으로 자름
+                tw = int(h * 16 / 10)
+                im = im.crop(((w - tw) // 2, 0, (w - tw) // 2 + tw, h))
+            else:  # 세로로 긴 화면: 위쪽 기준으로 자름
+                im = im.crop((0, 0, w, th))
+            im.thumbnail((800, 500))
+            im.save(src, "WEBP", quality=82, method=6)
+        shutil.copyfile(src, dst / f"{p['slug']}.webp")
+    print(f"README: {PROFILE_REPO / 'README.md'}")
+
+
+def build_og():
+    site, projects, featured, others = load()
+    env = make_env(ROOT, "")
+    html = env.get_template("og.html.j2").render(site=site, featured=featured, base=ROOT.as_uri() + "/")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="og-"))
+    (tmp / "og.html").write_text(html, encoding="utf-8")
+    png = tmp / "og.png"
+    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=1200,630",
+                    "--virtual-time-budget=6000", f"--user-data-dir={tempfile.mkdtemp(prefix='edge-')}",
+                    f"--screenshot={png}", (tmp / "og.html").as_uri()], check=True, capture_output=True)
+    Image.open(png).convert("RGB").crop((0, 0, 1200, 630)).save(ROOT / "og.png", optimize=True)
+    print("og.png")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--draft", action="store_true")
+    ap.add_argument("--pdf", action="store_true")
+    ap.add_argument("--readme", action="store_true")
+    ap.add_argument("--og", action="store_true")
+    ap.add_argument("--all", action="store_true")
+    a = ap.parse_args()
+    if a.draft:
+        out = ROOT / "_draft"
+        build_web(out, draft=True)
+        # 상대 경로로 assets를 쓰도록 draft 폴더에 링크 대신 복사
+        for name in ["assets", "favicon.svg", "portfolio.pdf", "og.png", "demo"]:
+            s = ROOT / name
+            d = out / name
+            if d.exists():
+                shutil.rmtree(d) if d.is_dir() else d.unlink()
+            if s.is_dir():
+                shutil.copytree(s, d)
+            elif s.exists():
+                shutil.copyfile(s, d)
+        return
+    build_web(ROOT, draft=False)
+    if a.pdf or a.all:
+        build_pdf()
+    if a.readme or a.all:
+        build_readme()
+    if a.og or a.all:
+        build_og()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

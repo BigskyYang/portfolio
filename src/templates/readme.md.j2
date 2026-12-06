@@ -1,0 +1,76 @@
+### 안녕하세요, {{ site.name }}입니다.
+
+{{ site.hero.kicker }}
+
+{% for p in site.hero.intro %}{{ p }}
+
+{% endfor -%}
+**[웹 포트폴리오]({{ site.url }})** · [PDF 포트폴리오]({{ site.url }}/portfolio.pdf) · {{ site.email }}
+
+<br>
+
+#### 대표 프로젝트
+
+<table>
+{%- set first = featured[0] %}
+<tr>
+<td colspan="2" valign="top">
+<a href="{{ site.url }}/projects/{{ first.slug }}/"><img src="assets/projects/{{ first.slug }}.webp" alt="{{ first.name }}" width="100%"></a>
+<br>
+<b><a href="{{ site.url }}/projects/{{ first.slug }}/">{{ first.name }}</a></b>{% if first.alias %} ({{ first.alias }}){% endif %}
+<br>
+<sub>{{ first.when }} · {{ first.team }} · {{ first.org }}</sub>
+<p>{{ first.one }}</p>
+<sub><b>맡은 일</b> {{ first.role }} · {{ first.status }}</sub>
+</td>
+</tr>
+{%- for row in featured[1:]|batch(2) %}
+<tr>
+{%- for p in row %}
+<td width="50%" valign="top">
+<a href="{{ site.url }}/projects/{{ p.slug }}/"><img src="assets/projects/{{ p.slug }}.webp" alt="{{ p.name }}" width="100%"></a>
+<br>
+<b><a href="{{ site.url }}/projects/{{ p.slug }}/">{{ p.name }}</a></b>{% if p.alias %} ({{ p.alias }}){% endif %}
+<br>
+<sub>{{ p.when }} · {{ p.team }} · {{ p.org }}</sub>
+<p>{{ p.card_one or p.one }}</p>
+<sub><b>맡은 일</b> {{ p.role }}</sub>
+<br>
+<sub>{{ p.status }}{% for label, url in p.links if url.startswith("https://github.com") %} · <a href="{{ url }}">저장소</a>{% endfor %}</sub>
+</td>
+{%- endfor %}
+</tr>
+{%- endfor %}
+</table>
+
+#### 전체 프로젝트
+
+| 기간 | 프로젝트 | 구분 | 인원 | 결과 |
+|---|---|---|---|---|
+{% for p in projects -%}
+| {{ p.when }} | [{{ p.name }}]({{ site.url }}/projects/{{ p.slug }}/) | {{ p.org }} | {{ p.team }} | {{ p.result }} |
+{% endfor %}
+SSAFY 팀 프로젝트(BATANG, 빌리지, Draft-Go, 머니빈)의 코드는 SSAFY 저장소에 있어 공개하지 않고, 웹 포트폴리오에 화면과 맡은 일을 정리했습니다. AI 사주 서비스는 출시 준비 중이라 소스를 공개하지 않습니다.
+
+#### 기술과 쓴 곳
+
+{% for g in site.skills -%}
+**{{ g.group }}**
+{% for name, where in g["items"] %}
+- {{ name }}: {{ where }}
+{%- endfor %}
+
+{% endfor -%}
+#### 이력
+
+| 기간 | 내용 |
+|---|---|
+{% for e in site.education -%}
+| {{ e.when }} | {{ e.what }} · {{ e.note }} |
+{% endfor -%}
+{% for a in site.awards -%}
+| {{ a.when }} | {{ a.what }} · {{ a.note }} |
+{% endfor -%}
+{% for c in site.certs -%}
+| {{ c.when }} | {{ c.what }}{% if c.note %} · {{ c.note }}{% endif %} |
+{% endfor -%}
