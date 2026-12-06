@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>대구 정Check | 양대천 포트폴리오</title>
-<meta name="description" content="상가·인허가 자료 21만 건을 500m 격자에 결합하고 상권 지표를 다시 설계해 캐시백 차등 기준을 만든, AI 정책 검토 시제품입니다. 정책 담당자가 검토할 정책을 말로 입력하면 AI가 분석 계획서를 먼저 내고, 승인하면 서버의 분석 도구가 실제 데이터로 계산합니다.">
+<meta name="description" content="구청 정책 담당자가 검토할 캐시백 정책을 말로 입력하면 AI가 분석 계획서를 먼저 내고, 승인하면 서버의 분석 도구가 실제 데이터로 계산해 지도와 보고서로 보여 주는 정책 검토 시제품입니다. 상가·인허가 자료 21만 건을 500m 격자에 결합하고 상권 지표를 다시 설계하는 일과 React 화면을 맡았습니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/jeongcheck/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="대구 정Check | 양대천 포트폴리오">
-<meta property="og:description" content="상가·인허가 자료 21만 건을 500m 격자에 결합하고 상권 지표를 다시 설계해 캐시백 차등 기준을 만든, AI 정책 검토 시제품입니다. 정책 담당자가 검토할 정책을 말로 입력하면 AI가 분석 계획서를 먼저 내고, 승인하면 서버의 분석 도구가 실제 데이터로 계산합니다.">
+<meta property="og:description" content="구청 정책 담당자가 검토할 캐시백 정책을 말로 입력하면 AI가 분석 계획서를 먼저 내고, 승인하면 서버의 분석 도구가 실제 데이터로 계산해 지도와 보고서로 보여 주는 정책 검토 시제품입니다. 상가·인허가 자료 21만 건을 500m 격자에 결합하고 상권 지표를 다시 설계하는 일과 React 화면을 맡았습니다.">
 <meta property="og:url" content="https://bigskyyang.vercel.app/projects/jeongcheck/">
 <meta property="og:image" content="https://bigskyyang.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061341">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061618">
 </head>
-<body>
+<body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site-head">
   <div class="wrap">
@@ -39,7 +39,7 @@
   <header class="phead">
     <p class="ctx">2026 AI Blockchain Challenge in Daegu 출품</p>
     <h1>대구 정Check</h1>
-    <p class="one">상가·인허가 자료 21만 건을 500m 격자에 결합하고 상권 지표를 다시 설계해 캐시백 차등 기준을 만든, AI 정책 검토 시제품입니다. 정책 담당자가 검토할 정책을 말로 입력하면 AI가 분석 계획서를 먼저 내고, 승인하면 서버의 분석 도구가 실제 데이터로 계산합니다.</p>
+    <p class="one">구청 정책 담당자가 검토할 캐시백 정책을 말로 입력하면 AI가 분석 계획서를 먼저 내고, 승인하면 서버의 분석 도구가 실제 데이터로 계산해 지도와 보고서로 보여 주는 정책 검토 시제품입니다. 상가·인허가 자료 21만 건을 500m 격자에 결합하고 상권 지표를 다시 설계하는 일과 React 화면을 맡았습니다.</p>
     <dl class="pmeta">
       <div><dt>기간</dt><dd>2026.09</dd></div>
       <div><dt>인원</dt><dd>4인 팀</dd></div>
@@ -52,6 +52,12 @@
     </div>
     
   </header>
+  
+  <figure class="pcover tinted" style="--tb: #ffffff">
+    <img src="../../assets/img/projects/jeongcheck/map.webp" alt="대구 500m 격자별 추가 캐시백 구간 지도와 범례" width="877" height="747">
+    <figcaption>결과 검토 화면의 지도. 500m 격자별 추가 캐시백 구간(0·+3·+5%p)과 구간별 격자 수</figcaption>
+  </figure>
+  
 </div>
 
 <div class="wrap pbody">
@@ -71,7 +77,7 @@
     <section class="psec" id="role">
       <h2>맡은 일</h2>
       
-        <ul><li>데이터 정제·결합. 상가·인허가 점 자료 215,453건 중 좌표가 있고 격자 안에 드는 211,474건을 SGIS 500m 격자 8,692개에 결합했습니다. 기관마다 다른 좌표계 5종을 하나로 맞추고, 작은 값이 가려진 통계 칸은 0이 아닌 결측으로 두었습니다.</li><li>상권 지표 4개 중 3개로 8개 유형을 나누고 나머지 하나로 유형 안 순위를 매겨 캐시백을 0/3/5%p로 배분했습니다. 처음 만든 경쟁 압력 지표가 수요 지표와 분모가 같아 둘의 순위 상관이 0.87로 나왔고, 분모를 인구와 종사자 수의 합으로 바꿔 0.48로 낮췄습니다.</li><li>React·Leaflet 웹 화면. AI 서버 담당 팀원과 계획·결과 JSON과 SSE 이벤트 형식을 먼저 정하고, 화면 쪽 수신 코드와 mock·replay·live 전환을 만들었습니다. Claude API 호출과 서버 도구는 팀원이 맡았습니다.</li></ul>
+        <ul><li>데이터 정제·결합. 상가·인허가 점 자료 215,453건 중 좌표가 있고 격자 안에 드는 211,474건을 SGIS 500m 격자 8,692개에 결합했습니다. 기관마다 다른 좌표계 5종을 하나로 맞추고, 작은 값이 가려진 통계 칸은 0이 아닌 결측으로 두었습니다.</li><li>상권 지표 4개 중 3개로 8개 유형을 나누고 나머지 하나로 유형 안 순위를 매겨 캐시백을 0/3/5%p로 배분했습니다.</li><li>처음 만든 경쟁 압력 지표는 수요 지표와 분모가 같아, 분석 대상 828개 격자에서 두 지표의 순위 상관(Spearman)이 0.87이었습니다. 두 지표가 사실상 같은 격자를 높게 매겨 경쟁을 따로 볼 수 없었습니다. 분모를 인구와 종사자 수의 합으로 바꾸자 0.48로 내려가, 수요가 많은 곳과 경쟁이 심한 곳을 나눠 볼 수 있게 됐습니다.</li><li>React·Leaflet 웹 화면. AI 서버를 맡은 팀원과 함께 계획·결과 JSON 형식과 SSE 이벤트 형식을 먼저 정하고, 화면 쪽 수신 코드와 mock·replay·live 전환을 만들었습니다. LLM API 호출과 서버 도구는 팀원이 맡았습니다.</li></ul>
       
     </section>
     
@@ -86,12 +92,7 @@
             <figcaption>AI가 먼저 내는 분석 계획서. 데이터별 적합도와 한계, 대체안을 보여 주고 승인을 받습니다.</figcaption>
           </figure>
           
-          <figure class="shot">
-            <img src="../../assets/jc-map.webp" alt="정Check 격자 지도 화면" width="1400" height="875" loading="lazy" decoding="async">
-            <figcaption>500m 격자별 추가 캐시백 구간</figcaption>
-          </figure>
-          
-          <figure class="shot">
+          <figure class="shot full">
             <img src="../../assets/jc-report.webp" alt="정Check 결과 보고 화면" width="1400" height="875" loading="lazy" decoding="async">
             <figcaption>분석 결과 보고 화면</figcaption>
           </figure>

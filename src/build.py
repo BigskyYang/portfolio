@@ -23,7 +23,7 @@ import time
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup, escape
-from PIL import Image
+from PIL import Image, ImageEnhance, ImageOps, ImageStat
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -37,10 +37,14 @@ LEGACY_IDS = {"olflow": "olflow", "jeongcheck": "jeongcheck", "chaeum": "chaeum"
 def load():
     site = yaml.safe_load((SRC / "content" / "site.yaml").read_text(encoding="utf-8"))
     site.setdefault("tools", None)
+    site.setdefault("design", "a")
+    site.setdefault("algo", None)
+    for g in site["skills"]:
+        g.setdefault("badges", [])
     projects = yaml.safe_load((SRC / "content" / "projects.yaml").read_text(encoding="utf-8"))
     for p in projects:
         for k, v in {"wide": False, "alias": None, "card_one": None, "links": [], "thumb": None,
-                     "thumb_mode": "cover", "readme_thumb_mode": None, "readme_sentence": None, "thumb_flow": [], "featured": None, "print_compact": False, "source": None,
+                     "thumb_mode": "cover", "tagline": None, "cover": None, "thumb_bg": None, "readme_thumb_mode": None, "readme_sentence": None, "print_cover_row": False, "thumb_flow": [], "featured": None, "print_compact": False, "source": None,
                      "print_thumb": False, "thumb_alt": None, "print_shot": None}.items():
             p.setdefault(k, v)
         for s in p["sections"]:
@@ -59,6 +63,24 @@ def load():
     for a in site["awards"] + site["certs"]:
         a.setdefault("link", None)
         a.setdefault("note", None)
+    # 갤러리 배치: 넓은 PC 화면은 한 줄 전체, 혼자 남는 세로 화면은 가운데
+    for p in projects:
+        for sec in p["sections"]:
+            if sec.get("type") != "gallery":
+                continue
+            for g in sec["shots"]:
+                g.setdefault("full", False)
+                g["solo"] = False
+                try:
+                    w, h = Image.open(ROOT / g["src"]).size
+                except OSError:
+                    continue
+                g["ratio"] = w / h
+                if sec.get("kind") != "phones" and w / h > 1.3:
+                    g["full"] = True
+            rest = [g for g in sec["shots"] if not g["full"]]
+            if len(rest) == 1 and rest[0].get("ratio", 1) < 0.9:
+                rest[0]["solo"] = True
     slugs = [p["slug"] for p in projects]
     assert len(slugs) == len(set(slugs)), "slug 중복"
     featured = sorted([p for p in projects if p.get("featured")], key=lambda p: p["featured"])
@@ -150,6 +172,12 @@ def build_pdf():
     doc = pymupdf.open(pdf)
     doc.rewrite_images(dpi_threshold=160, dpi_target=150, quality=80)
     doc.set_metadata({"title": f"{site['name']} 포트폴리오", "author": site["name"]})
+    # PDF 책갈피: 뷰어 옆 목록에서 바로 이동
+    toc = [[1, "소개와 프로젝트 목록", 1], [1, "이력·기술·활동", 2]]
+    toc += [[1, f"{k}. {p['name']}", found[p["slug"]]] for k, p in enumerate(featured, 1) if p["slug"] in found]
+    if "others" in found:
+        toc.append([1, "그 밖의 프로젝트", found["others"]])
+    doc.set_toc(toc)
     small = pdf.with_suffix(".tmp.pdf")
     doc.save(small, garbage=4, deflate=True)
     doc.close()
@@ -184,7 +212,7 @@ def build_readme():
         text = p["card_one"] or p["one"]
         if p["readme_sentence"]:
             parts = [s if s.endswith(".") else s + "." for s in re.split(r"(?<=다\.)\s+", text.strip())]
-            text = parts[p["readme_sentence"] - 1]
+            text = parts[min(p["readme_sentence"], len(parts)) - 1]
         p["readme_one"] = text
     md = env.get_template("readme.md.j2").render(site=site, projects=projects, featured=featured)
     while "\n\n\n" in md:
@@ -205,8 +233,9 @@ def build_readme():
             mode = p["readme_thumb_mode"] or p["thumb_mode"]
             if mode == "fit":  # 16:9 등 넓은 화면: 자르지 않고 위아래를 가장자리 색으로 채움
                 fill = im.getpixel((2, h - 2))
-                canvas = Image.new("RGB", (w, max(th, h)), fill)
-                canvas.paste(im, (0, (canvas.height - h) // 2))
+                cw, ch = max(w, int(h * 16 / 10)), max(th, h)
+                canvas = Image.new("RGB", (cw, ch), fill)
+                canvas.paste(im, ((cw - w) // 2, (ch - h) // 2))
                 im = canvas
             elif mode == "contain":
                 im.thumbnail((w, th))
@@ -220,8 +249,30 @@ def build_readme():
                 im = im.crop((0, 0, w, th))
             im.thumbnail((800, 500))
             im.save(src, "WEBP", quality=82, method=6)
-        shutil.copyfile(src, dst / f"{p['slug']}.webp")
+        im = Image.open(src).convert("RGB")
+        # 밝은 테마: 흰 바탕과 구분되는 옅은 테두리 / 어두운 테마: 밝은 그림은 조금 낮추고 어두운 테두리
+        ImageOps.expand(im, border=2, fill=(216, 222, 228)).save(dst / f"{p['slug']}.webp", "WEBP", quality=82, method=6)
+        mean = ImageStat.Stat(im.convert("L")).mean[0]
+        if mean > 150:  # 밝을수록 더 낮춤 (가장 밝은 그림이 약 150 수준이 되게)
+            im = ImageEnhance.Brightness(im).enhance(max(0.62, 150 / mean))
+        ImageOps.expand(im, border=2, fill=(48, 54, 61)).save(dst / f"{p['slug']}-dark.webp", "WEBP", quality=82, method=6)
+    for theme in ("light", "dark"):
+        render_banner(site, featured, theme, PROFILE_REPO / "assets" / f"banner-{theme}.png")
     print(f"README: {PROFILE_REPO / 'README.md'}")
+
+
+def render_banner(site, featured, theme, dst):
+    env = make_env(ROOT, "")
+    html = env.get_template("banner.html.j2").render(site=site, featured=featured, theme=theme)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="banner-"))
+    (tmp / "b.html").write_text(html, encoding="utf-8")
+    png = tmp / "b.png"
+    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=640,200",
+                    "--force-device-scale-factor=2", "--virtual-time-budget=6000",
+                    f"--user-data-dir={tempfile.mkdtemp(prefix='edge-')}", f"--screenshot={png}", (tmp / "b.html").as_uri()],
+                   check=True, capture_output=True)
+    im = Image.open(png).convert("RGB")
+    im.crop((0, 0, min(im.width, 1280), min(im.height, 400))).save(dst, optimize=True)
 
 
 def build_og():

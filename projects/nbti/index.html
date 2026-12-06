@@ -16,9 +16,9 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061341">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061618">
 </head>
-<body>
+<body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site-head">
   <div class="wrap">
@@ -48,11 +48,17 @@
     </dl>
     
   </header>
+  
+  <figure class="pcover tinted" style="--tb: #eef4ec">
+    <img src="../../assets/img/projects/nbti/results.webp" alt="NBTI 유형 결과 화면과 개인 결과 화면" width="1600" height="1000">
+    <figcaption>유형 결과(왼쪽)와 개인 결과(오른쪽). 개인 결과는 예시 응답입니다</figcaption>
+  </figure>
+  
 </div>
 
 <div class="wrap pbody">
   <nav class="toc" aria-label="이 페이지 목차">
-    <a href="#overview">개요</a><a href="#decisions">맡은 일과 판단</a><a href="#team-result">팀 결과</a><a href="#screens">화면</a>
+    <a href="#overview">개요</a><a href="#decisions">맡은 일과 판단</a><a href="#team-result">팀 분석 결과와 서비스에 쓴 방식</a><a href="#screens">설문 화면</a>
     <a href="#stack">기술</a>
   </nav>
   <div>
@@ -68,37 +74,27 @@
       <h2>맡은 일과 판단</h2>
       
         <div class="decisions">
-          <div class="decision"><h3>팀장으로 맡은 일</h3><p>기획과 일정 관리를 맡고, 팀원이 만든 군집 결과를 검증했습니다. 웹 서비스는 설계부터 구현, 배포까지 직접 했습니다.</p></div><div class="decision"><h3>12유형을 고른 이유</h3><p>팀원이 만든 12유형안과 비교하려고 더 안정적인 7유형안을 따로 만들었습니다. 영양 설명력은 비슷했지만 7유형은 흡연과 음주가 유형을 좌우했습니다. 서비스가 다루려는 운동, 좌식 시간, 스트레스를 담을 수 있는 12유형을 택했습니다.</p></div><div class="decision"><h3>서버 없이 휴대폰에서 계산</h3><p>군집 배정을 계수 몇 개로 된 식으로 바꿔, 서버 없이 휴대폰 브라우저 안에서 계산하게 했습니다. 응답은 기기에만 저장됩니다. 15,062명 전원의 유형 배정이 파이썬 결과와 같은지 대조했습니다.</p></div>
+          <div class="decision"><h3>팀장으로 맡은 일</h3><p>기획과 일정 관리를 맡고, 팀원이 만든 군집 결과를 검증했습니다. 웹 서비스의 설계, 구현, 배포를 맡았습니다.</p></div><div class="decision"><h3>서버 없이 휴대폰에서 계산</h3><p>팀원이 파이썬으로 만든 2단계 군집 배정(PCA와 K-medoids)을 &#34;상수 + 계수 × 응답&#34; 꼴의 식으로 바꿔, 서버 없이 휴대폰 브라우저 안에서 계산하게 했습니다. 응답은 기기에만 저장됩니다. 웹에 넣은 계수만으로 다시 배정한 유형이 15,062명 모두 파이썬 결과와 같은지 대조했습니다.</p></div><div class="decision"><h3>12유형을 고른 이유</h3><p>팀원이 만든 12유형안과 비교하려고 7유형안을 따로 만들었습니다. 7유형안이 더 안정적이었지만(표본을 바꿔 다시 나눴을 때 일치도 ARI 7유형 0.911, 12유형 0.679) 흡연과 음주가 유형을 갈랐고, 12유형은 운동 습관을 훨씬 잘 갈랐습니다(η² 12유형 0.71, 7유형 0.32). 영양 설명력은 거의 같아(12유형 0.096, 7유형 0.097), 서비스가 안내할 운동, 좌식 시간, 스트레스를 담을 수 있는 12유형을 택했습니다.</p></div>
         </div>
       
     </section>
     
     <section class="psec" id="team-result">
-      <h2>팀 결과</h2>
+      <h2>팀 분석 결과와 서비스에 쓴 방식</h2>
       
         <ul><li>유형 정보를 더하면 성별·나이만 쓸 때보다 영양소 부족 예측이 조금 나아졌지만(AUC 0.600에서 0.632), 설문 응답을 그대로 쓰는 모델(0.663)보다는 낮았습니다. 유형이 예측을 크게 돕지는 못한다는 뜻이라, 유형은 생활습관을 설명하는 데 쓰고 개인의 영양 결핍을 진단하는 서비스로 내세우지 않았습니다.</li><li>식약처 건강기능식품 신고 19,165개를 9단계 규칙으로 걸러 2,227개만 안내합니다.</li></ul>
       
     </section>
     
     <section class="psec" id="screens">
-      <h2>화면</h2>
+      <h2>설문 화면</h2>
       
         
         <div class="gallery phones">
           
-          <figure class="shot">
+          <figure class="shot solo">
             <img src="../../assets/mt-survey.webp" alt="NBTI 생활습관 설문 화면" width="560" height="1212" loading="lazy" decoding="async">
-            <figcaption>설문</figcaption>
-          </figure>
-          
-          <figure class="shot">
-            <img src="../../assets/mt-type.webp" alt="유형 결과 화면" width="560" height="1212" loading="lazy" decoding="async">
-            <figcaption>유형 결과</figcaption>
-          </figure>
-          
-          <figure class="shot">
-            <img src="../../assets/mt-personal.webp" alt="개인 결과 화면" width="560" height="1212" loading="lazy" decoding="async">
-            <figcaption>개인 결과 (예시 응답)</figcaption>
+            <figcaption>생활습관 설문. 답하면 기기 안에서 바로 유형을 계산합니다</figcaption>
           </figure>
           
         </div>

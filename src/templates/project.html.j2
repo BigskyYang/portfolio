@@ -11,7 +11,7 @@
       <div><dt>기간</dt><dd>{{ p.when }}</dd></div>
       <div><dt>인원</dt><dd>{{ p.team }}</dd></div>
       <div><dt>맡은 일</dt><dd>{{ p.role }}</dd></div>
-      <div><dt>결과 · 공개</dt><dd>{{ p.result }}<br><span class="sub">{{ p.status }}</span></dd></div>
+      <div><dt>결과 · 공개</dt><dd>{{ p.result }}<br><span class="sub">{% if p.status.startswith(p.result) %}{{ p.status[p.result|length:].lstrip(' ·') }}{% else %}{{ p.status }}{% endif %}</span></dd></div>
     </dl>
     {% if p.links %}
     <div class="btns plinks">
@@ -19,6 +19,12 @@
     </div>
     {% endif %}
   </header>
+  {% if p.cover %}
+  <figure class="pcover{% if p.thumb_bg %} tinted{% endif %}"{% if p.thumb_bg %} style="--tb: {{ p.thumb_bg }}"{% endif %}>
+    {{ img(p.cover[0], p.cover[1], eager=True) }}
+    <figcaption>{{ p.cover[2] }}</figcaption>
+  </figure>
+  {% endif %}
 </div>
 
 <div class="wrap pbody">
@@ -32,6 +38,13 @@
       <h2>{{ s.title }}</h2>
       {% if s.type == "text" %}
         {% for para in s.paras %}<p>{{ para }}</p>{% endfor %}
+      {% elif s.type == "table" %}
+        {% if s.intro %}<p class="lead">{{ s.intro }}</p>{% endif %}
+        <div class="tbl-wrap"><table class="mtable">
+          <thead><tr>{% for h in s.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for r in s.rows %}<tr>{% for c in r %}{% if loop.first %}<th scope="row">{{ c }}</th>{% else %}<td>{{ c }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+        </table></div>
+        {% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
       {% elif s.type == "list" %}
         <ul>{% for it in s["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
       {% elif s.type == "decisions" %}
@@ -65,7 +78,7 @@
         {% if s.note %}<p class="lead">{{ s.note }}</p>{% endif %}
         <div class="gallery{% if s.kind == 'phones' %} phones{% endif %}">
           {% for g in s.shots %}
-          <figure class="shot{% if g.full %} full{% endif %}">
+          <figure class="shot{% if g.full %} full{% endif %}{% if g.solo %} solo{% endif %}">
             {{ img(g.src, g.alt) }}
             <figcaption>{{ g.cap }}</figcaption>
           </figure>

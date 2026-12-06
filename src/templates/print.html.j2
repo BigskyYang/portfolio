@@ -5,11 +5,11 @@
 <title>{{ site.name }} 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-@page { size: A4; margin: 12mm 14mm 11mm; }
+@page { size: A4; margin: 12mm 14mm 12mm; @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt "Pretendard Variable", Pretendard, sans-serif; color: #5b636c; } }
 :root { --ink:#15181c; --text:#2b3036; --sub:#5b636c; --line:#e2e5e8; --accent:#0f766e; --accent-ink:#0b5e58; --soft:#f5f6f4; --accent-soft:#e7f3f1; }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { margin: 0; font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; color: var(--text); font-size: 8.9pt; line-height: 1.55; word-break: keep-all; }
+body { margin: 0; font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; color: var(--text); font-size: 9.1pt; line-height: 1.55; word-break: keep-all; }
 h1, h2, h3 { color: var(--ink); margin: 0; letter-spacing: -0.02em; line-height: 1.3; }
 p { margin: 0; }
 a { color: var(--accent-ink); text-decoration: none; }
@@ -74,11 +74,11 @@ td.w { white-space: nowrap; color: var(--sub); }
 .half .psec h3 { font-size: 9.8pt; margin-bottom: 2pt; }
 .sk { font-size: 8.4pt; }
 .sk b { color: var(--ink); font-weight: 600; }
-.compact { font-size: 8.3pt; line-height: 1.47; }
+.compact { font-size: 8.6pt; line-height: 1.48; }
 .compact .one { font-size: 9.4pt; }
 .compact .psec { margin-bottom: 5pt; }
-.compact .flow li { font-size: 8.3pt; padding: 2pt 0; }
-.acts { display: grid; grid-template-columns: 1fr; gap: 6pt; }
+.compact .flow li { font-size: 8.6pt; padding: 2pt 0; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 5pt 12pt; font-size: 8.7pt; line-height: 1.5; }
 .guide { margin-top: 9pt; border: 1px solid var(--line); border-radius: 4pt; padding: 8pt 10pt; background: var(--soft); }
 .guide h2 { font-size: 10.5pt; margin-bottom: 4pt; }
 .guide ol { list-style: none; margin: 0; padding: 0; }
@@ -89,6 +89,25 @@ td.w { white-space: nowrap; color: var(--sub); }
 .guide .pg { text-align: right; color: var(--accent-ink); font-weight: 600; }
 .guide .r { color: var(--sub); }
 .hero-shot { margin: 0 0 8pt; }
+.pcover { margin: 0 0 3pt; border: 1px solid var(--line); border-radius: 4pt; padding: 4mm; display: flex; justify-content: center; }
+.pcover img { max-width: 100%; max-height: 64mm; object-fit: contain; }
+.pcap { font-size: 7.8pt; color: var(--sub); margin: 0 0 8pt; }
+.shots.pair { align-items: stretch; }
+.shots.row3 figure { max-width: none; flex: 1.25; }
+.shots.row3 figure.wide { flex: 2; }
+.shots.row3 figure.tall { flex: 0.55; }
+.shots.row3 img { height: 44mm; object-fit: contain; }
+.shots.row3 figure.wide img { object-fit: cover; object-position: left center; background: #0f1b2d; }
+.compact .pcover { padding: 2.5mm; }
+.compact .pcover img { max-height: 46mm; }
+.shots.pair figure { max-width: none; }
+.shots.pair img { height: 48mm; object-fit: contain; }
+.mtable { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 3pt 0; }
+.mtable th, .mtable td { border-bottom: 1px solid var(--line); padding: 3pt 6pt; text-align: left; }
+.mtable thead th { color: var(--sub); font-weight: 600; font-size: 7.8pt; }
+.mtable tbody th { font-weight: 500; }
+.mtable td { font-variant-numeric: tabular-nums; }
+.cover h1, .cover .facts, .cover a { letter-spacing: 0; }
 .hero-shot img { width: 100%; max-height: 54mm; object-fit: contain; background: var(--soft); border: 1px solid var(--line); border-radius: 3pt; }
 .shots.lead { display: block; margin-bottom: 5pt; }
 .shots.lead figure { max-width: 100%; }
@@ -158,7 +177,7 @@ td.w { white-space: nowrap; color: var(--sub); }
   </div>
   <h2 class="sec">기술</h2>
   <ul class="rows">
-    {% for g in site.skills %}<li><span class="when">{{ g.group }}</span><span class="sk">{% for name, where in g["items"] %}<b>{{ name }}</b> ({{ where }}){% if not loop.last %} · {% endif %}{% endfor %}</span></li>{% endfor %}
+    {% for g in site.skills %}<li><span class="when">{{ g.group }}</span><span class="sk">{% for name, where in g["items"] %}<b>{{ name }}</b>: {{ where }}{% if not loop.last %} · {% endif %}{% endfor %}</span></li>{% endfor %}
     {% if site.tools %}<li><span class="when">개발 도구</span><span class="sk">{{ site.tools }}</span></li>{% endif %}
   </ul>
   <h2 class="sec">활동</h2>
@@ -180,15 +199,22 @@ td.w { white-space: nowrap; color: var(--sub); }
     <div><dt>결과 · 공개</dt><dd>{{ p.result }}</dd></div>
   </dl>
   {% if p.links %}<p class="links">{% for label, url in p.links %}<a href="{{ abs(url) }}">{{ label }}: {{ abs(url) | replace("https://", "") }}</a>{% endfor %}</p>{% endif %}
-  {% if p.print_thumb %}<figure class="hero-shot"><img src="{{ base }}{{ p.thumb }}" alt="{{ p.thumb_alt }}"></figure>{% endif %}
+  {% if p.cover and p.print_cover_row %}{% set gs = (p.sections|selectattr('type','equalto','gallery')|first).shots %}
+  <div class="shots row3"><figure class="wide"><img src="{{ base }}{{ p.cover[0] }}" alt="{{ p.cover[1] }}"><figcaption>{{ p.cover[2] }}</figcaption></figure>{% for g in gs[:2] %}<figure{% if loop.last %} class="tall"{% endif %}><img src="{{ base }}{{ g.src }}" alt="{{ g.alt }}"><figcaption>{{ g.cap }}</figcaption></figure>{% endfor %}</div>
+  {% elif p.cover %}<figure class="pcover" style="background:{{ p.thumb_bg or '#f4f7f6' }}"><img src="{{ base }}{{ p.cover[0] }}" alt="{{ p.cover[1] }}"></figure>{% if p.cover[2] %}<p class="pcap">{{ p.cover[2] }}</p>{% endif %}
+  {% elif p.print_thumb %}<figure class="hero-shot"><img src="{{ base }}{{ p.thumb }}" alt="{{ p.thumb_alt }}"></figure>{% endif %}
   {% for s in p.sections %}
-    {% if s.print_skip %}
+    {% if s.print_skip or (s.type == "gallery" and p.print_cover_row) %}
     {% elif s.type == "gallery" and s.kind == 'phones' %}
       <div class="shots phones">
         {% for g in s.shots %}<figure><img src="{{ base }}{{ g.src }}" alt="{{ g.alt }}"><figcaption>{{ g.cap }}</figcaption></figure>{% endfor %}
       </div>
     {% elif s.type == "gallery" and p.print_shot %}
       <div class="shots lead"><figure><img src="{{ base }}{{ p.print_shot[0] }}" alt="{{ p.print_shot[1] }}"><figcaption>{{ p.print_shot[2] }}</figcaption></figure></div>
+    {% elif s.type == "gallery" and s.shots|length > 1 %}
+      <div class="shots pair">
+        {% for g in s.shots[:2] %}<figure><img src="{{ base }}{{ g.src }}" alt="{{ g.alt }}"><figcaption>{{ g.cap }}</figcaption></figure>{% endfor %}
+      </div>
     {% elif s.type == "gallery" %}
       {% set g0 = s.shots[0] %}
       <div class="shots lead"><figure><img src="{{ base }}{{ g0.src }}" alt="{{ g0.alt }}"><figcaption>{{ g0.cap }}</figcaption></figure></div>
@@ -199,6 +225,7 @@ td.w { white-space: nowrap; color: var(--sub); }
       {% if s.type == "text" %}{% for para in s.paras %}<p>{{ para }}</p>{% endfor %}
       {% elif s.type == "list" %}<ul>{% for it in s["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
       {% elif s.type == "decisions" or s.type == "compare" %}{% for d in s["items"] %}<div class="dec"><b>{{ d.h }}</b>{{ d.p }}</div>{% endfor %}
+      {% elif s.type == "table" %}{% if s.intro %}<p>{{ s.intro }}</p>{% endif %}<table class="mtable"><thead><tr>{% for h in s.head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in s.rows %}<tr>{% for c in r %}{% if loop.first %}<th>{{ c }}</th>{% else %}<td>{{ c }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table>{% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
       {% elif s.type == "flow" %}<ol class="flow">{% for h, d in s.steps %}<li><b>{{ h }}</b><span>{{ d }}</span></li>{% endfor %}</ol>{% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
       {% endif %}
     </div>

@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BATANG | 양대천 포트폴리오</title>
-<meta name="description" content="건축주가 말로 남긴 설계 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다. 건축가와 건축주를 잇는 설계 소통 웹 플랫폼입니다.">
+<meta name="description" content="건축주와 건축가가 설계 변경을 주고받는 웹 플랫폼입니다. 그중 건축주가 말로 남긴 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/batang/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="BATANG | 양대천 포트폴리오">
-<meta property="og:description" content="건축주가 말로 남긴 설계 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다. 건축가와 건축주를 잇는 설계 소통 웹 플랫폼입니다.">
+<meta property="og:description" content="건축주와 건축가가 설계 변경을 주고받는 웹 플랫폼입니다. 그중 건축주가 말로 남긴 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다.">
 <meta property="og:url" content="https://bigskyyang.vercel.app/projects/batang/">
 <meta property="og:image" content="https://bigskyyang.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061341">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061618">
 </head>
-<body>
+<body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site-head">
   <div class="wrap">
@@ -39,20 +39,26 @@
   <header class="phead">
     <p class="ctx">SSAFY 2학기 자율 프로젝트</p>
     <h1>BATANG</h1>
-    <p class="one">건축주가 말로 남긴 설계 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다. 건축가와 건축주를 잇는 설계 소통 웹 플랫폼입니다.</p>
+    <p class="one">건축주와 건축가가 설계 변경을 주고받는 웹 플랫폼입니다. 그중 건축주가 말로 남긴 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다.</p>
     <dl class="pmeta">
       <div><dt>기간</dt><dd>2026.05</dd></div>
       <div><dt>인원</dt><dd>7인 팀</dd></div>
       <div><dt>맡은 일</dt><dd>LLM 변경 요청 구조화, 검증 후 도면 반영</dd></div>
-      <div><dt>결과 · 공개</dt><dd>2학기 자율 프로젝트 우수상 (팀)<br><span class="sub">팀 수상 · 코드 비공개(SSAFY)</span></dd></div>
+      <div><dt>결과 · 공개</dt><dd>SSAFY 자율 프로젝트 우수상(팀)<br><span class="sub">코드 비공개</span></dd></div>
     </dl>
     
   </header>
+  
+  <figure class="pcover tinted" style="--tb: #f4f6f8">
+    <img src="../../assets/img/projects/batang-diagram.webp" alt="변경 요청 처리 도식. 거실에 창문 요청, 층이 빠져 다시 묻기, 도면에서 경계와 겹침 검증" width="1120" height="700">
+    <figcaption>설명을 위해 다시 그린 도식입니다. 실제 서비스 화면이 아닙니다.</figcaption>
+  </figure>
+  
 </div>
 
 <div class="wrap pbody">
   <nav class="toc" aria-label="이 페이지 목차">
-    <a href="#problem">문제</a><a href="#flow">변경 요청 처리 흐름 (맡은 부분)</a><a href="#diagram">설명용 도식</a><a href="#decisions">고민한 지점</a><a href="#result">결과</a>
+    <a href="#problem">문제</a><a href="#flow">변경 요청 처리 흐름 (맡은 부분)</a><a href="#decisions">고민한 지점</a><a href="#result">결과</a>
     <a href="#stack">기술</a>
   </nav>
   <div>
@@ -74,21 +80,6 @@
       
     </section>
     
-    <section class="psec" id="diagram">
-      <h2>설명용 도식</h2>
-      
-        
-        <div class="gallery">
-          
-          <figure class="shot full">
-            <img src="../../assets/img/projects/batang-diagram.webp" alt="변경 요청 처리 도식. 거실에 창문 요청, 층이 빠져 다시 묻기, 도면에서 경계와 겹침 검증" width="1120" height="700" loading="lazy" decoding="async">
-            <figcaption>설명을 위해 다시 그린 도식입니다. 실제 서비스 화면이 아닙니다.</figcaption>
-          </figure>
-          
-        </div>
-      
-    </section>
-    
     <section class="psec" id="decisions">
       <h2>고민한 지점</h2>
       
@@ -101,7 +92,7 @@
     <section class="psec" id="result">
       <h2>결과</h2>
       
-        <ul><li>팀 결과로 SSAFY 2학기 자율 프로젝트 우수상(2026.05.21)을 받았습니다.</li><li>서비스의 나머지 기능과 배포는 팀원들이 나눠 맡았고, 이 페이지의 내용은 제가 맡은 변경 요청 처리 부분입니다.</li></ul>
+        <ul><li>팀 결과로 SSAFY 자율 프로젝트 우수상(팀, 2026.05.21)을 받았습니다.</li><li>나머지 기능과 배포는 팀원들이 맡았고, 이 페이지는 제가 맡은 변경 요청 처리만 다룹니다.</li></ul>
       
     </section>
     

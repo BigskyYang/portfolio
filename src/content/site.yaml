@@ -9,31 +9,35 @@ github: https://github.com/BigskyYang
 github_user: BigskyYang
 updated: 2026.12
 photo: assets/profile.webp
+# 첫 화면 대표 프로젝트 배치: a = 카드 격자, b = 큰 화면과 글을 번갈아 놓는 행 (2026-12 비교 후 b 선택)
+design: b
 
 title: 양대천 포트폴리오
-description: 데이터 분석부터 서비스 구현까지. 세무학 전공, SSAFY 14기 우수 수료, iM Digital Banker Academy 데이터 분석 과정. AI 사주 서비스, OLFLOW, BATANG, NBTI 등 프로젝트.
+description: 세무학을 전공하고 SSAFY 14기를 우수 수료한 뒤 iM Digital Banker Academy에서 데이터 분석을 공부하는 양대천의 포트폴리오. OLFLOW, NBTI, AI 사주 서비스, BATANG, 대구 정Check.
 
 hero:
   kicker: 데이터 분석 · AI 서비스 · 소프트웨어 개발
   heading: 안녕하세요, 양대천입니다.
   intro:
-    - 세무학을 전공한 뒤 SSAFY 14기에서 1년 동안 웹·앱 개발을 배우며 팀 프로젝트 네 개를 했고, 우수 수료했습니다.
-    - 지금은 iM Digital Banker Academy에서 데이터 분석을 배우며, 공공·금융 데이터를 분석해 서비스로 만드는 프로젝트를 하고 있습니다.
+    - 세무학을 전공하고 SSAFY 14기에서 소프트웨어 개발을 배워 우수 수료했습니다.
+    - 지금은 iM Digital Banker Academy에서 데이터 분석을 공부하며, 데이터를 분석하고 그 결과를 웹 서비스로 만드는 프로젝트를 하고 있습니다.
   facts:
     - [교육, "SSAFY 14기 우수 수료 (2026.06) · iM Digital Banker Academy 수강 중"]
     - [전공, "서울시립대학교 세무학과 (2024.08 졸업)"]
-    - [수상, "SSAFY 프로젝트 우수상 2회, 1학기 성적우수상"]
+    - [수상, "SSAFY 팀 프로젝트 우수상 2회, 1학기 성적우수상"]
     - [자격, "ADsP, SQLD"]
 
 # 웹에서는 첫 화면이 아니라 '걸어온 길'에, PDF에서는 표지에 보인다
 # 개발 도구: 기술 목록과 분리해 한 줄로만 적는다
 tools: Git·GitHub, Vercel, Claude Code, Codex
+# 알고리즘 풀이 기록 (저장소가 비공개라 링크 없이 숫자만)
+algo: 프로그래머스 115문제 (Python 58, SQL 57 · 2026.07 – 2026.11)
 
 # 짧은 경로 이야기 (About)
 story:
-  - 주식과 가상자산에 투자하며 기술적 분석을 공부하던 때, 감정에 휘둘리는 매매를 줄이려고 보조지표로 신호를 만들어 자동으로 주문하는 프로그램을 짰고, 이것이 처음 해 본 개발이었습니다. 수익은 좋지 않았지만, 혼자 공부하는 데 한계를 느끼고 개발을 제대로 배우기로 했습니다.
+  - 세무사·회계사 시험을 준비하던 때 투자를 시작하면서 기술적 분석을 공부했습니다. 감정에 흔들리지 않는 매매를 해 보고 싶어 이동평균, RSI, 볼린저 밴드로 매매 신호를 만들고 거래소 API로 자동 주문하는 프로그램을 독학으로 만들었습니다. 처음 해 본 개발이었고, 제대로 배우고 싶어 SSAFY에 지원했습니다.
   - SSAFY 14기에서 1년 동안 Python, Django·Vue, React, Kotlin으로 팀 프로젝트 네 개를 했고, 그중 두 개가 우수상을 받았습니다. 같은 기간 반 자치회를 맡았습니다.
-  - 수료 후에는 iM Digital Banker Academy에서 데이터 분석을 배우며 공공데이터 공모전과 팀 과제를 하고 있고, 따로 AI 사주 서비스를 혼자 만들고 있습니다. 세무학 전공과 새로 배운 기술을 함께 쓸 수 있는 일을 찾고 있습니다.
+  - 수료 후에는 iM Digital Banker Academy에서 데이터 분석을 배우며 공공데이터 공모전과 팀 과제를 하고 있고, 따로 AI 사주 서비스를 개인 프로젝트로 만들고 있습니다. 세무학 전공과 새로 배운 기술을 함께 쓸 수 있는 일을 찾고 있습니다.
 
 education:
   - when: "2026.08 – 2027.02"
@@ -87,7 +91,7 @@ activities:
   - id: meeting
     when: "2025.10"
     title: 부총리 SSAFY 방문 교육생 간담회 참석
-    body: 부총리 겸 기획재정부 장관이 SSAFY를 찾아 연 교육생 간담회에 참석했습니다. 자치회 교육생 사전 면담을 거쳐 참석자로 뽑혔고, 세무학 전공자로서 AI와 IT를 함께 공부하는 진로를 두고 질문하고 이야기를 나눴습니다.
+    body: 부총리 겸 기획재정부 장관이 SSAFY를 찾아 연 교육생 간담회에 참석했습니다. 자치회 교육생 사전 면담을 거쳐 참석자로 뽑혔고, 세무학을 전공하고 AI와 IT를 함께 공부하는 진로에 대해 질문하고 이야기를 나눴습니다.
     link: https://www.etoday.co.kr/news/view/2512471
     link_label: 이투데이 사진 기사
     photo: ""
@@ -101,18 +105,21 @@ activities:
 
 skills:
   - group: 데이터 분석
+    badges: [[Python, 3776AB, python], [pandas, 150458, pandas], [scikit-learn, F7931E, scikitlearn], [LightGBM, 2E7D32, ''], [GeoPandas, 139C5A, geopandas], [SQL, 4479A1, '']]
     items:
       - [Python · pandas, "OLFLOW 입출차 기록 정제, 정Check 격자 결합, NBTI 군집 결과 검증"]
-      - [scikit-learn · LightGBM, "NBTI 군집·예측 모델, OLFLOW 출차량 예보 비교"]
+      - [scikit-learn · LightGBM, "NBTI 7유형 비교안과 군집 결과 검증, OLFLOW 출차량 예보 비교"]
       - [GeoPandas · 공간 데이터, "정Check 상가 점 자료를 500m 격자에 결합"]
       - [SQL, "SQLD 취득, 프로그래머스 SQL 57문제"]
   - group: 서비스 개발
+    badges: [[React, 20232A, react], [TypeScript, 3178C6, typescript], [FastAPI, 009688, fastapi], [Django, 092E20, django], [Vue.js, 4FC08D, vuedotjs], [Kotlin, 7F52FF, kotlin]]
     items:
       - [React · TypeScript, "AI 사주 웹, OLFLOW 화면 3종, NBTI, 채움 시제품, Draft-Go"]
       - [Python 백엔드, "AI 사주 FastAPI 서버, 머니빈 Django"]
       - [Vue.js, "머니빈 프론트엔드"]
       - [Kotlin Android, "빌리지 화면, Keystore와 생체인증"]
   - group: LLM 기능 개발
+    badges: [[LLM API, 5A6270, ''], [Pydantic, E92063, pydantic]]
     items:
       - [LLM API 연동, "AI 사주 풀이 문장 작성, 머니빈 예·적금 상품 안내, Draft-Go 팀 분석"]
       - [LLM 출력 구조화, "BATANG 변경 요청을 Pydantic 필드로 고정, Draft-Go SWOT 형식"]
@@ -120,4 +127,4 @@ skills:
   - group: 도메인
     items:
       - [세무·회계, "세무학 전공 (세법·회계·경제 과목)"]
-      - [금융 데이터, "iM 아카데미 은행 제공 자료 팀 과제 (반출 제한, 내용 비공개)"]
+      - [금융 데이터, "iM Digital Banker Academy 은행 제공 자료 팀 과제 (반출 제한, 내용 비공개)"]
