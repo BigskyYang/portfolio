@@ -1,5 +1,27 @@
 {% extends "base.html.j2" %}
 {% macro tile_logo(t) %}{% if t.icon %}<img src="{{ root }}assets/icons/{{ t.icon }}.svg" alt="" width="22" height="22">{% else %}<span class="tnoicon" aria-hidden="true"></span>{% endif %}{% endmacro %}
+{# 기사 링크 미리보기 카드(카카오톡·노션 링크 카드처럼). 카드 전체가 원문 링크.
+   썸네일은 언론사가 지정한 공유용 그림을 언론사 서버 주소로 작게 보이며, 크게 보기·갤러리에 넣지 않는다.
+   그림·아이콘을 못 불러오면 그 칸만 빠지거나 글자 표시로 남는다. #}
+{% macro press_cards(g) %}
+<ul class="pcards" aria-label="관련 보도">
+  {% for it in g['items'] %}
+  <li>
+    <a class="pcard" href="{{ it.url }}" rel="noopener">
+      <span class="pc-body">
+        <span class="pc-src">
+          <span class="pc-ico" aria-hidden="true"><span>{{ it.mark }}</span>{% if it.icon %}<img src="{{ it.icon }}" alt="" width="16" height="16" loading="lazy" decoding="async" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">{% endif %}</span>
+          <span class="pc-outlet">{{ it.outlet }}</span>{% if it.kind %}<span class="pc-kind">{{ it.kind }}</span>{% endif %}
+        </span>
+        <span class="pc-title">{{ it.title }}</span>
+        <span class="pc-meta">{% if it.date %}<time datetime="{{ it.datetime }}">{{ it.date }}</time>{% endif %}<span class="pc-host">{{ it.host }}<span aria-hidden="true"> ↗</span></span></span>
+      </span>
+      {% if it.thumb_url %}<span class="pc-thumb" aria-hidden="true"><img src="{{ it.thumb_url }}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></span>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
 {% block main %}
 {# 1. 첫 화면: 소개 + 사진 + 짧은 사실 + 대표 프로젝트 바로 가기 (벤토 격자) #}
 <section class="hero" aria-labelledby="hero-title">
@@ -139,7 +161,7 @@
         <h3>수상</h3>
         <ul class="rec">
           {% for a in site.awards %}
-          <li><span class="when">{{ a.when }}</span><span>{{ a.what }}<span class="note">{{ a.note }}{% if a.link %} · <a href="{{ a.link }}">{{ a.link_label }}</a>{% endif %}</span></span></li>
+          <li><span class="when">{{ a.when }}</span>{% if a.press %}<div>{% else %}<span>{% endif %}{{ a.what }}<span class="note">{{ a.note }}{% if a.link %} · <a href="{{ a.link }}">{{ a.link_label }}</a>{% endif %}</span>{% if a.press %}{{ press_cards(a.press) }}</div>{% else %}</span>{% endif %}</li>
           {% endfor %}
         </ul>
       </div>
@@ -174,54 +196,13 @@
           <h3>{{ a.title }}</h3>
           <p>{{ a.body }}</p>
           {% if a.link %}<p class="src"><a href="{{ a.link }}">{{ a.link_label }}</a>{% if a.link2 %} · <a href="{{ a.link2 }}">{{ a.link2_label }}</a>{% endif %}</p>{% endif %}
+          {% if a.press %}{{ press_cards(a.press) }}{% endif %}
         </div>
       </article>
       {% endfor %}
     </div>
   </div>
 </section>
-
-{# 7-2. 언론 보도·외부 소개: 링크 미리보기 카드. 기사 사진은 쓰지 않고(허락 근거 없음) 언론사 아이콘·제목·날짜·한 줄 설명.
-   아이콘은 언론사 서버의 주소를 그대로 쓰고, 못 읽으면 글자 표시로 남는다. 카드 전체가 원문 링크다. #}
-{% if site.press %}
-<section id="press" class="section" aria-labelledby="press-title">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 id="press-title">언론 보도·외부 소개</h2>
-      <p class="sec-sub">활동이 소개된 기사와 기관 사진뉴스입니다. 카드를 누르면 원문으로 이동합니다.</p>
-    </div>
-    <div class="press">
-      {% for g in site.press %}
-      <section class="pgroup reveal" aria-labelledby="pg-{{ loop.index }}">
-        <div class="pg-head">
-          <p class="when">{{ g.when }}</p>
-          <h3 id="pg-{{ loop.index }}">{{ g.title }}</h3>
-          {% if g.note %}<p class="note">{{ g.note }}</p>{% endif %}
-        </div>
-        <ul class="pcards{% if g['items']|length > 1 %} two{% endif %}">
-          {% for it in g['items'] %}
-          <li>
-            <a class="pcard{% if it.thumb_url %} has-thumb{% endif %}" href="{{ it.url }}" rel="noopener">
-              <span class="pc-body">
-                <span class="pc-src">
-                  <span class="pc-ico" aria-hidden="true"><span>{{ it.mark }}</span>{% if it.icon %}<img src="{{ it.icon }}" alt="" width="16" height="16" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">{% endif %}</span>
-                  <span class="pc-outlet">{{ it.outlet }}</span>{% if it.kind %}<span class="pc-kind">{{ it.kind }}</span>{% endif %}
-                </span>
-                <span class="pc-title">{{ it.title }}</span>
-                {% if it.desc %}<span class="pc-desc">{{ it.desc }}</span>{% endif %}
-                <span class="pc-meta">{% if it.date %}<time datetime="{{ it.datetime }}">{{ it.date }}</time>{% endif %}<span class="pc-host">{{ it.host }}<span aria-hidden="true"> ↗</span></span></span>
-              </span>
-              {% if it.thumb_url %}<span class="pc-thumb" aria-hidden="true"><img src="{{ it.thumb_url }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>{% endif %}
-            </a>
-          </li>
-          {% endfor %}
-        </ul>
-      </section>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
 
 {# 8. 연락 #}
 <section id="contact" class="section contact" aria-labelledby="contact-title">

@@ -1,7 +1,8 @@
 """언론 보도 카드용 링크 메타데이터를 빌드 때 확인해 press_meta.json에 적어 둔다.
 
 - 기사 HTML의 og:title, og:site_name, article:published_time, og:image, 아이콘 주소만 읽는다.
-- 그림 파일은 받지 않는다(og:image는 주소만 기록). 카드에 썸네일을 쓸지는 site.yaml의 thumb 값으로만 정한다.
+- 그림 파일은 받지 않는다(공유용 그림은 주소만 기록). 카드에 썸네일을 쓸지는 site.yaml의 thumb 값으로만 정한다.
+- 공유용 그림: 언론사가 링크 공유에 쓰라고 지정한 og:image. 작은 판(twitter:image)이 따로 있으면 그쪽을 쓴다.
 - 네트워크가 안 되거나 시간이 넘으면 이전 기록을 그대로 두고 last_error만 남긴다(빌드는 멈추지 않음).
 """
 import datetime
@@ -74,6 +75,7 @@ def refresh(urls):
                 "site_name": _meta(page, "og:site_name"),
                 "published": _meta(page, "article:published_time"),
                 "og_image": _meta(page, "og:image"),
+                "share_image_small": _meta(page, "twitter:image:src") or _meta(page, "twitter:image"),
                 "icon": _icon(page, final),
                 "last_error": None,
             }
@@ -104,6 +106,8 @@ def resolve(site):
     cache = load_cache()
     for g in site.get("press", []):
         g.setdefault("note", None)
+        g.setdefault("activity", None)
+        g.setdefault("award", None)
         for it in g["items"]:
             rec = cache.get(it["url"], {})
             for k in ("title", "date", "kind", "thumb", "thumb_note", "mark"):
@@ -114,8 +118,13 @@ def resolve(site):
             it["datetime"] = (it["date"] or "").replace(".", "-") or None
             it["icon"] = rec.get("icon")
             it["host"] = urllib.parse.urlparse(it["url"]).netloc.removeprefix("www.")
-            # 썸네일은 사용이 허락된 것으로 확인한 항목(thumb: allowed)만, 원래 서버 주소 그대로 쓴다
-            it["thumb_url"] = rec.get("og_image") if it["thumb"] == "allowed" else None
+            # 썸네일: thumb: share 로 적은 항목만, 언론사 서버의 공유용 그림 주소를 그대로 쓴다(복제·저장 안 함)
+            it["thumb_url"] = (rec.get("share_image_small") or rec.get("og_image")) if it["thumb"] == "share" else None
             it["mark"] = it["mark"] or it["outlet"][:1]
             it["checked"] = rec.get("checked")
+    # 기사 묶음을 해당 활동·수상 항목 안에 붙인다(따로 구역을 두지 않음)
+    for a in site.get("activities", []):
+        a["press"] = next((g for g in site.get("press", []) if g["activity"] == a["id"]), None)
+    for a in site.get("awards", []):
+        a["press"] = next((g for g in site.get("press", []) if g["award"] == a["what"]), None)
     return site

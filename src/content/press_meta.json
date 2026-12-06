@@ -8,6 +8,7 @@
     "site_name": null,
     "published": null,
     "og_image": "https://www.mofe.go.kr/images/common/og-image.jpg",
+    "share_image_small": null,
     "icon": "https://www.mofe.go.kr/images/ico/moef.ico",
     "last_error": null
   },
@@ -20,6 +21,7 @@
     "site_name": "이투데이",
     "published": "2025-10-01T16:20:00+09:00",
     "og_image": "https://img.etoday.co.kr/pto_db/2025/10/20251001161906_2234748_1199_768.JPG",
+    "share_image_small": "https://img.etoday.co.kr/pto_db/2025/10/600/20251001161906_2234748_1199_768.JPG",
     "icon": "https://www.etoday.co.kr/favicon.ico",
     "last_error": null
   },
@@ -32,6 +34,7 @@
     "site_name": "기호일보",
     "published": "2022-09-07T17:49:25+09:00",
     "og_image": "https://cdn.kihoilbo.co.kr/news/photo/202209/995004_371669_5145.jpeg",
+    "share_image_small": "https://cdn.kihoilbo.co.kr/news/photo/202209/995004_371669_5145.jpeg",
     "icon": "https://cdn.kihoilbo.co.kr/favicon.ico",
     "last_error": null
   }
