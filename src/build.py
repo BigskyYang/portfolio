@@ -38,7 +38,7 @@ def load():
     projects = yaml.safe_load((SRC / "content" / "projects.yaml").read_text(encoding="utf-8"))
     for p in projects:
         for k, v in {"wide": False, "alias": None, "card_one": None, "links": [], "thumb": None,
-                     "thumb_mode": "cover", "thumb_flow": [], "featured": None, "print_compact": False}.items():
+                     "thumb_mode": "cover", "thumb_flow": [], "featured": None, "print_compact": False, "source": None}.items():
             p.setdefault(k, v)
         for s in p["sections"]:
             s.setdefault("kind", None)

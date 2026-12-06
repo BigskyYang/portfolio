@@ -133,7 +133,6 @@ td.w { white-space: nowrap; color: var(--sub); }
   <ul class="rows">
     {% for g in site.skills %}<li><span class="when">{{ g.group }}</span><span class="sk">{% for name, where in g["items"] %}<b>{{ name }}</b> ({{ where }}){% if not loop.last %} · {% endif %}{% endfor %}</span></li>{% endfor %}
   </ul>
-  <p class="note">{{ site.skills_note }}</p>
   <h2 class="sec">활동</h2>
   <div class="acts">
     {% for a in site.activities %}<p class="act"><b>{{ a.title }}</b>{% if a.when %} <span class="when">· {{ a.when }}</span>{% endif %}<br>{{ a.body }}</p>{% endfor %}
@@ -171,6 +170,7 @@ td.w { white-space: nowrap; color: var(--sub); }
     {% endif %}
   {% endfor %}
   <p class="stack">기술: {{ p.stack|join(", ") }}</p>
+  {% if p.source %}<p class="stack">자료 출처: {{ p.source }}</p>{% endif %}
 </section>
 {% endfor %}
 

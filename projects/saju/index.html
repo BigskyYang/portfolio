@@ -16,7 +16,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061208">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061223">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -60,7 +60,7 @@
     <section class="psec" id="overview">
       <h2>어떤 서비스인가</h2>
       
-        <p>생년월일시와 출생지를 넣으면 사주 풀이를 웹 화면과 책 모양 PDF로 보여 주는 서비스입니다. 혼자 기획하고 만들었고, 아직 정식으로 출시하지 않았습니다.</p><p>LLM에 생년월일을 넣고 답을 받는 방식이 아닙니다. 절기와 출생지 시차를 계산하는 엔진과 해석 규칙을 따로 만들었고, LLM은 그 결과를 사람이 읽기 쉬운 문장으로 옮기는 일만 합니다.</p><p>지인과 오픈채팅방 참여자 30여 명에게 무료로 풀이를 보내고, 받은 반응을 보며 화면과 해석 방식을 고쳐 왔습니다. 유료 고객이나 매출은 아직 없습니다.</p>
+        <p>생년월일시와 출생지를 넣으면 사주 풀이를 웹 화면과 책 모양 PDF로 보여 주는 서비스입니다. 혼자 기획하고 Claude Code·Codex 같은 AI 코딩 도구를 활용해 만들었습니다. 아직 정식으로 출시하지 않았습니다.</p><p>LLM에 생년월일을 넣고 답을 받는 방식이 아닙니다. 절기와 출생지 시차를 계산하는 엔진과 해석 규칙을 따로 만들었고, LLM은 그 결과를 사람이 읽기 쉬운 문장으로 옮기는 일만 합니다.</p><p>지인과 오픈채팅방 참여자 30여 명에게 무료로 풀이를 보내고, 받은 반응을 보며 화면과 해석 방식을 고쳐 왔습니다. 유료 고객이나 매출은 아직 없습니다.</p>
       
     </section>
     
@@ -107,13 +107,14 @@
     <section class="psec" id="limits">
       <h2>공개 범위와 한계</h2>
       
-        <ul><li>정식 출시를 준비하고 있어 소스 코드, 해석 규칙, 프롬프트, 데이터는 공개하지 않습니다. 면접에서는 화면 시연과 구조 설명으로 보여 드릴 수 있습니다.</li><li>사주 풀이는 재미와 자기 성찰을 위한 콘텐츠입니다. 과학적 타당성이나 예측 정확도를 주장하지 않습니다.</li><li>30여 명에게 한 무료 풀이는 반응을 보기 위한 시범이었고, 이용자 수나 매출이 아닙니다.</li><li>AI 코딩 도구를 적극적으로 쓰며 혼자 개발했습니다. 해석 방향, 검증 기준, 화면 구성은 직접 정했습니다.</li></ul>
+        <ul><li>정식 출시를 준비하고 있어 소스 코드, 해석 규칙, 프롬프트, 데이터는 공개하지 않습니다. 면접에서는 화면 시연과 구조 설명으로 보여 드릴 수 있습니다.</li><li>사주 풀이는 재미와 자기 성찰을 위한 콘텐츠입니다. 과학적 타당성이나 예측 정확도를 주장하지 않습니다.</li><li>30여 명에게 한 무료 풀이는 반응을 보기 위한 시범이었고, 이용자 수나 매출이 아닙니다.</li></ul>
       
     </section>
     
     <section class="psec" id="stack">
       <h2>기술</h2>
       <p class="pstack">Python, skyfield, FastAPI, SQLite, React 18, TypeScript, Vite, SVG 시각화, LLM API, 이미지 생성 AI</p>
+      
     </section>
   </div>
 </div>

@@ -58,6 +58,7 @@
     <section class="psec" id="stack">
       <h2>기술</h2>
       <p class="pstack">{{ p.stack|join(", ") }}</p>
+      {% if p.source %}<p class="pstack">자료 출처: {{ p.source }}</p>{% endif %}
     </section>
   </div>
 </div>
