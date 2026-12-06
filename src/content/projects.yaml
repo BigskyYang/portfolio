@@ -1,13 +1,18 @@
 # 프로젝트 공개 데이터. 순서 = 전체 목록 순서(최근 순).
 # featured: 첫 화면 대표 카드 순서(숫자). 없으면 목록에만 나온다.
 # access: 코드 공개 여부 라벨. public | private-team | private-own | restricted
-# sections.type: text | list | decisions | flow | gallery
+# sections.type: text | list | decisions | flow | gallery | table | compare | chart | scrolly | stats
+#   chart/scrolly: charts.yaml의 id. stats: [[숫자, 설명], ...]
+# tags: 전체 목록 거르기 (data 데이터 분석 | llm LLM 활용 | web 웹·앱 개발)
+# key_fig: 대표 프로젝트 행에 크게 보일 실제 숫자 [값, 설명]
 
 - slug: saju
   readme_sentence: 2
   name: AI 사주 풀이 서비스
   alias: 사주냥이
   featured: 3
+  tags: [llm, web]
+  key_fig: [30명+, 무료 시범 풀이 반응을 보고 PDF를 웹·그래프로 바꿈]
   when: "2026 하반기 – 진행 중"
   when_short: "2026 하반기"
   org: 자체 서비스 개발
@@ -80,6 +85,15 @@
           p: 처음에는 해석을 LLM에 맡겼는데, 같은 사람을 두 번 넣으면 결과가 달라지고 누구에게나 비슷하게 좋은 말로 끝났습니다. 연도별 흐름과 지표를 고정 규칙으로 계산하게 바꾸고, 무작위 출생 200명의 결과 분포를 보고, 한쪽으로 치우치던 판정을 보정했습니다.
         - h: 계산 엔진을 외부 결과와 대조했습니다
           p: 외부 만세력에서 판단이 갈리기 쉬운 경계 사례 59건을 대조했습니다. 1900~2052년 절기 시각 1,836건은 독립 천문 라이브러리와 비교했습니다. 어긋난 곳은 원인을 찾아 고치거나 기록했습니다. 학파마다 갈리는 계산은 기본값을 정하고 다른 결과도 함께 보여 줍니다.
+    - type: stats
+      id: checks
+      title: 숫자로 본 검증
+      print_skip: true
+      stats:
+        - ["59건", 외부 만세력과 대조한 경계 사례]
+        - ["1,836건", 독립 천문 라이브러리와 비교한 1900~2052년 절기 시각]
+        - ["200명", 판정 분포를 점검한 무작위 출생]
+        - ["30명+", 무료 시범 풀이를 제공한 지인·오픈채팅방 참여자]
     - type: compare
       id: feedback
       title: 피드백으로 고친 것
@@ -111,6 +125,8 @@
   readme_thumb_mode: fit
   name: OLFLOW
   featured: 1
+  tags: [data, web, llm]
+  key_fig: [22.1%, "7월 검증 공연일 12개의 피크 15분 출차량 오차 (기준선)"]
   wide: true
   when: "2026.11 – 12"
   when_short: "2026.11"
@@ -133,15 +149,17 @@
     - [데모 보기, https://olflow.vercel.app/demo]
     - [GitHub, https://github.com/BigskyYang/olflow]
   sections:
-    - type: table
+    - type: chart
       id: model
       title: 예보 모델 비교와 선택
-      intro: 2025년 3~6월 공연일 47개로 모델을 만들고, 학습에 쓰지 않은 7월 공연일 12개로 검증했습니다. 같은 날 열린 공연은 하나로 묶었고, 검증 때 관객 수는 좌석 수와 점유율로 추정한 값을 넣었습니다.
-      head: [지표 (7월 공연일 12개), 기준선, LightGBM]
-      rows:
-        - [피크 15분 출차량 오차 (MAPE), "22.1%", "27.8%"]
-        - [출차가 끝나는 시각의 오차, 23.8분, 16.2분]
-      note: 기준선은 장소별 평균 출차 곡선에 관객 규모를 곱한 모델입니다. 미리 정한 주 지표인 피크 오차는 기준선이 더 작았고, 두 모델 차이의 95% 구간(부트스트랩)이 -4.9~+19.8%p라 LightGBM이 낫다고 볼 근거가 없었습니다. 끝나는 시각은 LightGBM이 더 잘 맞혔지만 검증 공연일이 12개뿐이라, 설명하기 쉬운 기준선을 서비스에 썼습니다.
+      chart: olflow-models
+      intro: 2025년 3~6월 공연일 47개로 모델을 만들고, 학습에 쓰지 않은 7월 공연일 12개로 검증했습니다. 같은 날 열린 공연은 하나로 묶었습니다. 기준선은 장소별 평균 출차 곡선에 관객 규모를 곱한 모델입니다.
+      note: 미리 정한 주 지표인 피크 오차는 기준선이 더 작았습니다. 끝나는 시각은 LightGBM이 더 잘 맞혔지만 검증 공연일이 12개뿐이라, 설명하기 쉬운 기준선을 서비스에 썼습니다.
+    - type: scrolly
+      id: overfit
+      title: 학습 자료에서 더 좋아 보인 모델
+      chart: olflow-fit
+      print_skip: true
     - type: decisions
       id: decisions
       title: 데이터를 보며 내린 판단
@@ -152,6 +170,10 @@
           p: 입출차 기록은 원천 241만 건 중 공개 API로 받을 수 있었던 95.6만 건을 정제해 94.9만 건을 썼습니다. 수집이 중간에 막혀 달마다 받은 비율이 35~100%로 달랐기 때문에, 입차월별 연속 ID 구간으로 원천 건수를 거꾸로 계산하고 받은 비율의 역수로 가중했습니다.
         - h: 출발 분산 효과는 모의실험 값입니다
           p: 가장 붐비는 30분 구간의 공연 차량 20%가 30분 늦게 나간다고 가정하면, 피크 15분 출차량이 평균 7.6% 줄었습니다(공연일 59개). 실제 운영 결과가 아니고, 관객이 안내를 따를지는 검증하지 못했습니다.
+    - type: chart
+      id: nudge
+      title: 출발 분산 모의실험
+      chart: olflow-nudge
     - type: gallery
       id: screens
       title: 관객·운영자 화면
@@ -178,6 +200,7 @@
 
 - slug: chaeum
   name: 채움
+  tags: [llm, web, data]
   when: "2026.11"
   when_short: "2026.11"
   org: 대구 로컬 AI 그라운드 출품
@@ -231,6 +254,9 @@
   readme_sentence: 2
   name: NBTI 영양 유형 검사
   featured: 2
+  print_compact: true
+  tags: [data, web]
+  key_fig: ["15,062명", 브라우저 계산식으로 다시 배정한 유형이 파이썬 결과와 모두 일치]
   when: "2026.10 – 11"
   when_short: "2026.10"
   org: iM Digital Banker Academy 팀 프로젝트
@@ -266,6 +292,15 @@
           p: 팀원이 파이썬으로 만든 2단계 군집 배정(PCA와 K-medoids)을 "상수 + 계수 × 응답" 꼴의 식으로 바꿔, 서버 없이 휴대폰 브라우저 안에서 계산하게 했습니다. 응답은 기기에만 저장됩니다. 웹에 넣은 계수만으로 다시 배정한 유형이 15,062명 모두 파이썬 결과와 같은지 대조했습니다.
         - h: 12유형을 고른 이유
           p: 팀원이 만든 12유형안과 비교하려고 7유형안을 따로 만들었습니다. 7유형안이 더 안정적이었지만(표본을 바꿔 다시 나눴을 때 일치도 ARI 7유형 0.911, 12유형 0.679) 흡연과 음주가 유형을 갈랐고, 12유형은 운동 습관을 훨씬 잘 갈랐습니다(η² 12유형 0.71, 7유형 0.32). 영양 설명력은 거의 같아(12유형 0.096, 7유형 0.097), 서비스가 안내할 운동, 좌식 시간, 스트레스를 담을 수 있는 12유형을 택했습니다.
+    - type: chart
+      id: k-choice
+      title: 12유형을 고른 근거
+      chart: nbti-k
+    - type: chart
+      id: auc
+      title: 유형이 예측에 주는 도움 (팀 분석)
+      chart: nbti-auc
+      print_skip: true
     - type: list
       id: team-result
       title: 팀 분석 결과와 서비스에 쓴 방식
@@ -284,6 +319,7 @@
 
 - slug: oneteam
   name: 법인 고객 거래 위축 신호 분석
+  tags: [data]
   alias: 원팀
   when: "2026.09 – 10"
   when_short: "2026.09"
@@ -312,6 +348,8 @@
   readme_sentence: 2
   name: 대구 정Check
   featured: 5
+  tags: [data, llm, web]
+  key_fig: [0.87 → 0.48, 지표를 다시 설계해 낮춘 두 상권 지표의 순위 상관 (828개 격자)]
   when: "2026.09"
   when_short: "2026.09"
   org: 2026 AI Blockchain Challenge in Daegu 출품
@@ -347,6 +385,10 @@
         - 상권 지표 4개 중 3개로 8개 유형을 나누고 나머지 하나로 유형 안 순위를 매겨 캐시백을 0/3/5%p로 배분했습니다.
         - 처음 만든 경쟁 압력 지표는 수요 지표와 분모가 같아, 분석 대상 828개 격자에서 두 지표의 순위 상관(Spearman)이 0.87이었습니다. 두 지표가 사실상 같은 격자를 높게 매겨 경쟁을 따로 볼 수 없었습니다. 분모를 인구와 종사자 수의 합으로 바꾸자 0.48로 내려가, 수요가 많은 곳과 경쟁이 심한 곳을 나눠 볼 수 있게 됐습니다.
         - React·Leaflet 웹 화면. AI 서버를 맡은 팀원과 함께 계획·결과 JSON 형식과 SSE 이벤트 형식을 먼저 정하고, 화면 쪽 수신 코드와 mock·replay·live 전환을 만들었습니다. LLM API 호출과 서버 도구는 팀원이 맡았습니다.
+    - type: chart
+      id: corr
+      title: 경쟁 압력 지표를 다시 설계한 결과
+      chart: jc-corr
     - type: gallery
       print_skip: true
       id: screens
@@ -363,6 +405,8 @@
   readme_sentence: 1
   name: BATANG
   featured: 4
+  tags: [llm]
+  key_fig: [우수상, SSAFY 2학기 자율 프로젝트 (팀)]
   when: "2026.05"
   when_short: "2026.05"
   org: SSAFY 2학기 자율 프로젝트
@@ -443,6 +487,7 @@
 
 - slug: billage
   name: BILLAGE
+  tags: [web]
   when: "2026.03 – 04"
   when_short: "2026.03"
   org: SSAFY 2학기 특화 프로젝트 (핀테크)
@@ -476,27 +521,34 @@
         - 자동이체 배치(Spring Batch), 중복 이체 방지(Redis 락), 양측 서명 검증, AI 검토와 응답 캐시는 팀원들이 맡았습니다.
     - type: gallery
       id: screens
-      title: 화면
-      kind: phones
+      title: 거래 흐름 화면
+      kind: steps
+      note: 계약을 만들고 서명한 뒤 상환이 끝날 때까지의 흐름입니다. 상대방 이름은 가렸습니다.
       shots:
         - src: assets/img/projects/billage/step.webp
+          tab: 계약 만들기
           alt: BILLAGE 계약 만들기 이자 입력 단계 화면
-          cap: 계약 만들기 4/6단계
+          cap: 계약 만들기. 금액·이자율·상환 방법·날짜를 한 화면에 하나씩 (4/6단계)
         - src: assets/img/projects/billage/sign.webp
+          tab: 전자서명
           alt: BILLAGE 전자서명 화면. 지문 인증 뒤 계약 서명을 진행한다는 안내와 지문 아이콘
           cap: 전자서명. 지문 인증 뒤 서명 (발표자료 60쪽)
         - src: assets/img/projects/billage/contract.webp
+          tab: 계약 상세
           alt: BILLAGE 계약 상세 화면
           cap: 계약 상세 (이름 가림)
         - src: assets/img/projects/billage/alerts.webp
+          tab: 계약·입금 알림
           alt: BILLAGE 알림 목록. 계약 체결, 입금 확인, 계약 완료 알림
           cap: 계약·입금 알림 (이름 가림, 발표자료 24쪽)
         - src: assets/img/projects/billage/home.webp
+          tab: 홈
           alt: BILLAGE 홈 화면
           cap: 홈 (이름 가림)
 
 - slug: draftgo
   name: Draft-Go
+  tags: [llm, web]
   when: "2026.01 – 02"
   when_short: "2026.01"
   org: SSAFY 2학기 공통 프로젝트
@@ -529,6 +581,7 @@
 
 - slug: moneybean
   name: 머니빈
+  tags: [llm, web]
   when: "2025.11 – 12"
   when_short: "2025.11"
   org: SSAFY 1학기 관통 프로젝트

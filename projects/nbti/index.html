@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js"</script>
 <title>NBTI 영양 유형 검사 | 양대천 포트폴리오</title>
 <meta name="description" content="국민건강영양조사 성인 자료로 생활습관 유형 12가지를 만들고, 설문에 답하면 유형과 그 유형에서 부족하기 쉬운 영양소를 참고 정보로 보여 주는 웹 서비스입니다. 팀장을 맡아 군집 배정을 서버 없이 휴대폰 브라우저에서 계산하도록 구현하고 배포했습니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/nbti/">
@@ -16,7 +17,9 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061819">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612062223">
+<link rel="stylesheet" href="../../assets/css/charts.css?v=202612062223">
+<script src="../../assets/js/site.js?v=202612062223" defer></script>
 </head>
 <body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -25,7 +28,8 @@
     <a class="brand" href="../../">양대천</a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="../../#projects">프로젝트</a>
-      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#path">소개</a>
+      <a class="hide-sm" href="../../#skills">기술</a>
       <a class="hide-sm" href="../../#activities">활동</a>
       <a href="../../#contact">연락</a>
       <a class="pdf" href="../../portfolio.pdf">PDF</a>
@@ -50,7 +54,7 @@
   </header>
   
   <figure class="pcover tinted" style="--tb: #eef4ec">
-    <img src="../../assets/img/projects/nbti/results.webp" alt="NBTI 유형 결과 화면과 개인 결과 화면" width="1600" height="1000">
+    <a class="zoom vt" href="../../assets/img/projects/nbti/results.webp" data-cap="유형 결과(왼쪽)와 개인 결과(오른쪽). 개인 결과는 예시 응답입니다" style="view-transition-name: pv-nbti"><img src="../../assets/img/projects/nbti/results.webp" alt="NBTI 유형 결과 화면과 개인 결과 화면" width="1600" height="1000"></a>
     <figcaption>유형 결과(왼쪽)와 개인 결과(오른쪽). 개인 결과는 예시 응답입니다</figcaption>
   </figure>
   
@@ -58,19 +62,19 @@
 
 <div class="wrap pbody">
   <nav class="toc" aria-label="이 페이지 목차">
-    <a href="#overview">개요</a><a href="#decisions">맡은 일과 판단</a><a href="#team-result">팀 분석 결과와 서비스에 쓴 방식</a><a href="#screens">설문 화면</a>
+    <a href="#overview">개요</a><a href="#decisions">맡은 일과 판단</a><a href="#k-choice">12유형을 고른 근거</a><a href="#auc">유형이 예측에 주는 도움 (팀 분석)</a><a href="#team-result">팀 분석 결과와 서비스에 쓴 방식</a><a href="#screens">설문 화면</a>
     <a href="#stack">기술</a>
   </nav>
   <div>
     
-    <section class="psec" id="overview">
+    <section class="psec reveal" id="overview">
       <h2>개요</h2>
       
         <p>국민건강영양조사 2022~2024년 성인 15,062명의 생활습관과 식사 기록을 분석했습니다. 생활습관 설문에 답하면 12가지 유형 중 하나로 나누고, 그 유형에서 부족하기 쉬운 영양소와 실천할 습관을 보여 줍니다.</p>
       
     </section>
     
-    <section class="psec" id="decisions">
+    <section class="psec reveal" id="decisions">
       <h2>맡은 일과 판단</h2>
       
         <div class="decisions">
@@ -79,21 +83,39 @@
       
     </section>
     
-    <section class="psec" id="team-result">
+    <section class="psec wide reveal" id="k-choice">
+      <h2>12유형을 고른 근거</h2>
+      
+        
+        <figure class="chart ch-dumbbell" id="chart-nbti-k" aria-labelledby="chart-nbti-k-t"><figcaption><p class="ch-title" id="chart-nbti-k-t">7유형안과 12유형안 비교</p><p class="ch-sub">세 지표 모두 0~1 범위이며 클수록 좋습니다.</p></figcaption><div class="ch-panel"><p class="ch-legend"><span><i class="sw dot is-base"></i>7유형</span><span><i class="sw dot is-pick"></i>12유형 (택함)</span></p><div class="ch-plot"><div class="ch-grid" aria-hidden="true"><i style="--x:0.00%"></i><i style="--x:25.00%"></i><i style="--x:50.00%"></i><i style="--x:75.00%"></i><i style="--x:100.00%"></i></div><ul class="ch-rows"><li class="ch-row" tabindex="0" data-tip="표본을 바꿔도 같은 유형 (ARI) · 7유형 0.911 · 12유형 (택함) 0.679" aria-label="표본을 바꿔도 같은 유형 (ARI) · 7유형 0.911 · 12유형 (택함) 0.679"><span class="ch-lab">표본을 바꿔도 같은 유형 (ARI)</span><span class="ch-track"><span class="ch-link" style="--a:67.90%;--b:91.10%"></span><span class="ch-dot is-base" style="--v:91.10%"></span><span class="ch-dot is-pick" style="--v:67.90%"></span></span><span class="ch-pair"><span><i class="sw dot is-base"></i>0.911</span><span><i class="sw dot is-pick"></i>0.679</span></span></li><li class="ch-row" tabindex="0" data-tip="운동 습관을 가르는 정도 (η²) · 7유형 0.32 · 12유형 (택함) 0.71" aria-label="운동 습관을 가르는 정도 (η²) · 7유형 0.32 · 12유형 (택함) 0.71"><span class="ch-lab">운동 습관을 가르는 정도 (η²)</span><span class="ch-track"><span class="ch-link" style="--a:32.00%;--b:71.00%"></span><span class="ch-dot is-base" style="--v:32.00%"></span><span class="ch-dot is-pick" style="--v:71.00%"></span></span><span class="ch-pair"><span><i class="sw dot is-base"></i>0.32</span><span><i class="sw dot is-pick"></i>0.71</span></span></li><li class="ch-row" tabindex="0" data-tip="영양 섭취 설명력 · 7유형 0.097 · 12유형 (택함) 0.096" aria-label="영양 섭취 설명력 · 7유형 0.097 · 12유형 (택함) 0.096"><span class="ch-lab">영양 섭취 설명력</span><span class="ch-track"><span class="ch-link" style="--a:9.60%;--b:9.70%"></span><span class="ch-dot is-base" style="--v:9.70%"></span><span class="ch-dot is-pick" style="--v:9.60%"></span></span><span class="ch-pair"><span><i class="sw dot is-base"></i>0.097</span><span><i class="sw dot is-pick"></i>0.096</span></span></li></ul><div class="ch-axis" aria-hidden="true"><span style="--x:0.00%">0</span><span style="--x:25.00%">0.25</span><span style="--x:50.00%">0.50</span><span style="--x:75.00%">0.75</span><span style="--x:100.00%">1</span></div></div></div><p class="ch-note">7유형이 더 안정적이었지만 흡연·음주가 유형을 갈랐고, 12유형은 운동 습관을 훨씬 잘 갈랐습니다. 영양 설명력은 거의 같았습니다.</p><p class="ch-src">자료: NBTI 팀 분석 결과</p><details class="ch-table"><summary>표로 보기</summary><table><thead><tr><th scope="col">지표</th><th scope="col">7유형</th><th scope="col">12유형 (택함)</th></tr></thead><tbody><tr><th scope="row">표본을 바꿔도 같은 유형 (ARI)</th><td>0.911</td><td>0.679</td></tr><tr><th scope="row">운동 습관을 가르는 정도 (η²)</th><td>0.32</td><td>0.71</td></tr><tr><th scope="row">영양 섭취 설명력</th><td>0.097</td><td>0.096</td></tr></tbody></table></details></figure>
+        
+      
+    </section>
+    
+    <section class="psec wide reveal" id="auc">
+      <h2>유형이 예측에 주는 도움 (팀 분석)</h2>
+      
+        
+        <figure class="chart ch-dots" id="chart-nbti-auc" aria-labelledby="chart-nbti-auc-t"><figcaption><p class="ch-title" id="chart-nbti-auc-t">생활습관 유형이 영양소 부족 예측에 더하는 정도</p><p class="ch-sub">영양소 부족 여부 예측 AUC. 0.5는 무작위로 맞히는 수준입니다.</p></figcaption><div class="ch-panel"><div class="ch-plot"><div class="ch-grid" aria-hidden="true"><i style="--x:0.00%"></i><i style="--x:25.00%"></i><i style="--x:50.00%"></i><i style="--x:75.00%"></i><i style="--x:100.00%"></i></div><ul class="ch-rows"><li class="ch-row is-base" tabindex="0" data-tip="성별·나이 · AUC 0.600" aria-label="성별·나이 · AUC 0.600"><span class="ch-lab">성별·나이</span><span class="ch-track"><span class="ch-dot" style="--v:50.00%"></span><span class="ch-val" style="--v:50.00%">0.600</span></span></li><li class="ch-row is-pick" tabindex="0" data-tip="성별·나이 + 생활습관 유형 · AUC 0.632" aria-label="성별·나이 + 생활습관 유형 · AUC 0.632"><span class="ch-lab">성별·나이 + 생활습관 유형</span><span class="ch-track"><span class="ch-dot" style="--v:66.00%"></span><span class="ch-val" style="--v:66.00%">0.632</span></span></li><li class="ch-row is-base" tabindex="0" data-tip="설문 응답을 그대로 씀 · AUC 0.663" aria-label="설문 응답을 그대로 씀 · AUC 0.663"><span class="ch-lab">설문 응답을 그대로 씀</span><span class="ch-track"><span class="ch-dot" style="--v:81.50%"></span><span class="ch-val" style="--v:81.50%">0.663</span></span></li></ul><div class="ch-axis" aria-hidden="true"><span style="--x:0.00%">0.50</span><span style="--x:25.00%">0.55</span><span style="--x:50.00%">0.60</span><span style="--x:75.00%">0.65</span><span style="--x:100.00%">0.70</span></div></div></div><p class="ch-note">유형은 예측을 조금 돕지만 응답을 그대로 쓰는 모델보다 낮아, 유형을 진단이 아닌 생활습관 설명에 썼습니다. 축은 0.5부터 시작합니다.</p><p class="ch-src">자료: NBTI 팀 분석 결과 (국민건강영양조사 2022~2024 성인 15,062명)</p><details class="ch-table"><summary>표로 보기</summary><table><thead><tr><th scope="col">입력 변수</th><th scope="col">AUC</th></tr></thead><tbody><tr><th scope="row">성별·나이</th><td>0.600</td></tr><tr><th scope="row">성별·나이 + 생활습관 유형</th><td>0.632</td></tr><tr><th scope="row">설문 응답을 그대로 씀</th><td>0.663</td></tr></tbody></table></details></figure>
+        
+      
+    </section>
+    
+    <section class="psec reveal" id="team-result">
       <h2>팀 분석 결과와 서비스에 쓴 방식</h2>
       
         <ul><li>유형 정보를 더하면 성별·나이만 쓸 때보다 영양소 부족 예측이 조금 나아졌지만(AUC 0.600에서 0.632), 설문 응답을 그대로 쓰는 모델(0.663)보다는 낮았습니다. 유형이 예측을 크게 돕지는 못한다는 뜻이라, 유형은 생활습관을 설명하는 데 쓰고 개인의 영양 결핍을 진단하는 서비스로 내세우지 않았습니다.</li><li>식약처 건강기능식품 신고 19,165개를 9단계 규칙으로 걸러 2,227개만 안내합니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="screens">
+    <section class="psec wide reveal" id="screens">
       <h2>설문 화면</h2>
       
         
         <div class="gallery phones">
           
           <figure class="shot solo">
-            <img src="../../assets/mt-survey.webp" alt="NBTI 생활습관 설문 화면" width="560" height="1212" loading="lazy" decoding="async">
+            <a class="zoom" href="../../assets/mt-survey.webp" data-cap="생활습관 설문. 답하면 기기 안에서 바로 유형을 계산합니다"><img src="../../assets/mt-survey.webp" alt="NBTI 생활습관 설문 화면" width="560" height="1212" loading="lazy" decoding="async"></a>
             <figcaption>생활습관 설문. 답하면 기기 안에서 바로 유형을 계산합니다</figcaption>
           </figure>
           
@@ -101,9 +123,8 @@
       
     </section>
     
-    <section class="psec" id="stack">
+    <section class="psec reveal" id="stack">
       <h2>기술</h2>
-      <p class="tlabel">쓴 기술</p>
       <ul class="pchips"><li><img src="../../assets/icons/python.svg" alt="" width="16" height="16">Python</li><li><img src="../../assets/icons/pandas.svg" alt="" width="16" height="16">pandas</li><li><img src="../../assets/icons/scikitlearn.svg" alt="" width="16" height="16">scikit-learn</li><li><img src="../../assets/icons/react.svg" alt="" width="16" height="16">React</li><li><img src="../../assets/icons/tailwindcss.svg" alt="" width="16" height="16">Tailwind CSS</li><li><img src="../../assets/icons/vitest.svg" alt="" width="16" height="16">Vitest</li><li><img src="../../assets/icons/vercel.svg" alt="" width="16" height="16">Vercel</li></ul>
       
       <p class="pstack">자료 출처: 국민건강영양조사, 2012-2016, 2022-2024. 질병관리청</p>

@@ -1,8 +1,10 @@
 {% extends "base.html.j2" %}
+{% macro tile_logo(t) %}{% if t.icon %}<img src="{{ root }}assets/icons/{{ t.icon }}.svg" alt="" width="22" height="22">{% else %}<span class="tnoicon" aria-hidden="true"></span>{% endif %}{% endmacro %}
 {% block main %}
+{# 1. 첫 화면: 소개 + 사진 + 짧은 사실 + 대표 프로젝트 바로 가기 (벤토 격자) #}
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-text">
+  <div class="wrap bento">
+    <div class="tile b-intro" style="--i:0">
       <ul class="chips" aria-label="관심 분야">{% for k in site.hero.kicker.split(' · ') %}<li>{{ k }}</li>{% endfor %}</ul>
       <h1 id="hero-title">{{ site.hero.heading }}</h1>
       <div class="intro">
@@ -14,123 +16,125 @@
         <a class="btn" href="{{ site.github }}">GitHub</a>
       </div>
     </div>
-    <figure class="portrait">
-      <span class="frame">{{ img(site.photo, site.name ~ " 사진", eager=True) }}</span>
-    </figure>
+    <figure class="tile b-photo" style="--i:1">{{ img(site.photo, site.name ~ " 사진", eager=True) }}</figure>
+    <dl class="b-facts">
+      {% for k, v in site.hero.facts %}
+      <div class="tile fact" style="--i:{{ loop.index + 1 }}"><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
+      {% endfor %}
+    </dl>
+    <nav class="tile b-nav" style="--i:6" aria-label="대표 프로젝트 바로 가기">
+      <p class="b-label">대표 프로젝트</p>
+      <ol>
+        {% for p in featured %}
+        <li><a href="{{ root }}projects/{{ p.slug }}/"><span class="bthumb{% if p.thumb_mode in ('contain', 'fit') %} fit{% endif %}" style="--tb: {{ p.thumb_bg or '#f4f7f6' }}" aria-hidden="true">{{ img(p.thumb, "") }}</span><span class="num">{{ "%02d"|format(loop.index) }}</span><b>{{ p.name }}</b><span class="org">{{ p.org }}</span></a></li>
+        {% endfor %}
+      </ol>
+    </nav>
   </div>
 </section>
 
-<section id="projects" class="section soft" aria-labelledby="projects-title">
+{# 2. 대표 프로젝트: 화면이 먼저, 큰 숫자 하나, 맡은 일 #}
+<section id="projects" class="section" aria-labelledby="projects-title">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2 id="projects-title">대표 프로젝트</h2>
       <p><a href="#all">전체 {{ projects|length }}개 보기</a></p>
     </div>
-    <div class="featured">
+    <div class="showcase">
       {% for p in featured %}
-      <a class="pcard{% if p.wide %} wide{% endif %}" href="{{ root }}projects/{{ p.slug }}/"{% if p.thumb_bg %} style="--tb: {{ p.thumb_bg }}"{% endif %}>
-        {% if p.thumb_mode == "flow" %}
-        <div class="thumb flowthumb" aria-hidden="true">
-          <ol>{% for s in p.thumb_flow %}<li>{{ s }}</li>{% endfor %}</ol>
-        </div>
-        {% else %}
-        <div class="thumb{% if p.thumb_mode in ('contain', 'fit') %} {{ p.thumb_mode }}{% endif %}">
-          {{ img(p.thumb, p.thumb_alt, eager=loop.first) }}
-        </div>
-        {% endif %}
-        <div class="body">
-          <p class="ctx"><span class="num">{{ "%02d"|format(loop.index) }}</span>{{ p.when }} · {{ p.team }} · {{ p.org }}</p>
-          <h3>{{ p.name }}{% if p.alias %} <span class="alias">{{ p.alias }}</span>{% endif %}</h3>
+      <article class="show reveal" id="f-{{ p.slug }}">
+        <a class="show-media{% if p.thumb_mode in ('contain', 'fit') %} {{ p.thumb_mode }}{% endif %}" href="{{ root }}projects/{{ p.slug }}/" tabindex="-1" aria-hidden="true" style="--tb: {{ p.thumb_bg or '#f4f7f6' }}">
+          <span class="vt" style="view-transition-name: pv-{{ p.slug }}">{{ img(p.thumb, p.thumb_alt, eager=loop.first) }}</span>
+        </a>
+        <div class="show-body">
+          <p class="ctx"><span class="num">{{ "%02d"|format(loop.index) }}</span>{{ p.when }} · {{ p.team }}</p>
+          <h3><a href="{{ root }}projects/{{ p.slug }}/">{{ p.name }}{% if p.alias %} <span class="alias">{{ p.alias }}</span>{% endif %}</a></h3>
+          <p class="org">{{ p.org }}</p>
           {% if p.tagline %}<p class="what">{{ p.tagline }}</p>{% endif %}
+          {% if p.key_fig %}<p class="kfig"><b>{{ p.key_fig[0] }}</b><span>{{ p.key_fig[1] }}</span></p>{% endif %}
           <p class="role"><b>맡은 일</b> {{ p.role }}</p>
-          <p class="one">{{ p.card_one or p.one }}</p>
-          <span class="status{% if p.access != 'public' %} muted{% endif %}">{{ p.status }}</span>
+          <p class="more"><a href="{{ root }}projects/{{ p.slug }}/" aria-label="{{ p.name }} 자세히 보기">자세히 보기<span class="arr" aria-hidden="true">→</span></a><span class="status{% if p.access != 'public' %} muted{% endif %}">{{ p.status }}</span></p>
         </div>
-      </a>
+      </article>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section id="all" class="section" aria-labelledby="all-title">
+{# 3. 소개와 걸어온 길 #}
+<section id="path" class="section soft" aria-labelledby="path-title">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 id="all-title">전체 프로젝트</h2>
-      <p>최근 순</p>
-    </div>
-    <table class="ptable">
-      <thead><tr><th scope="col">기간</th><th scope="col">프로젝트</th><th scope="col">구분</th><th scope="col">인원</th><th scope="col">결과 · 공개</th></tr></thead>
-      <tbody>
-        {% for p in projects %}
-        <tr id="{{ legacy_ids.get(p.slug, 'p-' ~ p.slug) }}">
-          <td class="when">{{ p.when }}</td>
-          <td class="name"><a href="{{ root }}projects/{{ p.slug }}/">{{ p.name }}</a><span>{{ p.role }}</span></td>
-          <td class="org">{{ p.org }}</td>
-          <td class="team">{{ p.team }}</td>
-          <td class="res">{{ p.result }}<span>{{ p.status }}</span></td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="skills" class="section soft" aria-labelledby="skills-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="skills-title">기술</h2>
-      <p class="sec-sub">프로젝트에서 직접 쓴 기술만 적었습니다. 이름 옆은 그 기술을 쓴 프로젝트입니다. 팀원이 맡은 기술은 각 프로젝트 상세에 따로 적었습니다.</p>
-    </div>
-    <div class="tech">
-      {% for c in site.tech_cats %}
-      <div class="tcat">
-        <h3>{{ c.name }}</h3>
-        <ul class="tmain">
-          {% for t in c.main %}
-          <li>
-            <span class="tname">{% if t.icon %}<img src="{{ root }}assets/icons/{{ t.icon }}.svg" alt="" width="20" height="20">{% else %}<span class="tnoicon" aria-hidden="true"></span>{% endif %}{{ t.name }}</span>
-            <span class="tuse">{% if t.projects %}{% for p in t.projects[:4] %}<a href="{{ root }}projects/{{ p.slug }}/">{{ p.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if t.projects|length > 4 %} 외 {{ t.projects|length - 4 }}개{% endif %}{% endif %}{% if t.note %}{% if t.projects %} · {% endif %}{{ t.note }}{% endif %}</span>
-          </li>
-          {% endfor %}
-        </ul>
-        {% if c.more %}
-        <p class="tmore"><span class="lbl">함께 쓴 것</span>{% for t in c.more %}<span class="tchip" title="{% for p in t.projects %}{{ p.name }}{% if not loop.last %}, {% endif %}{% endfor %}">{% if t.icon %}<img src="{{ root }}assets/icons/{{ t.icon }}.svg" alt="" width="14" height="14">{% endif %}{{ t.name }}</span>{% endfor %}</p>
-        {% endif %}
-      </div>
-      {% endfor %}
-    </div>
-    <dl class="tdomain">
-      {% for name, where in site.domain %}<div><dt>{{ name }}</dt><dd>{{ where }}</dd></div>{% endfor %}
-      {% if site.tools %}<div><dt>AI 코딩 도구</dt><dd>{{ site.tools }}</dd></div>{% endif %}
-    </dl>
-    <p class="tcredit">로고: <a href="https://simpleicons.org">Simple Icons</a>(CC0). Android·Git 로고는 CC BY 3.0, Vue.js 로고는 CC BY-NC-SA 4.0. 상표는 각 소유자의 것입니다. 공식 로고가 없는 기술은 이름만 적었습니다.</p>
-  </div>
-</section>
-
-<section id="path" class="section" aria-labelledby="path-title">
-  <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2 id="path-title">걸어온 길</h2>
     </div>
     <div class="story">
-      <div class="text">
+      <div class="text reveal">
         {% for p in site.story %}<p>{{ p }}</p>{% endfor %}
       </div>
       <ol class="timeline">
         {% for e in site.education %}
-        <li><p class="when">{{ e.when }}</p><p class="what">{{ e.what }}</p><p class="note">{{ e.note }}</p></li>
+        <li class="reveal"><p class="when"><time>{{ e.when }}</time></p><p class="what">{{ e.what }}</p><p class="note">{{ e.note }}</p></li>
         {% endfor %}
       </ol>
     </div>
   </div>
 </section>
 
+{# 4. 기술: 로고와 이름만 #}
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="skills-title">기술</h2>
+      <p class="sec-sub">프로젝트에서 직접 쓴 기술과 개발에 쓰는 도구입니다.</p>
+    </div>
+    <div class="stack reveal">
+      {% for c in site.tech_cats if c["items"] %}
+      <div class="srow">
+        <h3>{{ c.name }}</h3>
+        <ul>
+          {% for t in c["items"] %}<li class="tile-t">{{ tile_logo(t) }}<span>{{ t.name }}</span></li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="tcredit">로고: <a href="https://simpleicons.org">Simple Icons</a>(CC0). Android·Git 로고는 CC BY 3.0, Vue.js 로고는 CC BY-NC-SA 4.0. 상표는 각 소유자의 것입니다. 공식 로고가 없는 기술은 이름만 적었습니다.</p>
+  </div>
+</section>
+
+{# 5. 전체 프로젝트: 분야로 거르기 (JS가 없으면 버튼 없이 전체 목록) #}
+<section id="all" class="section soft" aria-labelledby="all-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="all-title">전체 프로젝트</h2>
+      <p>최근 순 · {{ projects|length }}개</p>
+    </div>
+    <div class="pfilter" role="group" aria-label="분야로 거르기" hidden>
+      <button type="button" aria-pressed="true" data-f="all">전체 <span>{{ projects|length }}</span></button>
+      {% for id, name, n in site.tags %}<button type="button" aria-pressed="false" data-f="{{ id }}">{{ name }} <span>{{ n }}</span></button>{% endfor %}
+      <p class="visually-hidden" aria-live="polite" id="pf-live"></p>
+    </div>
+    <ol class="plist">
+      {% for p in projects %}
+      <li id="{{ legacy_ids.get(p.slug, 'p-' ~ p.slug) }}" data-tags="{{ p.tags|join(' ') }}">
+        <a href="{{ root }}projects/{{ p.slug }}/">
+          <span class="when">{{ p.when }}</span>
+          <span class="name"><b>{{ p.name }}</b>{% if p.alias %} <span class="alias">{{ p.alias }}</span>{% endif %}<span class="one">{{ p.role }}</span></span>
+          <span class="org">{{ p.org }}<span>{{ p.team }}</span></span>
+          <span class="res">{{ p.result }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{# 6. 수상과 자격 #}
 <section id="records" class="section" aria-labelledby="records-title">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2 id="records-title">수상과 자격</h2>
     </div>
-    <div class="records">
+    <div class="records reveal">
       <div>
         <h3>수상</h3>
         <ul class="rec">
@@ -143,7 +147,7 @@
         <h3>자격</h3>
         <ul class="rec">
           {% for c in site.certs %}
-          <li><span class="when">{{ c.when }}</span><span>{{ c.what }}{% if c.note %}<span class="note">{{ c.note }}</span>{% endif %}</span></li>
+          <li><span class="when">{{ c.when }}</span><span>{{ c.what }}{% if c.state %} <span class="cstate{% if c.status == 'pending' %} wait{% endif %}">{{ c.state }}</span>{% endif %}{% if c.note %}<span class="note">{{ c.note }}</span>{% endif %}</span></li>
           {% endfor %}
         </ul>
       </div>
@@ -151,30 +155,33 @@
   </div>
 </section>
 
+{# 7. 활동: 사진 갤러리 + 글 (사진을 누르면 크게) #}
 <section id="activities" class="section soft" aria-labelledby="act-title">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2 id="act-title">활동</h2>
     </div>
     <div class="acts">
       {% for a in site.activities %}
-      <article class="act">
+      <article class="act a-{{ a.id }}{% if not a.photo and not draft %} nophoto{% endif %} reveal">
         {% if a.photo %}
-        <figure class="photo{% if a.photo_fit == 'contain' %} contain{% endif %}"><a href="{{ root }}{{ a.photo }}">{{ img(a.photo, a.title ~ " 사진") }}</a></figure>
-        {% if a.photo_cap %}<p class="pcap">{{ a.photo_cap }}</p>{% endif %}
+        <figure class="photo{% if a.photo_fit == 'contain' %} contain{% endif %}"><a class="zoom" href="{{ root }}{{ a.photo }}" data-cap="{{ a.title }}{% if a.photo_cap %} · {{ a.photo_cap }}{% endif %}">{{ img(a.photo, a.title ~ " 사진") }}</a></figure>
         {% elif draft %}
         <div class="photo slot">사진 자리 · {{ a.photo_slot }}</div>
         {% endif %}
-        {% if a.when %}<p class="when">{{ a.when }}</p>{% endif %}
-        <h3>{{ a.title }}</h3>
-        <p>{{ a.body }}</p>
-        {% if a.link %}<a class="src" href="{{ a.link }}">{{ a.link_label }}</a>{% endif %}
+        <div class="act-body">
+          {% if a.when %}<p class="when">{{ a.when }}</p>{% endif %}
+          <h3>{{ a.title }}</h3>
+          <p>{{ a.body }}</p>
+          {% if a.link %}<p class="src"><a href="{{ a.link }}">{{ a.link_label }}</a>{% if a.link2 %} · <a href="{{ a.link2 }}">{{ a.link2_label }}</a>{% endif %}</p>{% endif %}
+        </div>
       </article>
       {% endfor %}
     </div>
   </div>
 </section>
 
+{# 8. 연락 #}
 <section id="contact" class="section contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div>
@@ -183,9 +190,11 @@
     </div>
     <div class="btns">
       <a class="btn primary" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <button class="btn copy" type="button" data-copy="{{ site.email }}" hidden>주소 복사</button>
       <a class="btn" href="{{ site.github }}">GitHub</a>
       <a class="btn" href="{{ root }}portfolio.pdf">PDF</a>
     </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-live"></p>
   </div>
 </section>
 {% endblock %}

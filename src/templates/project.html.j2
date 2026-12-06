@@ -1,5 +1,6 @@
 {% extends "base.html.j2" %}
 {% macro link_href(u) %}{% if u.startswith('/') %}{{ root }}{{ u[1:] }}{% else %}{{ u }}{% endif %}{% endmacro %}
+{% macro zimg(src, alt, cap) %}<a class="zoom" href="{{ root }}{{ src }}" data-cap="{{ cap }}">{{ img(src, alt) }}</a>{% endmacro %}
 {% block main %}
 <div class="wrap">
   <p class="crumb"><a href="{{ root }}#all">← 전체 프로젝트</a></p>
@@ -21,7 +22,7 @@
   </header>
   {% if p.cover %}
   <figure class="pcover{% if p.thumb_bg %} tinted{% endif %}"{% if p.thumb_bg %} style="--tb: {{ p.thumb_bg }}"{% endif %}>
-    {{ img(p.cover[0], p.cover[1], eager=True) }}
+    <a class="zoom vt" href="{{ root }}{{ p.cover[0] }}" data-cap="{{ p.cover[2] }}" style="view-transition-name: pv-{{ p.slug }}">{{ img(p.cover[0], p.cover[1], eager=True) }}</a>
     <figcaption>{{ p.cover[2] }}</figcaption>
   </figure>
   {% endif %}
@@ -34,7 +35,7 @@
   </nav>
   <div>
     {% for s in p.sections %}
-    <section class="psec" id="{{ s.id }}">
+    <section class="psec{% if s.type in ('chart', 'scrolly', 'gallery', 'compare') %} wide{% endif %} reveal" id="{{ s.id }}">
       <h2>{{ s.title }}</h2>
       {% if s.type == "text" %}
         {% for para in s.paras %}<p>{{ para }}</p>{% endfor %}
@@ -45,6 +46,21 @@
           <tbody>{% for r in s.rows %}<tr>{% for c in r %}{% if loop.first %}<th scope="row">{{ c }}</th>{% else %}<td>{{ c }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
         </table></div>
         {% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
+      {% elif s.type == "chart" %}
+        {% if s.intro %}<p class="lead">{{ s.intro }}</p>{% endif %}
+        {{ charts[s.chart] }}
+        {% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
+      {% elif s.type == "scrolly" %}
+        <div class="scrolly">
+          <div class="scrolly-fig">{{ charts[s.chart] }}</div>
+          <ol class="scrolly-steps">
+            {% for st in chart_data[s.chart].steps %}<li data-step="{{ loop.index }}"><span class="n">{{ loop.index }}</span><p>{{ st }}</p></li>{% endfor %}
+          </ol>
+        </div>
+      {% elif s.type == "stats" %}
+        <ul class="stats">
+          {% for v, d in s.stats %}<li><b>{{ v }}</b><span>{{ d }}</span></li>{% endfor %}
+        </ul>
       {% elif s.type == "list" %}
         <ul>{% for it in s["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
       {% elif s.type == "decisions" %}
@@ -64,22 +80,34 @@
             <h3>{{ c.h }}</h3>
             <p>{{ c.p }}</p>
             {% if c.get("single") %}
-            <figure class="shot one">{{ img(c.single[0], c.single[1]) }}<figcaption>{{ c.single[2] }}</figcaption></figure>
+            <figure class="shot one">{{ zimg(c.single[0], c.single[1], c.single[2]) }}<figcaption>{{ c.single[2] }}</figcaption></figure>
             {% elif c.get("before") %}
             <div class="pair">
-              <figure class="shot"><span class="tag">전</span>{{ img(c.before[0], c.before[1]) }}<figcaption>{{ c.before[2] }}</figcaption></figure>
-              <figure class="shot"><span class="tag after">후</span>{{ img(c.after[0], c.after[1]) }}<figcaption>{{ c.after[2] }}</figcaption></figure>
+              <figure class="shot"><span class="tag">전</span>{{ zimg(c.before[0], c.before[1], c.before[2]) }}<figcaption>{{ c.before[2] }}</figcaption></figure>
+              <figure class="shot"><span class="tag after">후</span>{{ zimg(c.after[0], c.after[1], c.after[2]) }}<figcaption>{{ c.after[2] }}</figcaption></figure>
             </div>
             {% endif %}
           </div>
           {% endfor %}
+        </div>
+      {% elif s.type == "gallery" and s.kind == "steps" %}
+        {% if s.note %}<p class="lead">{{ s.note }}</p>{% endif %}
+        <div class="stepper">
+          <ol class="stepper-tabs" hidden>
+            {% for g in s.shots %}<li><button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-i="{{ loop.index0 }}"><span>{{ loop.index }}</span>{{ g.tab or g.cap.split('.')[0] }}</button></li>{% endfor %}
+          </ol>
+          <ol class="gallery phones steps">
+            {% for g in s.shots %}
+            <li class="shot"><figure>{{ zimg(g.src, g.alt, g.cap) }}<figcaption><span class="n">{{ loop.index }}</span>{{ g.cap }}</figcaption></figure></li>
+            {% endfor %}
+          </ol>
         </div>
       {% elif s.type == "gallery" %}
         {% if s.note %}<p class="lead">{{ s.note }}</p>{% endif %}
         <div class="gallery{% if s.kind == 'phones' %} phones{% endif %}">
           {% for g in s.shots %}
           <figure class="shot{% if g.full %} full{% endif %}{% if g.solo %} solo{% endif %}">
-            {{ img(g.src, g.alt) }}
+            {{ zimg(g.src, g.alt, g.cap) }}
             <figcaption>{{ g.cap }}</figcaption>
           </figure>
           {% endfor %}
@@ -87,14 +115,10 @@
       {% endif %}
     </section>
     {% endfor %}
-    <section class="psec" id="stack">
+    <section class="psec reveal" id="stack">
       <h2>기술</h2>
-      <p class="tlabel">{% if p.team_stack %}제가 쓴 기술{% else %}쓴 기술{% endif %}</p>
-      <ul class="pchips">{% for t in p.stack_items %}<li>{% if t.icon %}<img src="{{ root }}assets/icons/{{ t.icon }}.svg" alt="" width="16" height="16">{% endif %}{{ t.label }}</li>{% endfor %}</ul>
-      {% if p.team_stack %}
-      <p class="tlabel">팀 시스템 (팀원이 맡은 부분 포함)</p>
-      <ul class="pchips team">{% for n in p.team_stack %}<li>{{ n }}</li>{% endfor %}</ul>
-      {% endif %}
+      <ul class="pchips">{% for t in p.stack_items %}<li>{% if t.icon %}<img src="{{ root }}assets/icons/{{ t.icon }}.svg" alt="" width="16" height="16">{% endif %}{{ t.label }}</li>{% endfor %}{% for n in p.team_stack %}<li>{{ n }}</li>{% endfor %}</ul>
+      {% if p.team_stack %}<p class="pstack sub">팀 프로젝트 전체의 기술입니다. 제가 맡은 부분은 위 '맡은 일'에 적었습니다.</p>{% endif %}
       {% if p.source %}<p class="pstack">자료 출처: {{ p.source }}</p>{% endif %}
     </section>
   </div>

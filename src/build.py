@@ -25,12 +25,18 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup, escape
 from PIL import Image, ImageEnhance, ImageOps, ImageStat
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import charts as chartlib  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 PROFILE_REPO = ROOT.parent / "BigskyYang"
 
 # 예전 한 페이지 시절 앵커를 목록 행 id로 유지한다 (#olflow 등 외부 링크 보호)
+TAGS = [("data", "데이터 분석"), ("llm", "LLM 활용"), ("web", "웹·앱 개발")]
+CHART_DATA = chartlib.load_charts()
+
 LEGACY_IDS = {"olflow": "olflow", "jeongcheck": "jeongcheck", "chaeum": "chaeum", "nbti": "nbti", "oneteam": "oneteam"}
 
 
@@ -39,31 +45,43 @@ def load():
     site.setdefault("tools", None)
     site.setdefault("design", "a")
     site.setdefault("algo", None)
+    site.setdefault("algo_detail", None)
     site.setdefault("domain", [])
     projects = yaml.safe_load((SRC / "content" / "projects.yaml").read_text(encoding="utf-8"))
     for p in projects:
         for k, v in {"wide": False, "alias": None, "card_one": None, "links": [], "thumb": None,
                      "thumb_mode": "cover", "tagline": None, "cover": None, "thumb_bg": None, "readme_thumb_mode": None, "readme_sentence": None, "print_cover_row": False, "thumb_flow": [], "featured": None, "print_compact": False, "source": None,
-                     "print_thumb": False, "thumb_alt": None, "print_shot": None, "team_stack": []}.items():
+                     "print_thumb": False, "thumb_alt": None, "print_shot": None, "team_stack": [],
+                     "tags": [], "key_fig": None}.items():
             p.setdefault(k, v)
         for s in p["sections"]:
             s.setdefault("kind", None)
             s.setdefault("note", None)
             s.setdefault("print_skip", False)
             s.setdefault("intro", None)
+            s.setdefault("chart", None)
+            if s["type"] in ("chart", "scrolly"):
+                assert s["chart"] in CHART_DATA, f"charts.yaml에 없는 차트: {s['chart']}"
             for g in s.get("shots", []):
                 g.setdefault("full", False)
+                g.setdefault("tab", None)
     for p in projects:
         alts = [g["alt"] for s in p["sections"] for g in s.get("shots", []) if g["src"] == p["thumb"]]
         if not p["thumb_alt"]:
             p["thumb_alt"] = alts[0] if alts else p["name"] + " 화면"
     for a in site["activities"]:
-        for k in ("link", "photo_cap", "photo_fit"):
+        for k in ("link", "link2", "photo_cap", "photo_fit"):
             a.setdefault(k, None)
         a.setdefault("print", True)
     for a in site["awards"] + site["certs"]:
         a.setdefault("link", None)
         a.setdefault("note", None)
+        # 결과 대기 중인 자격: status 값(pending/passed)에 맞는 문구를 state로 (site.yaml에서 status만 바꾸면 전체 반영)
+        a.setdefault("status", None)
+        a["state"] = a[a["status"]] if a["status"] else None
+    site["tags"] = [(i, n, sum(i in p["tags"] for p in projects)) for i, n in TAGS]
+    for p in projects:
+        assert set(p["tags"]) <= {i for i, _ in TAGS}, p["slug"]
     # 갤러리 배치: 넓은 PC 화면은 한 줄 전체, 혼자 남는 세로 화면은 가운데
     for p in projects:
         for sec in p["sections"]:
@@ -132,7 +150,7 @@ def load_tech(site, projects):
     cats = []
     for c in data["categories"]:
         items = [t for t in data["tech"] if t["cat"] == c["id"] and not t["hide"]]
-        cats.append({"id": c["id"], "name": c["name"],
+        cats.append({"id": c["id"], "name": c["name"], "items": items,
                      "main": [t for t in items if t["main"]], "more": [t for t in items if not t["main"]]})
     site["tech_cats"] = cats
 
@@ -151,6 +169,7 @@ def make_env(out_root, page_root):
         return Markup(f'<img src="{escape(page_root + src)}" alt="{escape(alt)}" width="{w}" height="{h}"{loading}>')
 
     env.globals["img"] = img
+    env.globals["charts"], env.globals["chart_data"] = chartlib.render_all()
     return env
 
 
@@ -307,21 +326,42 @@ def build_readme():
         ImageOps.expand(im, border=2, fill=(48, 54, 61)).save(dst / f"{p['slug']}-dark.webp", "WEBP", quality=82, method=6)
     for theme in ("light", "dark"):
         render_banner(site, featured, theme, PROFILE_REPO / "assets" / f"banner-{theme}.png")
+        if site.get("algo_detail"):
+            write(PROFILE_REPO / "assets" / f"algo-{theme}.svg", algo_svg(site["algo_detail"], theme))
     print(f"README: {PROFILE_REPO / 'README.md'}")
+
+
+def algo_svg(a, theme):
+    """알고리즘 풀이 수 막대 (GitHub README용 정적 SVG, 실제 풀이 수만)."""
+    ink, mu, line, bg = ("#f0f6fc", "#9198a1", "#30363d", "#161b22") if theme == "dark" else ("#15181c", "#59636e", "#d8e2df", "#f4f7f6")
+    total = sum(n for _, n, _ in a["langs"])
+    W, x0, bw = 420, 20, 380
+    parts, x = [], x0
+    for name, n, col in a["langs"]:
+        w = bw * n / total
+        parts.append(f'<rect x="{x:.1f}" y="56" width="{w - 2:.1f}" height="14" rx="3" fill="#{col}"/>'
+                     f'<text x="{x:.1f}" y="90" font-size="12.5" fill="{ink}" font-weight="700">{escape(name)} {n}</text>')
+        x += w
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="104" viewBox="0 0 {W} 104" role="img" aria-label="{escape(a["name"])} {total}문제">'
+            f'<rect x="0.5" y="0.5" width="{W - 1}" height="103" rx="10" fill="{bg}" stroke="{line}"/>'
+            f'<g font-family="Pretendard, -apple-system, Segoe UI, Malgun Gothic, sans-serif">'
+            f'<text x="{x0}" y="30" font-size="13" fill="{mu}">{escape(a["name"])} 풀이 · {escape(a["period"])}</text>'
+            f'<text x="{W - 20}" y="30" font-size="20" font-weight="800" fill="{ink}" text-anchor="end">{total}문제</text>'
+            + "".join(parts) + "</g></svg>" + chr(10))
 
 
 def render_banner(site, featured, theme, dst):
     env = make_env(ROOT, "")
-    html = env.get_template("banner.html.j2").render(site=site, featured=featured, theme=theme)
+    html = env.get_template("banner.html.j2").render(site=site, featured=featured, theme=theme, base=ROOT.as_uri() + "/")
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="banner-"))
     (tmp / "b.html").write_text(html, encoding="utf-8")
     png = tmp / "b.png"
-    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=640,200",
+    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=720,210",
                     "--force-device-scale-factor=2", "--virtual-time-budget=6000",
                     f"--user-data-dir={tempfile.mkdtemp(prefix='edge-')}", f"--screenshot={png}", (tmp / "b.html").as_uri()],
                    check=True, capture_output=True)
     im = Image.open(png).convert("RGB")
-    im.crop((0, 0, min(im.width, 1280), min(im.height, 400))).save(dst, optimize=True)
+    im.crop((0, 0, min(im.width, 1440), min(im.height, 420))).save(dst, optimize=True)
 
 
 def build_og():

@@ -1,72 +1,66 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="{{ site.name }} · {{ site.hero.kicker }}" width="100%">
+  <img src="assets/banner-light.png" alt="{{ site.name }} · 데이터를 분석하고, 그 결과를 웹 서비스로 만듭니다 · {{ site.hero.kicker }}" width="100%">
 </picture>
 
 {% for p in site.hero.intro %}{{ p }}
 {% endfor %}
-**[웹 포트폴리오]({{ site.url }})** · **[PDF 포트폴리오]({{ site.url }}/portfolio.pdf)** · {{ site.email }}
-
-<br>
+**[웹 포트폴리오]({{ site.url }})** · **[PDF]({{ site.url }}/portfolio.pdf)** · {{ site.email }} &nbsp;|&nbsp; [대표 프로젝트](#대표-프로젝트) · [전체 프로젝트](#전체-프로젝트) · [기술](#기술) · [이력](#이력)
 
 ## 대표 프로젝트
-{% for p in featured %}
-### [{{ p.name }}]({{ site.url }}/projects/{{ p.slug }}/){% if p.alias %} <sub>{{ p.alias }}</sub>{% endif %}
 
-<sub>{{ p.when }} · {{ p.team }} · {{ p.org }}</sub>
-
-{{ p.tagline or p.readme_one }}
-
-**맡은 일** {{ p.role }}<br>
-<sub><a href="{{ site.url }}/projects/{{ p.slug }}/">상세 보기</a>{% for label, url in p.links %} · <a href="{{ url if url.startswith('http') else site.url ~ url }}">{{ '저장소' if url.startswith('https://github.com') else label }}</a>{% endfor %}{% if '비공개' in p.status %} · {{ p.status }}{% endif %}</sub>
-
-
-{{ p.readme_one }}
-
+<table>
+{%- for row in featured|batch(2) %}
+<tr>
+{%- for p in row %}
+<td width="50%" valign="top"{% if row|length == 1 %} colspan="2"{% endif %}>
 <a href="{{ site.url }}/projects/{{ p.slug }}/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/{{ p.slug }}-dark.webp">
-  <img src="assets/projects/{{ p.slug }}.webp" alt="{{ p.thumb_alt }}" width="440">
+  <img src="assets/projects/{{ p.slug }}.webp" alt="{{ p.thumb_alt }}" width="{{ 400 if row|length == 1 else '100%' }}">
 </picture></a>
-{% endfor %}
-<br>
+<p><b><a href="{{ site.url }}/projects/{{ p.slug }}/">{{ p.name }}</a></b>{% if p.alias %} <sub>{{ p.alias }}</sub>{% endif %}<br>
+<sub>{{ p.when }} · {{ p.team }} · {{ p.org }}</sub></p>
+<p>{{ p.tagline or p.readme_one }}</p>
+{% if p.key_fig %}<p><b>{{ p.key_fig[0] }}</b> <sub>{{ p.key_fig[1] }}</sub></p>
+{% endif %}<p><sub><b>맡은 일</b> {{ p.role }}<br>
+<a href="{{ site.url }}/projects/{{ p.slug }}/">상세 보기</a>{% for label, url in p.links %} · <a href="{{ url if url.startswith('http') else site.url ~ url }}">{{ '저장소' if url.startswith('https://github.com') else label }}</a>{% endfor %}{% if '비공개' in p.status %} · {{ p.status }}{% endif %}</sub></p>
+</td>
+{%- endfor %}
+</tr>
+{%- endfor %}
+</table>
 
 ## 전체 프로젝트
-{% for p in projects %}
-- **[{{ p.name }}]({{ site.url }}/projects/{{ p.slug }}/)** <sub>{{ p.when_short }} · {{ p.team }}</sub><br>{{ p.role }}<br><sub>{{ p.result }}</sub>
-{%- endfor %}
 
+| 기간 | 프로젝트 | 맡은 일 | 결과 |
+|---|---|---|---|
+{% for p in projects -%}
+| {{ p.when_short }} | [**{{ p.name }}**]({{ site.url }}/projects/{{ p.slug }}/)<br><sub>{{ p.team }} · {{ p.org }}</sub> | {{ p.role }} | {{ p.result }} |
+{% endfor %}
 <sub>SSAFY 팀 프로젝트(BATANG, BILLAGE, Draft-Go, 머니빈)의 코드는 SSAFY 저장소에 있어 공개하지 않고, 웹 포트폴리오에 화면과 맡은 일을 정리했습니다. AI 사주 서비스는 출시 준비 중이라 소스를 공개하지 않습니다.</sub>
 
-<br>
-
 ## 기술
-<sub>프로젝트에서 직접 쓴 기술만 적었습니다. 팀원이 맡은 기술은 각 프로젝트 페이지에 따로 적었습니다.</sub>
-{% for c in site.tech_cats %}
-**{{ c.name }}**<br>
-{% for x in c.main %}<img src="https://img.shields.io/badge/{{ x.name|replace('-','--')|replace(' ','_') }}-{{ x.color }}?style=flat-square{% if x.icon %}&logo={{ x.icon }}&logoColor={{ x.logo_color or 'white' }}{% endif %}" alt="{{ x.name }}"> {% endfor %}{% if c.more %}<br><sub>함께 쓴 것: {% for x in c.more %}{{ x.name }}{% if not loop.last %} · {% endif %}{% endfor %}</sub>{% endif %}
-{% endfor %}
-<details><summary>기술별로 쓴 프로젝트</summary>
-{% for c in site.tech_cats %}{% for x in c.main + c.more if x.projects %}
-- {{ x.name }}: {% for p in x.projects %}{{ p.name }}{% if not loop.last %}, {% endif %}{% endfor %}
-{%- endfor %}{% endfor %}
 
-</details>
+<table>
+{%- for c in site.tech_cats if c.main %}
+<tr><th align="left" width="150"><sub>{{ c.name }}</sub></th><td>
+{%- for x in c.main %}<img src="https://img.shields.io/badge/{{ x.name|replace('-','--')|replace(' ','_') }}-{{ x.color }}?style=flat-square{% if x.icon %}&logo={{ x.icon }}&logoColor={{ x.logo_color or 'white' }}{% endif %}" alt="{{ x.name }}"> {% endfor -%}
+</td></tr>
+{%- endfor %}
+</table>
 
-{% for name, where in site.domain %}**{{ name }}** {{ where }}<br>
-{% endfor %}
-{% if site.algo %}**알고리즘** {{ site.algo }}
+{% if site.algo %}<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/algo-dark.svg">
+  <img src="assets/algo-light.svg" alt="알고리즘 풀이: {{ site.algo }}" width="420">
+</picture>
 
 {% endif -%}
-{% if site.tools %}**AI 코딩 도구** {{ site.tools }}
-
-{% endif -%}
-<br>
 
 ## 이력
 
 **교육**
 {% for e in site.education %}
-- {{ e.what }} <sub>{{ e.when }}</sub><br><sub>{{ e.note }}</sub>
+- {{ e.what }} <sub>{{ e.when }} · {{ e.note }}</sub>
 {%- endfor %}
 
 **수상**
@@ -76,5 +70,5 @@
 
 **자격**
 {% for c in site.certs %}
-- {{ c.what }} <sub>{{ c.when }}{% if c.note %} · {{ c.note }}{% endif %}</sub>
+- {{ c.what }}{% if c.state %} — {{ c.state }}{% endif %} <sub>{{ c.when }}{% if c.note %} · {{ c.note }}{% endif %}</sub>
 {%- endfor %}

@@ -25,13 +25,12 @@ hero:
     - [교육, "SSAFY 14기 우수 수료 (2026.06) · iM Digital Banker Academy 수강 중"]
     - [전공, "서울시립대학교 세무학과 (2024.08 졸업)"]
     - [수상, "SSAFY 팀 프로젝트 우수상 2회, 1학기 성적우수상"]
-    - [자격, "ADsP, SQLD"]
+    - [자격, "ADsP, SQLD · 정보처리기사 필기 합격"]
 
 # 웹에서는 첫 화면이 아니라 '걸어온 길'에, PDF에서는 표지에 보인다
-# 개발 도구(AI 코딩 도구): 기술 목록과 분리해 한 줄로만 적는다
-tools: Claude Code, Codex
 # 알고리즘 풀이 기록 (저장소가 비공개라 링크 없이 숫자만)
 algo: 프로그래머스 115문제 (Python 58, SQL 57 · 2026.07 – 2026.11)
+algo_detail: {name: 프로그래머스, period: "2026.07 – 2026.11", langs: [[Python, 58, "3776AB"], [SQL, 57, "0F766E"]]}
 
 # 짧은 경로 이야기 (About)
 story:
@@ -48,7 +47,7 @@ education:
     note: 1,628시간 · 우수 수료(상위 30%) · SW역량테스트 A등급(모의시험)
   - when: "2017.02 – 2024.08"
     what: 서울시립대학교 세무학과
-    note: 세무학사 · 회계, 세법, 경제 전공
+    note: 세무학 전공
 
 awards:
   - when: "2026.05"
@@ -75,9 +74,13 @@ certs:
   - when: "2026.03"
     what: ADsP
     note: 한국데이터산업진흥원
+  # 정보처리기사: 실기 결과(2026.12.15)가 나오면 status를 passed로 바꾸고 when을 합격일로 고친다
   - when: "2026.03"
-    what: 정보처리기사 필기 합격
-    note: 실기 결과 발표 전
+    what: 정보처리기사
+    status: pending
+    pending: 필기 합격, 실기 응시 (12.15 결과 발표 예정)
+    passed: 최종 합격
+    note: 한국산업인력공단
 
 # 활동. photo가 비어 있으면 공개 빌드에서는 사진 칸 없이 글만 보이고,
 # --draft 빌드에서만 노란 사진 자리 표시가 보인다.
@@ -89,42 +92,40 @@ activities:
     title: SSAFY 반 자치회
     body: 서울 2반 자치회를 1년 동안 맡았습니다. 매달 동기 두세 명씩 돌아가며 만나 불편한 점을 듣고, 간식 구성과 반 행사, 학급비 쓰임에 반영했습니다. 2학기에는 교육생 전체 행사 기획 회의에 참여했습니다.
     photo: assets/img/activities/ca-broadcast.webp
-    photo_cap: SSAFY 로비 방송 촬영 (2026.01, 뒤쪽 사람 가림)
+    photo_cap: SSAFY 로비 방송 촬영 (2026.01)
     photo_slot: 자치회 활동 사진 (4:3, 가로 1600px 이상)
   - id: class
     print: false
     when: "2025.11"
     title: SSAFY 14기 반 동기들과
-    body: 1학기를 마칠 무렵 같은 반 동기들과 찍은 사진입니다.
+    body: 1학기를 마칠 무렵, 1년을 함께한 서울 2반 동기들과 찍었습니다.
     photo: assets/img/activities/ssafy-class.webp
-    photo_cap: 다른 분들 얼굴은 가렸습니다.
     photo_slot: ""
   - id: futsal
     print: false
     when: "2026.11"
-    title: iM Digital Banker Academy 동기 풋살
-    body: 과정 동기들과 함께 풋살을 했습니다. 과정의 공식 행사가 아니라 동기들끼리 모인 자리입니다.
+    title: iM Digital Banker Academy 동기들과 함께한 풋살
+    body: 데이터 분석 과정을 함께 듣는 동기들과 풋살을 했습니다.
     photo: assets/img/activities/im-futsal.webp
-    photo_cap: 다른 분들 얼굴은 가렸습니다.
     photo_slot: ""
   - id: blood
-    when: "2016 – 2026"
+    when: ""
     title: 전혈 헌혈 20회
-    body: 2016년부터 대한적십자사에서 전혈 헌혈을 20회 했습니다.
+    body: 대한적십자사에서 전혈 헌혈을 20회 했습니다.
     photo: assets/img/activities/blood-certs.webp
     photo_fit: contain
-    photo_cap: 헌혈증서 20장 (생년월일과 증서 번호 가림)
+    photo_cap: 헌혈증서 20장
     photo_slot: ""
   - id: meeting
     when: "2025.10"
     title: 부총리 SSAFY 방문 교육생 간담회 참석
     body: 부총리 겸 기획재정부 장관이 SSAFY를 찾아 연 교육생 간담회에 참석했습니다. 자치회 교육생 사전 면담을 거쳐 참석자로 뽑혔고, 세무학을 전공하고 AI와 IT를 함께 공부하는 진로에 대해 질문하고 이야기를 나눴습니다.
-    link: https://www.etoday.co.kr/news/view/2512471
-    link_label: 이투데이 사진 기사
+    link: https://www.mofe.go.kr/nw/mosfnw/photoDetail.do?searchNttId1=MOSF_000000000075477&menuNo=4010400
+    link_label: 재정경제부 사진뉴스
+    link2: https://www.etoday.co.kr/news/view/2512471
+    link2_label: 이투데이 사진 기사
     photo: ""
-    photo_slot: 기사 사진은 언론사 저작물이라 싣지 않음. 기사 링크만 둠
+    photo_slot: 사진은 공개본에 싣지 않음(재정경제부 사진은 공공누리 4유형·변경금지라 얼굴 가림 불가). 기사 링크만 둠
 
 # 기술 목록은 tech.yaml 로 옮겼다(웹·README·PDF 공용). 여기에는 로고로 나타낼 수 없는 분야 지식만 둔다.
-domain:
-  - [세무·회계, "세무학 전공 (세법·회계·경제 과목)"]
-  - [금융 데이터, "iM Digital Banker Academy 은행 제공 자료 팀 과제 (반출 제한, 내용 비공개)"]
+domain: []

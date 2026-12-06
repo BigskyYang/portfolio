@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js"</script>
 <title>BATANG | 양대천 포트폴리오</title>
 <meta name="description" content="설계자와 건축주를 잇는 실시간 건축 설계 통합 플랫폼입니다. 버블 다이어그램, 2D 도면, 3D 모델, 렌더링 사진을 한 흐름으로 잇고, 실시간 댓글과 LLM 채팅으로 설계를 고칩니다. 그중 말로 남긴 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/batang/">
@@ -16,7 +17,9 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061819">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612062223">
+<link rel="stylesheet" href="../../assets/css/charts.css?v=202612062223">
+<script src="../../assets/js/site.js?v=202612062223" defer></script>
 </head>
 <body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -25,7 +28,8 @@
     <a class="brand" href="../../">양대천</a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="../../#projects">프로젝트</a>
-      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#path">소개</a>
+      <a class="hide-sm" href="../../#skills">기술</a>
       <a class="hide-sm" href="../../#activities">활동</a>
       <a href="../../#contact">연락</a>
       <a class="pdf" href="../../portfolio.pdf">PDF</a>
@@ -50,7 +54,7 @@
   </header>
   
   <figure class="pcover tinted" style="--tb: #f4f5fa">
-    <img src="../../assets/img/projects/batang/llm-chat.webp" alt="BATANG LLM 채팅 수정 화면. 3D 모델 옆 채팅창에 벽 색을 초록색으로 바꿔 달라는 요청이 들어가 있음" width="1600" height="669">
+    <a class="zoom vt" href="../../assets/img/projects/batang/llm-chat.webp" data-cap="LLM 채팅 수정 화면. 3D 모델에 &#34;벽 색 전부 초록색으로 바꿔줘&#34;를 보낸 직후 (팀 최종 발표자료 17쪽)" style="view-transition-name: pv-batang"><img src="../../assets/img/projects/batang/llm-chat.webp" alt="BATANG LLM 채팅 수정 화면. 3D 모델 옆 채팅창에 벽 색을 초록색으로 바꿔 달라는 요청이 들어가 있음" width="1600" height="669"></a>
     <figcaption>LLM 채팅 수정 화면. 3D 모델에 &#34;벽 색 전부 초록색으로 바꿔줘&#34;를 보낸 직후 (팀 최종 발표자료 17쪽)</figcaption>
   </figure>
   
@@ -63,33 +67,33 @@
   </nav>
   <div>
     
-    <section class="psec" id="problem">
+    <section class="psec reveal" id="problem">
       <h2>문제</h2>
       
         <p>설계 과정에서 피드백과 수정이 반복되면 설계 시간이 늘어납니다. 팀은 버블 다이어그램, 2D 도면, 3D 모델링, 렌더링이 서로 다른 도구로 끊겨 있는 점을 줄이려고 이 플랫폼을 기획했습니다.</p><p>그런데 &#34;거실에 창문 달아줘&#34;처럼 말로 변경을 요청하면 어느 층, 어느 벽인지 같은 정보가 자주 빠집니다. 그대로 도면에 반영하면 엉뚱한 곳이 바뀌거나 겹치는 배치가 생깁니다.</p>
       
     </section>
     
-    <section class="psec" id="team">
+    <section class="psec reveal" id="team">
       <h2>팀이 만든 기능</h2>
       
         <ul><li>대지 입력부터 버블 다이어그램, 2D 도면, 3D 모델, 렌더링 사진까지 한 플랫폼에서 이어지는 설계 흐름</li><li>2D 도면 위 실시간 댓글, 3D 모델 옆 LLM 채팅 수정, IFC 모델을 사진처럼 렌더링하는 기능(ControlNet으로 건물 형태 고정)</li><li>이 기능들과 서버, 작업 큐, 배포는 팀원들이 나눠 맡았습니다. 아래 &#39;변경 요청 처리 흐름&#39;이 제가 맡은 부분입니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="screens">
+    <section class="psec wide reveal" id="screens">
       <h2>서비스 화면 (팀)</h2>
       
         <p class="lead">팀 최종 발표자료에서 화면 부분만 잘랐습니다. 댓글 작성자 이름은 가렸습니다.</p>
         <div class="gallery">
           
           <figure class="shot full">
-            <img src="../../assets/img/projects/batang/door-result.webp" alt="BATANG 3D 모델. 1층 남쪽 현관 벽에 문을 만들어 달라는 요청이 반영되어 현관 벽에 문이 생긴 모습" width="1600" height="1065" loading="lazy" decoding="async">
+            <a class="zoom" href="../../assets/img/projects/batang/door-result.webp" data-cap="&#34;1층 남쪽 현관 벽에 문을 만들어줘&#34; 요청이 3D 모델에 반영된 결과 (29쪽)"><img src="../../assets/img/projects/batang/door-result.webp" alt="BATANG 3D 모델. 1층 남쪽 현관 벽에 문을 만들어 달라는 요청이 반영되어 현관 벽에 문이 생긴 모습" width="1600" height="1065" loading="lazy" decoding="async"></a>
             <figcaption>&#34;1층 남쪽 현관 벽에 문을 만들어줘&#34; 요청이 3D 모델에 반영된 결과 (29쪽)</figcaption>
           </figure>
           
           <figure class="shot full">
-            <img src="../../assets/img/projects/batang/comments.webp" alt="BATANG 2D 도면 실시간 댓글 화면. 거실에 통창을 내 달라는 댓글" width="1600" height="672" loading="lazy" decoding="async">
+            <a class="zoom" href="../../assets/img/projects/batang/comments.webp" data-cap="2D 도면 위 실시간 댓글 (16쪽, 작성자 이름 가림)"><img src="../../assets/img/projects/batang/comments.webp" alt="BATANG 2D 도면 실시간 댓글 화면. 거실에 통창을 내 달라는 댓글" width="1600" height="672" loading="lazy" decoding="async"></a>
             <figcaption>2D 도면 위 실시간 댓글 (16쪽, 작성자 이름 가림)</figcaption>
           </figure>
           
@@ -97,7 +101,7 @@
       
     </section>
     
-    <section class="psec" id="flow">
+    <section class="psec reveal" id="flow">
       <h2>변경 요청 처리 흐름 (맡은 부분)</h2>
       
         <ol class="flow">
@@ -107,7 +111,7 @@
       
     </section>
     
-    <section class="psec" id="decisions">
+    <section class="psec reveal" id="decisions">
       <h2>고민한 지점</h2>
       
         <div class="decisions">
@@ -116,21 +120,21 @@
       
     </section>
     
-    <section class="psec" id="result">
+    <section class="psec reveal" id="result">
       <h2>결과</h2>
       
         <ul><li>팀 결과로 SSAFY 자율 프로젝트 우수상(팀, 2026.05.21)을 받았습니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="arch">
+    <section class="psec wide reveal" id="arch">
       <h2>팀 시스템 구조</h2>
       
         <p class="lead">팀 최종 발표자료 21쪽의 구성도입니다. 서버, 작업 큐, 저장소, 배포는 팀원들이 맡았습니다.</p>
         <div class="gallery">
           
           <figure class="shot full">
-            <img src="../../assets/img/projects/batang/architecture.webp" alt="BATANG 아키텍처 구성도. AWS EC2 안 Docker Compose 환경에 NGINX, Spring Boot API, RabbitMQ, PostgreSQL, Redis, MinIO, IFC 편집·버블-IFC·렌더링·LLM 작업자가 있고, 로컬 LLM 런타임 Ollama와 웹 클라이언트가 연결됨" width="1600" height="679" loading="lazy" decoding="async">
+            <a class="zoom" href="../../assets/img/projects/batang/architecture.webp" data-cap="웹 클라이언트 → NGINX → Spring Boot API → RabbitMQ → 작업자(IFC 편집, 버블→IFC, 렌더링, LLM 2D·3D), 로컬 LLM은 Ollama"><img src="../../assets/img/projects/batang/architecture.webp" alt="BATANG 아키텍처 구성도. AWS EC2 안 Docker Compose 환경에 NGINX, Spring Boot API, RabbitMQ, PostgreSQL, Redis, MinIO, IFC 편집·버블-IFC·렌더링·LLM 작업자가 있고, 로컬 LLM 런타임 Ollama와 웹 클라이언트가 연결됨" width="1600" height="679" loading="lazy" decoding="async"></a>
             <figcaption>웹 클라이언트 → NGINX → Spring Boot API → RabbitMQ → 작업자(IFC 편집, 버블→IFC, 렌더링, LLM 2D·3D), 로컬 LLM은 Ollama</figcaption>
           </figure>
           
@@ -138,14 +142,10 @@
       
     </section>
     
-    <section class="psec" id="stack">
+    <section class="psec reveal" id="stack">
       <h2>기술</h2>
-      <p class="tlabel">제가 쓴 기술</p>
-      <ul class="pchips"><li><img src="../../assets/icons/python.svg" alt="" width="16" height="16">Python</li><li><img src="../../assets/icons/fastapi.svg" alt="" width="16" height="16">FastAPI</li><li><img src="../../assets/icons/pydantic.svg" alt="" width="16" height="16">Pydantic</li><li>instructor</li><li>Shapely</li><li>LLM API</li></ul>
-      
-      <p class="tlabel">팀 시스템 (팀원이 맡은 부분 포함)</p>
-      <ul class="pchips team"><li>Spring Boot</li><li>React</li><li>RabbitMQ</li><li>PostgreSQL</li><li>Redis</li><li>MinIO</li><li>Docker Compose</li><li>NGINX</li><li>AWS EC2</li><li>Ollama (Gemma 4 E4B · Qwen 3.5 9B)</li><li>Realistic Vision · ControlNet</li></ul>
-      
+      <ul class="pchips"><li><img src="../../assets/icons/python.svg" alt="" width="16" height="16">Python</li><li><img src="../../assets/icons/fastapi.svg" alt="" width="16" height="16">FastAPI</li><li><img src="../../assets/icons/pydantic.svg" alt="" width="16" height="16">Pydantic</li><li>instructor</li><li>Shapely</li><li>LLM API</li><li>Spring Boot</li><li>React</li><li>RabbitMQ</li><li>PostgreSQL</li><li>Redis</li><li>MinIO</li><li>Docker Compose</li><li>NGINX</li><li>AWS EC2</li><li>Ollama (Gemma 4 E4B · Qwen 3.5 9B)</li><li>Realistic Vision · ControlNet</li></ul>
+      <p class="pstack sub">팀 프로젝트 전체의 기술입니다. 제가 맡은 부분은 위 '맡은 일'에 적었습니다.</p>
       
     </section>
   </div>

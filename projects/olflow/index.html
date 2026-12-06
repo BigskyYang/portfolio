@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js"</script>
 <title>OLFLOW | 양대천 포트폴리오</title>
 <meta name="description" content="올림픽공원 입출차 기록으로 공연별·출구별 출차량을 예보하고, 로비·관객·운영자 화면으로 출구와 출발 시각을 나눠 안내하는 서비스를 만들어 배포했습니다. 공연이 끝나면 관객 차량이 같은 출구로 몰리는 문제에서 출발했습니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/olflow/">
@@ -16,7 +17,9 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061819">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612062223">
+<link rel="stylesheet" href="../../assets/css/charts.css?v=202612062223">
+<script src="../../assets/js/site.js?v=202612062223" defer></script>
 </head>
 <body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -25,7 +28,8 @@
     <a class="brand" href="../../">양대천</a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="../../#projects">프로젝트</a>
-      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#path">소개</a>
+      <a class="hide-sm" href="../../#skills">기술</a>
       <a class="hide-sm" href="../../#activities">활동</a>
       <a href="../../#contact">연락</a>
       <a class="pdf" href="../../portfolio.pdf">PDF</a>
@@ -54,7 +58,7 @@
   </header>
   
   <figure class="pcover tinted" style="--tb: #0f1b2d">
-    <img src="../../assets/ol-signage.webp" alt="OLFLOW 로비 안내 화면" width="1400" height="788">
+    <a class="zoom vt" href="../../assets/ol-signage.webp" data-cap="로비 안내 화면. 출구별 예상 대기 시간과 권장 출발 시각" style="view-transition-name: pv-olflow"><img src="../../assets/ol-signage.webp" alt="OLFLOW 로비 안내 화면" width="1400" height="788"></a>
     <figcaption>로비 안내 화면. 출구별 예상 대기 시간과 권장 출발 시각</figcaption>
   </figure>
   
@@ -62,24 +66,33 @@
 
 <div class="wrap pbody">
   <nav class="toc" aria-label="이 페이지 목차">
-    <a href="#model">예보 모델 비교와 선택</a><a href="#decisions">데이터를 보며 내린 판단</a><a href="#screens">관객·운영자 화면</a><a href="#role">한 일</a><a href="#chat">안내 챗봇과 화면 동기화</a>
+    <a href="#model">예보 모델 비교와 선택</a><a href="#overfit">학습 자료에서 더 좋아 보인 모델</a><a href="#decisions">데이터를 보며 내린 판단</a><a href="#nudge">출발 분산 모의실험</a><a href="#screens">관객·운영자 화면</a><a href="#role">한 일</a><a href="#chat">안내 챗봇과 화면 동기화</a>
     <a href="#stack">기술</a>
   </nav>
   <div>
     
-    <section class="psec" id="model">
+    <section class="psec wide reveal" id="model">
       <h2>예보 모델 비교와 선택</h2>
       
-        <p class="lead">2025년 3~6월 공연일 47개로 모델을 만들고, 학습에 쓰지 않은 7월 공연일 12개로 검증했습니다. 같은 날 열린 공연은 하나로 묶었고, 검증 때 관객 수는 좌석 수와 점유율로 추정한 값을 넣었습니다.</p>
-        <div class="tbl-wrap"><table class="mtable">
-          <thead><tr><th scope="col">지표 (7월 공연일 12개)</th><th scope="col">기준선</th><th scope="col">LightGBM</th></tr></thead>
-          <tbody><tr><th scope="row">피크 15분 출차량 오차 (MAPE)</th><td>22.1%</td><td>27.8%</td></tr><tr><th scope="row">출차가 끝나는 시각의 오차</th><td>23.8분</td><td>16.2분</td></tr></tbody>
-        </table></div>
-        <p class="note">기준선은 장소별 평균 출차 곡선에 관객 규모를 곱한 모델입니다. 미리 정한 주 지표인 피크 오차는 기준선이 더 작았고, 두 모델 차이의 95% 구간(부트스트랩)이 -4.9~+19.8%p라 LightGBM이 낫다고 볼 근거가 없었습니다. 끝나는 시각은 LightGBM이 더 잘 맞혔지만 검증 공연일이 12개뿐이라, 설명하기 쉬운 기준선을 서비스에 썼습니다.</p>
+        <p class="lead">2025년 3~6월 공연일 47개로 모델을 만들고, 학습에 쓰지 않은 7월 공연일 12개로 검증했습니다. 같은 날 열린 공연은 하나로 묶었습니다. 기준선은 장소별 평균 출차 곡선에 관객 규모를 곱한 모델입니다.</p>
+        <figure class="chart ch-bars" id="chart-olflow-models" aria-labelledby="chart-olflow-models-t"><figcaption><p class="ch-title" id="chart-olflow-models-t">7월 검증 공연일 12개에서 본 예보 오차</p><p class="ch-sub">학습에 쓰지 않은 공연일 기준. 낮을수록 잘 맞힌 것입니다.</p></figcaption><div class="ch-panel"><p class="ch-plabel">피크 15분 출차량 오차 (MAPE)</p><div class="ch-plot"><div class="ch-grid" aria-hidden="true"><i style="--x:0.00%"></i><i style="--x:25.00%"></i><i style="--x:50.00%"></i><i style="--x:75.00%"></i><i style="--x:100.00%"></i></div><ul class="ch-rows"><li class="ch-row is-base" tabindex="0" data-tip="평균 곡선 · 26.3%" aria-label="평균 곡선 · 26.3%"><span class="ch-lab">평균 곡선</span><span class="ch-track"><span class="ch-bar" style="--v:65.75%"></span><span class="ch-val" style="--v:65.75%">26.3%</span></span></li><li class="ch-row is-pick" tabindex="0" data-tip="기준선 (서비스에 씀) · 22.1%" aria-label="기준선 (서비스에 씀) · 22.1%"><span class="ch-lab">기준선 (서비스에 씀)</span><span class="ch-track"><span class="ch-bar" style="--v:55.25%"></span><span class="ch-val" style="--v:55.25%">22.1%</span></span></li><li class="ch-row is-alt" tabindex="0" data-tip="LightGBM · 27.8%" aria-label="LightGBM · 27.8%"><span class="ch-lab">LightGBM</span><span class="ch-track"><span class="ch-bar" style="--v:69.50%"></span><span class="ch-val" style="--v:69.50%">27.8%</span></span></li><li class="ch-row is-base" tabindex="0" data-tip="LightGBM (동시 행사 제외) · 32.4%" aria-label="LightGBM (동시 행사 제외) · 32.4%"><span class="ch-lab">LightGBM (동시 행사 제외)</span><span class="ch-track"><span class="ch-bar" style="--v:81.00%"></span><span class="ch-val" style="--v:81.00%">32.4%</span></span></li></ul><div class="ch-axis" aria-hidden="true"><span style="--x:0.00%">0</span><span style="--x:25.00%">10</span><span style="--x:50.00%">20</span><span style="--x:75.00%">30</span><span style="--x:100.00%">40%</span></div></div></div><div class="ch-panel"><p class="ch-plabel">출차가 끝나는 시각의 오차</p><div class="ch-plot"><div class="ch-grid" aria-hidden="true"><i style="--x:0.00%"></i><i style="--x:25.00%"></i><i style="--x:50.00%"></i><i style="--x:75.00%"></i><i style="--x:100.00%"></i></div><ul class="ch-rows"><li class="ch-row is-base" tabindex="0" data-tip="평균 곡선 · 23.8 분" aria-label="평균 곡선 · 23.8 분"><span class="ch-lab">평균 곡선</span><span class="ch-track"><span class="ch-bar" style="--v:59.50%"></span><span class="ch-val" style="--v:59.50%">23.8 분</span></span></li><li class="ch-row is-pick" tabindex="0" data-tip="기준선 (서비스에 씀) · 23.8 분" aria-label="기준선 (서비스에 씀) · 23.8 분"><span class="ch-lab">기준선 (서비스에 씀)</span><span class="ch-track"><span class="ch-bar" style="--v:59.50%"></span><span class="ch-val" style="--v:59.50%">23.8 분</span></span></li><li class="ch-row is-alt" tabindex="0" data-tip="LightGBM · 16.2 분" aria-label="LightGBM · 16.2 분"><span class="ch-lab">LightGBM</span><span class="ch-track"><span class="ch-bar" style="--v:40.50%"></span><span class="ch-val" style="--v:40.50%">16.2 분</span></span></li><li class="ch-row is-base" tabindex="0" data-tip="LightGBM (동시 행사 제외) · 21.2 분" aria-label="LightGBM (동시 행사 제외) · 21.2 분"><span class="ch-lab">LightGBM (동시 행사 제외)</span><span class="ch-track"><span class="ch-bar" style="--v:53.00%"></span><span class="ch-val" style="--v:53.00%">21.2 분</span></span></li></ul><div class="ch-axis" aria-hidden="true"><span style="--x:0.00%">0</span><span style="--x:25.00%">10</span><span style="--x:50.00%">20</span><span style="--x:75.00%">30</span><span style="--x:100.00%">40 분</span></div></div></div><p class="ch-note">관객 수는 실제 운영처럼 좌석 수와 점유율로 추정한 값을 넣었습니다. 피크 오차 차이(LightGBM − 기준선)의 95% 부트스트랩 구간은 −4.9 ~ +19.8%p로 0을 포함합니다.</p><p class="ch-src">자료: OLFLOW 분석 결과 (metrics.json, 2025년 올림픽공원 입출차 기록)</p><details class="ch-table"><summary>표로 보기</summary><table><thead><tr><th scope="col">항목</th><th scope="col">지표</th><th scope="col">값</th></tr></thead><tbody><tr><th scope="row">평균 곡선</th><td>피크 15분 출차량 오차 (MAPE)</td><td>26.3%</td></tr><tr><th scope="row">기준선 (서비스에 씀)</th><td>피크 15분 출차량 오차 (MAPE)</td><td>22.1%</td></tr><tr><th scope="row">LightGBM</th><td>피크 15분 출차량 오차 (MAPE)</td><td>27.8%</td></tr><tr><th scope="row">LightGBM (동시 행사 제외)</th><td>피크 15분 출차량 오차 (MAPE)</td><td>32.4%</td></tr><tr><th scope="row">평균 곡선</th><td>출차가 끝나는 시각의 오차</td><td>23.8 분</td></tr><tr><th scope="row">기준선 (서비스에 씀)</th><td>출차가 끝나는 시각의 오차</td><td>23.8 분</td></tr><tr><th scope="row">LightGBM</th><td>출차가 끝나는 시각의 오차</td><td>16.2 분</td></tr><tr><th scope="row">LightGBM (동시 행사 제외)</th><td>출차가 끝나는 시각의 오차</td><td>21.2 분</td></tr></tbody></table></details></figure>
+        <p class="note">미리 정한 주 지표인 피크 오차는 기준선이 더 작았습니다. 끝나는 시각은 LightGBM이 더 잘 맞혔지만 검증 공연일이 12개뿐이라, 설명하기 쉬운 기준선을 서비스에 썼습니다.</p>
       
     </section>
     
-    <section class="psec" id="decisions">
+    <section class="psec wide reveal" id="overfit">
+      <h2>학습 자료에서 더 좋아 보인 모델</h2>
+      
+        <div class="scrolly">
+          <div class="scrolly-fig"><figure class="chart ch-slope" id="chart-olflow-fit" aria-labelledby="chart-olflow-fit-t"><figcaption><p class="ch-title" id="chart-olflow-fit-t">학습 자료에서는 LightGBM, 처음 보는 공연일에서는 기준선</p><p class="ch-sub">피크 15분 출차량 오차 (MAPE, %). 낮을수록 잘 맞힌 것입니다.</p></figcaption><div class="ch-panel"><svg class="ch-svg" viewBox="0 0 360 230" role="group" aria-label="학습 자료에서는 LightGBM, 처음 보는 공연일에서는 기준선"><line class="gl" x1="40" x2="352" y1="196.0" y2="196.0"/><text class="tk" x="34" y="200.0" text-anchor="end">0</text><line class="gl" x1="40" x2="352" y1="147.4" y2="147.4"/><text class="tk" x="34" y="151.4" text-anchor="end">10</text><line class="gl" x1="40" x2="352" y1="98.9" y2="98.9"/><text class="tk" x="34" y="102.9" text-anchor="end">20</text><line class="gl" x1="40" x2="352" y1="50.3" y2="50.3"/><text class="tk" x="34" y="54.3" text-anchor="end">30%</text><text class="cl" x="96" y="222" text-anchor="middle">학습한 공연일 47개</text><text class="cl" x="264" y="222" text-anchor="middle">검증 공연일 12개</text><g class="sr is-pick"><line class="seg r" x1="96" y1="50.8" x2="264" y2="75.5"/><g class="mk l" tabindex="0" role="img" aria-label="기준선 · 학습한 공연일 47개 · 29.9%" data-tip="기준선 · 학습한 공연일 47개 · 29.9%"><circle cx="96" cy="50.8" r="5.5"/><circle class="hit" cx="96" cy="50.8" r="14"/></g><text class="vl l" x="84" y="54.8" text-anchor="end">29.9%</text><g class="mk r" tabindex="0" role="img" aria-label="기준선 · 검증 공연일 12개 · 24.8%" data-tip="기준선 · 검증 공연일 12개 · 24.8%"><circle cx="264" cy="75.5" r="5.5"/><circle class="hit" cx="264" cy="75.5" r="14"/></g><text class="vl r" x="276" y="82.9">24.8% <tspan class="nm">기준선</tspan></text></g><g class="sr is-alt"><line class="seg r" x1="96" y1="115.9" x2="264" y2="63.9"/><g class="mk l" tabindex="0" role="img" aria-label="LightGBM · 학습한 공연일 47개 · 16.5%" data-tip="LightGBM · 학습한 공연일 47개 · 16.5%"><circle cx="96" cy="115.9" r="5.5"/><circle class="hit" cx="96" cy="115.9" r="14"/></g><text class="vl l" x="84" y="119.9" text-anchor="end">16.5%</text><g class="mk r" tabindex="0" role="img" aria-label="LightGBM · 검증 공연일 12개 · 27.2%" data-tip="LightGBM · 검증 공연일 12개 · 27.2%"><circle cx="264" cy="63.9" r="5.5"/><circle class="hit" cx="264" cy="63.9" r="14"/></g><text class="vl r" x="276" y="67.9">27.2% <tspan class="nm">LightGBM</tspan></text></g></svg></div><p class="ch-note">두 열 모두 실제 관객 수를 넣어 같은 조건으로 계산했습니다.</p><p class="ch-src">자료: OLFLOW 분석 결과 (metrics.json의 train_in_sample_ref, test_actual_audience_ref)</p><details class="ch-table"><summary>표로 보기</summary><table><thead><tr><th scope="col">모델</th><th scope="col">학습한 공연일 47개</th><th scope="col">검증 공연일 12개</th></tr></thead><tbody><tr><th scope="row">기준선</th><td>29.9%</td><td>24.8%</td></tr><tr><th scope="row">LightGBM</th><td>16.5%</td><td>27.2%</td></tr></tbody></table></details></figure></div>
+          <ol class="scrolly-steps">
+            <li data-step="1"><span class="n">1</span><p>학습에 쓴 3~6월 공연일 47개에서는 LightGBM의 피크 오차가 16.5%로, 장소별 평균 곡선에 관객 규모를 곱한 기준선(29.9%)보다 훨씬 작았습니다.</p></li><li data-step="2"><span class="n">2</span><p>학습에 쓰지 않은 7월 공연일 12개에서는 LightGBM 27.2%, 기준선 24.8%로 순서가 뒤집혔습니다. 학습 자료에 지나치게 맞춰졌다는 신호로 봤습니다.</p></li><li data-step="3"><span class="n">3</span><p>실제 운영처럼 관객 수를 추정값으로 넣어도 기준선 22.1%, LightGBM 27.8%였고, 차이의 95% 구간이 0을 포함했습니다. 그래서 설명하기 쉬운 기준선을 예보에 썼습니다.</p></li>
+          </ol>
+        </div>
+      
+    </section>
+    
+    <section class="psec reveal" id="decisions">
       <h2>데이터를 보며 내린 판단</h2>
       
         <div class="decisions">
@@ -88,19 +101,28 @@
       
     </section>
     
-    <section class="psec" id="screens">
+    <section class="psec wide reveal" id="nudge">
+      <h2>출발 분산 모의실험</h2>
+      
+        
+        <figure class="chart ch-bars" id="chart-olflow-nudge" aria-labelledby="chart-olflow-nudge-t"><figcaption><p class="ch-title" id="chart-olflow-nudge-t"><span class="ch-sim">모의실험</span>출발을 30분 늦추는 차량 비율별 피크 감소율</p><p class="ch-sub">가장 붐비는 30분 구간의 공연 차량 일부가 30분 늦게 나간다고 가정했을 때, 피크 15분 출차량이 줄어드는 비율 (공연일 59개).</p></figcaption><div class="ch-panel"><p class="ch-plabel">피크 15분 출차량 감소율 (평균)</p><p class="ch-legend"><span><i class="sw bar"></i>평균</span><span><i class="sw med"></i>중앙값</span></p><div class="ch-plot"><div class="ch-grid" aria-hidden="true"><i style="--x:0.00%"></i><i style="--x:20.00%"></i><i style="--x:40.00%"></i><i style="--x:60.00%"></i><i style="--x:80.00%"></i><i style="--x:100.00%"></i></div><ul class="ch-rows"><li class="ch-row is-pick" tabindex="0" data-tip="10% 늦게 출발 · 4.6% (중앙값 6.1%)" aria-label="10% 늦게 출발 · 4.6% (중앙값 6.1%)"><span class="ch-lab">10% 늦게 출발</span><span class="ch-track"><span class="ch-bar" style="--v:46.00%"></span><span class="ch-med" style="--m:61.00%"></span><span class="ch-val" style="--v:46.00%">4.6%</span></span></li><li class="ch-row is-pick" tabindex="0" data-tip="20% 늦게 출발 · 7.6% (중앙값 6.3%)" aria-label="20% 늦게 출발 · 7.6% (중앙값 6.3%)"><span class="ch-lab">20% 늦게 출발</span><span class="ch-track"><span class="ch-bar" style="--v:76.00%"></span><span class="ch-med" style="--m:63.00%"></span><span class="ch-val" style="--v:76.00%">7.6%</span></span></li><li class="ch-row is-pick" tabindex="0" data-tip="30% 늦게 출발 · 8.1% (중앙값 3.7%)" aria-label="30% 늦게 출발 · 8.1% (중앙값 3.7%)"><span class="ch-lab">30% 늦게 출발</span><span class="ch-track"><span class="ch-bar" style="--v:81.00%"></span><span class="ch-med" style="--m:37.00%"></span><span class="ch-val" style="--v:81.00%">8.1%</span></span></li></ul><div class="ch-axis" aria-hidden="true"><span style="--x:0.00%">0</span><span style="--x:20.00%">2</span><span style="--x:40.00%">4</span><span style="--x:60.00%">6</span><span style="--x:80.00%">8</span><span style="--x:100.00%">10%</span></div></div></div><p class="ch-note">막대는 평균, 점은 중앙값입니다. 관객이 안내를 실제로 따를지는 검증하지 못했고, 실제 운영 결과가 아닙니다.</p><p class="ch-src">자료: OLFLOW 분석 결과 (metrics.json의 nudge_simulation)</p><details class="ch-table"><summary>표로 보기</summary><table><thead><tr><th scope="col">항목</th><th scope="col">지표</th><th scope="col">값</th><th scope="col">중앙값</th></tr></thead><tbody><tr><th scope="row">10% 늦게 출발</th><td>피크 15분 출차량 감소율 (평균)</td><td>4.6%</td><td>6.1%</td></tr><tr><th scope="row">20% 늦게 출발</th><td>피크 15분 출차량 감소율 (평균)</td><td>7.6%</td><td>6.3%</td></tr><tr><th scope="row">30% 늦게 출발</th><td>피크 15분 출차량 감소율 (평균)</td><td>8.1%</td><td>3.7%</td></tr></tbody></table></details></figure>
+        
+      
+    </section>
+    
+    <section class="psec wide reveal" id="screens">
       <h2>관객·운영자 화면</h2>
       
         
         <div class="gallery">
           
           <figure class="shot full">
-            <img src="../../assets/ol-admin.webp" alt="OLFLOW 운영자 승인 화면" width="1400" height="875" loading="lazy" decoding="async">
+            <a class="zoom" href="../../assets/ol-admin.webp" data-cap="운영 화면. 화면마다 안내할 출구를 승인하고 비상 모드로 전환"><img src="../../assets/ol-admin.webp" alt="OLFLOW 운영자 승인 화면" width="1400" height="875" loading="lazy" decoding="async"></a>
             <figcaption>운영 화면. 화면마다 안내할 출구를 승인하고 비상 모드로 전환</figcaption>
           </figure>
           
           <figure class="shot solo">
-            <img src="../../assets/ol-mobile.webp" alt="OLFLOW 관객용 모바일 화면" width="375" height="812" loading="lazy" decoding="async">
+            <a class="zoom" href="../../assets/ol-mobile.webp" data-cap="관객용 모바일 화면"><img src="../../assets/ol-mobile.webp" alt="OLFLOW 관객용 모바일 화면" width="375" height="812" loading="lazy" decoding="async"></a>
             <figcaption>관객용 모바일 화면</figcaption>
           </figure>
           
@@ -108,23 +130,22 @@
       
     </section>
     
-    <section class="psec" id="role">
+    <section class="psec reveal" id="role">
       <h2>한 일</h2>
       
         <ul><li>공공데이터 API(KOPIS 공연, 기상청, 서울시) 수집, 입출차 기록 정제, 예보 모델 비교, 모의실험, 기획서를 맡았습니다.</li><li>Next.js로 화면 3종을 만들었습니다. 운영자가 안내를 승인하거나 취소하고, 비상 시에는 모든 화면을 &#34;안내 요원의 지시에 따라 주세요&#34;로 바꿉니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="chat">
+    <section class="psec reveal" id="chat">
       <h2>안내 챗봇과 화면 동기화</h2>
       
         <ul><li>관객 질문에는 FAQ와 예보 자료를 BM25로 먼저 찾고, 찾은 내용을 LLM(Claude API)에 넘겨 답하게 하는 안내 챗봇을 붙였습니다.</li><li>운영자의 승인 상태는 Upstash Redis에 두어 로비·관객·운영 화면끼리 공유했습니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="stack">
+    <section class="psec reveal" id="stack">
       <h2>기술</h2>
-      <p class="tlabel">쓴 기술</p>
       <ul class="pchips"><li><img src="../../assets/icons/python.svg" alt="" width="16" height="16">Python</li><li><img src="../../assets/icons/pandas.svg" alt="" width="16" height="16">pandas</li><li>LightGBM</li><li><img src="../../assets/icons/nextdotjs.svg" alt="" width="16" height="16">Next.js</li><li><img src="../../assets/icons/typescript.svg" alt="" width="16" height="16">TypeScript</li><li><img src="../../assets/icons/tailwindcss.svg" alt="" width="16" height="16">Tailwind CSS</li><li><img src="../../assets/icons/leaflet.svg" alt="" width="16" height="16">Leaflet</li><li>Recharts</li><li>Claude API</li><li><img src="../../assets/icons/upstash.svg" alt="" width="16" height="16">Upstash Redis</li><li><img src="../../assets/icons/vercel.svg" alt="" width="16" height="16">Vercel</li><li>공공데이터 API</li></ul>
       
       

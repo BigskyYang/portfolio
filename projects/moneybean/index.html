@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js"</script>
 <title>머니빈 | 양대천 포트폴리오</title>
 <meta name="description" content="수입·지출과 자산·부채를 관리하고, 자산 상황에 맞는 예·적금 상품을 안내하는 자산관리 웹 서비스입니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/moneybean/">
@@ -16,7 +17,9 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061819">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612062223">
+<link rel="stylesheet" href="../../assets/css/charts.css?v=202612062223">
+<script src="../../assets/js/site.js?v=202612062223" defer></script>
 </head>
 <body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -25,7 +28,8 @@
     <a class="brand" href="../../">양대천</a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="../../#projects">프로젝트</a>
-      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#path">소개</a>
+      <a class="hide-sm" href="../../#skills">기술</a>
       <a class="hide-sm" href="../../#activities">활동</a>
       <a href="../../#contact">연락</a>
       <a class="pdf" href="../../portfolio.pdf">PDF</a>
@@ -58,23 +62,22 @@
   </nav>
   <div>
     
-    <section class="psec" id="role">
+    <section class="psec reveal" id="role">
       <h2>맡은 일</h2>
       
         <ul><li>수입·지출과 자산·부채를 나눠 데이터 구조를 설계했습니다.</li><li>보유 자산 규모에 따라 콩에서 나무로 자라는 캐릭터 화면, 기간별 수입·지출 관리, 자산 변화 시각화를 만들었습니다.</li><li>자산 규모와 투자 자산 비중을 OpenAI API에 넘겨, 보유한 예·적금 상품 데이터 중 맞는 상품을 안내하게 했습니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="result">
+    <section class="psec reveal" id="result">
       <h2>결과</h2>
       
         <ul><li>팀 결과로 SSAFY 1학기 관통 프로젝트 우수상(서울 2반 2등, 2025.12.26)을 받았습니다.</li><li>과제명은 &#34;생성형 AI와 금융 데이터를 활용한 금융 상품 로보 어드바이저 서비스&#34;였습니다. 팀원 세 명 모두 비전공자였습니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="stack">
+    <section class="psec reveal" id="stack">
       <h2>기술</h2>
-      <p class="tlabel">쓴 기술</p>
       <ul class="pchips"><li><img src="../../assets/icons/django.svg" alt="" width="16" height="16">Django</li><li><img src="../../assets/icons/vuedotjs.svg" alt="" width="16" height="16">Vue.js</li><li>OpenAI API</li></ul>
       
       

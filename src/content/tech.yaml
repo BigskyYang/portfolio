@@ -7,7 +7,7 @@
 #   cat    분류 id (아래 categories)
 #   icon   assets/icons/<icon>.svg (Simple Icons). 공식 로고가 없으면 비워 두고 글자 배지로 표시한다.
 #   color  README 배지 바탕색 (브랜드 색. 검정 계열 로고는 어두운 테마에서 안 보여 회색 바탕)
-#   main   true면 크게, false면 '함께 쓴 것' 줄에 작게
+#   main   README 배지·PDF에 넣을 대표 기술이면 true (웹 기술 구역은 hide가 아닌 것을 모두 같은 모양으로 보인다)
 #   alias  projects.yaml stack에서 같은 기술로 볼 이름
 #   hide   true면 기술 구역에는 안 보이고 프로젝트 상세에서만 보인다(외부 API 등)
 #
@@ -22,6 +22,7 @@ categories:
   - {id: fe, name: 프론트엔드}
   - {id: mobile, name: 모바일}
   - {id: ops, name: 배포·협업}
+  - {id: ai, name: AI 코딩 도구}
 
 tech:
   # 언어
@@ -44,7 +45,7 @@ tech:
   - {name: LLM API, cat: llm, icon: "", color: 5A6270, main: true, alias: [OpenAI API, Claude API]}
   - {name: Pydantic, cat: llm, icon: pydantic, color: E92063, main: true}
   - {name: instructor, cat: llm, icon: "", color: 5A6270, main: false}
-  - {name: 이미지 생성 AI, cat: llm, icon: "", color: 5A6270, main: false}
+  - {name: 이미지 생성 AI, cat: llm, icon: "", color: 5A6270, main: false, hide: true}
 
   # 백엔드·데이터베이스
   - {name: FastAPI, cat: be, icon: fastapi, color: "009688", main: true}
@@ -69,10 +70,16 @@ tech:
 
   # 모바일
   - {name: Android, cat: mobile, icon: android, color: 2E7D32, main: true}
-  - {name: Android Keystore, cat: mobile, icon: "", color: 5A6270, main: false}
-  - {name: BiometricPrompt, cat: mobile, icon: "", color: 5A6270, main: false}
+  - {name: Android Keystore, cat: mobile, icon: "", color: 5A6270, main: false, hide: true}
+  - {name: BiometricPrompt, cat: mobile, icon: "", color: 5A6270, main: false, hide: true}
 
   # 배포·협업
   - {name: Vercel, cat: ops, icon: vercel, color: 333333, main: true}
   - {name: Git, cat: ops, icon: git, color: F03C2E, main: true, note: "모든 개인 프로젝트의 버전 관리"}
   - {name: GitHub, cat: ops, icon: github, color: 333333, main: true, note: "공개 저장소와 프로필 README 관리"}
+  - {name: Jira, cat: ops, icon: jira, color: 0052CC, main: true}
+
+  # AI 코딩 도구 (본인이 써 본 도구. 프로젝트 stack과 별개로 이름과 로고만 보인다)
+  - {name: Claude Code, cat: ai, icon: claudecode, color: D97757, main: true}
+  - {name: OpenAI Codex, cat: ai, icon: "", color: 333333, main: true, alias: [Codex]}
+  - {name: Google Antigravity (Gemini), cat: ai, icon: googlegemini, color: 8E75B2, main: true}

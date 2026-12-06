@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js"</script>
 <title>채움 | 양대천 포트폴리오</title>
 <meta name="description" content="도시재생 거점시설을 운영하는 마을 협동조합을 위해 AI 서류비서를 기획하고, 시제품은 규칙 기반으로 만들었습니다. 담당자가 활동 뒤 휴대폰 질문에 짧게 답하면, 쌓인 기록으로 구청·문화재단 실적 보고서와 경영공시 초안을 만듭니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/chaeum/">
@@ -16,7 +17,9 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061819">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612062223">
+<link rel="stylesheet" href="../../assets/css/charts.css?v=202612062223">
+<script src="../../assets/js/site.js?v=202612062223" defer></script>
 </head>
 <body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -25,7 +28,8 @@
     <a class="brand" href="../../">양대천</a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="../../#projects">프로젝트</a>
-      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#path">소개</a>
+      <a class="hide-sm" href="../../#skills">기술</a>
       <a class="hide-sm" href="../../#activities">활동</a>
       <a href="../../#contact">연락</a>
       <a class="pdf" href="../../portfolio.pdf">PDF</a>
@@ -62,45 +66,45 @@
   </nav>
   <div>
     
-    <section class="psec" id="problem">
+    <section class="psec reveal" id="problem">
       <h2>문제</h2>
       
         <p>팀원이 대구창의도시재생위크 현장에서 만난 협동조합 실무자는 &#34;인력이 너무 없거든요&#34;라고 했습니다. 사람이 적은 조직에서 활동 기록과 보고 서류 작성이 큰 부담이라는 점에서 출발했습니다.</p>
       
     </section>
     
-    <section class="psec" id="role">
+    <section class="psec reveal" id="role">
       <h2>맡은 일</h2>
       
         <ul><li>기획과 총괄을 맡았습니다.</li><li>React·TypeScript 화면 시제품(보고서 초안 확인 화면 등)과 자료 수집·분석 스크립트를 만들었습니다. 사업 구분과 서식별 초안 고르기 화면은 팀원이 만들었습니다.</li><li>시제품은 정해 둔 규칙으로 움직이고, 초안에 적힌 횟수·인원이 활동 기록 집계와 같은지는 테스트 코드로 확인하게 했습니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="test">
+    <section class="psec reveal" id="test">
       <h2>AI 응답 읽기 시험</h2>
       
         <ul><li>AI로 새로 만든 가상 담당자 응답 40건으로 응답 읽기 시험을 했습니다. 지침으로 답이 정해지는 30건은 사투리 9건을 포함해 모두 맞게 읽었고, 나머지 10건 중 3건에서는 열리지 않은 활동을 &#39;진행&#39;으로 잘못 기록했습니다.</li><li>실제 담당자 응답으로는 아직 시험하지 않았습니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="screens">
+    <section class="psec wide reveal" id="screens">
       <h2>화면</h2>
       
         
         <div class="gallery">
           
           <figure class="shot full">
-            <img src="../../assets/ch-main.webp" alt="채움 보고서 초안 확인 화면" width="1400" height="933" loading="lazy" decoding="async">
+            <a class="zoom" href="../../assets/ch-main.webp" data-cap="서식을 고르면 초안이 나오고, 담당자는 &#39;확인 필요&#39; 칸을 채웁니다."><img src="../../assets/ch-main.webp" alt="채움 보고서 초안 확인 화면" width="1400" height="933" loading="lazy" decoding="async"></a>
             <figcaption>서식을 고르면 초안이 나오고, 담당자는 &#39;확인 필요&#39; 칸을 채웁니다.</figcaption>
           </figure>
           
           <figure class="shot">
-            <img src="../../assets/ch-m1.webp" alt="활동 후 진행 내용을 묻는 모바일 화면" width="560" height="1212" loading="lazy" decoding="async">
+            <a class="zoom" href="../../assets/ch-m1.webp" data-cap="활동 후 묻는 화면"><img src="../../assets/ch-m1.webp" alt="활동 후 진행 내용을 묻는 모바일 화면" width="560" height="1212" loading="lazy" decoding="async"></a>
             <figcaption>활동 후 묻는 화면</figcaption>
           </figure>
           
           <figure class="shot">
-            <img src="../../assets/ch-m3.webp" alt="사업별 집계 모바일 화면" width="560" height="1212" loading="lazy" decoding="async">
+            <a class="zoom" href="../../assets/ch-m3.webp" data-cap="사업별 집계"><img src="../../assets/ch-m3.webp" alt="사업별 집계 모바일 화면" width="560" height="1212" loading="lazy" decoding="async"></a>
             <figcaption>사업별 집계</figcaption>
           </figure>
           
@@ -108,9 +112,8 @@
       
     </section>
     
-    <section class="psec" id="stack">
+    <section class="psec reveal" id="stack">
       <h2>기술</h2>
-      <p class="tlabel">쓴 기술</p>
       <ul class="pchips"><li><img src="../../assets/icons/react.svg" alt="" width="16" height="16">React 19</li><li><img src="../../assets/icons/typescript.svg" alt="" width="16" height="16">TypeScript</li><li><img src="../../assets/icons/vite.svg" alt="" width="16" height="16">Vite</li><li><img src="../../assets/icons/vitest.svg" alt="" width="16" height="16">Vitest</li><li><img src="../../assets/icons/python.svg" alt="" width="16" height="16">Python</li><li><img src="../../assets/icons/pandas.svg" alt="" width="16" height="16">pandas</li><li>Kakao Map API</li><li>SGIS API</li></ul>
       
       

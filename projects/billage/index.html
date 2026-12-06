@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js"</script>
 <title>BILLAGE | 양대천 포트폴리오</title>
 <meta name="description" content="개인 사이 금전거래를 전자서명 차용증, 자동이체, 상환 알림으로 관리하는 안드로이드 앱입니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/billage/">
@@ -16,7 +17,9 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061819">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612062223">
+<link rel="stylesheet" href="../../assets/css/charts.css?v=202612062223">
+<script src="../../assets/js/site.js?v=202612062223" defer></script>
 </head>
 <body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -25,7 +28,8 @@
     <a class="brand" href="../../">양대천</a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="../../#projects">프로젝트</a>
-      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#path">소개</a>
+      <a class="hide-sm" href="../../#skills">기술</a>
       <a class="hide-sm" href="../../#activities">활동</a>
       <a href="../../#contact">연락</a>
       <a class="pdf" href="../../portfolio.pdf">PDF</a>
@@ -53,68 +57,54 @@
 
 <div class="wrap pbody">
   <nav class="toc" aria-label="이 페이지 목차">
-    <a href="#role">맡은 일</a><a href="#team">팀이 만든 기능</a><a href="#screens">화면</a>
+    <a href="#role">맡은 일</a><a href="#team">팀이 만든 기능</a><a href="#screens">거래 흐름 화면</a>
     <a href="#stack">기술</a>
   </nav>
   <div>
     
-    <section class="psec" id="role">
+    <section class="psec reveal" id="role">
       <h2>맡은 일</h2>
       
         <ul><li>설문을 직접 만들어 SSAFY 커뮤니티에서 50명의 응답을 받았고, 차용증 작성과 상환 독촉처럼 관계에서 오는 부담이 크다는 점을 확인했습니다.</li><li>이자와 상환 기준을 정하는 서비스 설계에 참여했습니다. 중도 일부 상환은 자동이체와 이자 계산이 복잡해져 범위에서 빼고 전액 상환만 허용했습니다.</li><li>React Native도 검토했지만, Android Keystore 키 보관과 BiometricPrompt 인증을 직접 다루려고 Kotlin 네이티브를 골랐습니다.</li><li>금액, 이자율, 상환 방법, 날짜를 한 화면에 하나씩 입력하는 단계형 화면을 만들었고, 최종 발표를 맡았습니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="team">
+    <section class="psec reveal" id="team">
       <h2>팀이 만든 기능</h2>
       
         <ul><li>전자서명 기반 차용증 작성과 PDF 저장, 자동이체와 상환 타임라인, 상환·계약 알림</li><li>AI 차용증 검토(법령·판례 검색 기반)와 법적·세무 리스크 안내</li><li>자동이체 배치(Spring Batch), 중복 이체 방지(Redis 락), 양측 서명 검증, AI 검토와 응답 캐시는 팀원들이 맡았습니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="screens">
-      <h2>화면</h2>
+    <section class="psec wide reveal" id="screens">
+      <h2>거래 흐름 화면</h2>
       
-        
-        <div class="gallery phones">
-          
-          <figure class="shot">
-            <img src="../../assets/img/projects/billage/step.webp" alt="BILLAGE 계약 만들기 이자 입력 단계 화면" width="560" height="1368" loading="lazy" decoding="async">
-            <figcaption>계약 만들기 4/6단계</figcaption>
-          </figure>
-          
-          <figure class="shot">
-            <img src="../../assets/img/projects/billage/sign.webp" alt="BILLAGE 전자서명 화면. 지문 인증 뒤 계약 서명을 진행한다는 안내와 지문 아이콘" width="967" height="1368" loading="lazy" decoding="async">
-            <figcaption>전자서명. 지문 인증 뒤 서명 (발표자료 60쪽)</figcaption>
-          </figure>
-          
-          <figure class="shot">
-            <img src="../../assets/img/projects/billage/contract.webp" alt="BILLAGE 계약 상세 화면" width="560" height="1368" loading="lazy" decoding="async">
-            <figcaption>계약 상세 (이름 가림)</figcaption>
-          </figure>
-          
-          <figure class="shot">
-            <img src="../../assets/img/projects/billage/alerts.webp" alt="BILLAGE 알림 목록. 계약 체결, 입금 확인, 계약 완료 알림" width="788" height="1504" loading="lazy" decoding="async">
-            <figcaption>계약·입금 알림 (이름 가림, 발표자료 24쪽)</figcaption>
-          </figure>
-          
-          <figure class="shot">
-            <img src="../../assets/img/projects/billage/home.webp" alt="BILLAGE 홈 화면" width="560" height="1368" loading="lazy" decoding="async">
-            <figcaption>홈 (이름 가림)</figcaption>
-          </figure>
-          
+        <p class="lead">계약을 만들고 서명한 뒤 상환이 끝날 때까지의 흐름입니다. 상대방 이름은 가렸습니다.</p>
+        <div class="stepper">
+          <ol class="stepper-tabs" hidden>
+            <li><button type="button" aria-pressed="true" data-i="0"><span>1</span>계약 만들기</button></li><li><button type="button" aria-pressed="false" data-i="1"><span>2</span>전자서명</button></li><li><button type="button" aria-pressed="false" data-i="2"><span>3</span>계약 상세</button></li><li><button type="button" aria-pressed="false" data-i="3"><span>4</span>계약·입금 알림</button></li><li><button type="button" aria-pressed="false" data-i="4"><span>5</span>홈</button></li>
+          </ol>
+          <ol class="gallery phones steps">
+            
+            <li class="shot"><figure><a class="zoom" href="../../assets/img/projects/billage/step.webp" data-cap="계약 만들기. 금액·이자율·상환 방법·날짜를 한 화면에 하나씩 (4/6단계)"><img src="../../assets/img/projects/billage/step.webp" alt="BILLAGE 계약 만들기 이자 입력 단계 화면" width="560" height="1368" loading="lazy" decoding="async"></a><figcaption><span class="n">1</span>계약 만들기. 금액·이자율·상환 방법·날짜를 한 화면에 하나씩 (4/6단계)</figcaption></figure></li>
+            
+            <li class="shot"><figure><a class="zoom" href="../../assets/img/projects/billage/sign.webp" data-cap="전자서명. 지문 인증 뒤 서명 (발표자료 60쪽)"><img src="../../assets/img/projects/billage/sign.webp" alt="BILLAGE 전자서명 화면. 지문 인증 뒤 계약 서명을 진행한다는 안내와 지문 아이콘" width="967" height="1368" loading="lazy" decoding="async"></a><figcaption><span class="n">2</span>전자서명. 지문 인증 뒤 서명 (발표자료 60쪽)</figcaption></figure></li>
+            
+            <li class="shot"><figure><a class="zoom" href="../../assets/img/projects/billage/contract.webp" data-cap="계약 상세 (이름 가림)"><img src="../../assets/img/projects/billage/contract.webp" alt="BILLAGE 계약 상세 화면" width="560" height="1368" loading="lazy" decoding="async"></a><figcaption><span class="n">3</span>계약 상세 (이름 가림)</figcaption></figure></li>
+            
+            <li class="shot"><figure><a class="zoom" href="../../assets/img/projects/billage/alerts.webp" data-cap="계약·입금 알림 (이름 가림, 발표자료 24쪽)"><img src="../../assets/img/projects/billage/alerts.webp" alt="BILLAGE 알림 목록. 계약 체결, 입금 확인, 계약 완료 알림" width="788" height="1504" loading="lazy" decoding="async"></a><figcaption><span class="n">4</span>계약·입금 알림 (이름 가림, 발표자료 24쪽)</figcaption></figure></li>
+            
+            <li class="shot"><figure><a class="zoom" href="../../assets/img/projects/billage/home.webp" data-cap="홈 (이름 가림)"><img src="../../assets/img/projects/billage/home.webp" alt="BILLAGE 홈 화면" width="560" height="1368" loading="lazy" decoding="async"></a><figcaption><span class="n">5</span>홈 (이름 가림)</figcaption></figure></li>
+            
+          </ol>
         </div>
       
     </section>
     
-    <section class="psec" id="stack">
+    <section class="psec reveal" id="stack">
       <h2>기술</h2>
-      <p class="tlabel">제가 쓴 기술</p>
-      <ul class="pchips"><li><img src="../../assets/icons/kotlin.svg" alt="" width="16" height="16">Kotlin</li><li><img src="../../assets/icons/android.svg" alt="" width="16" height="16">Android</li><li>Android Keystore</li><li>BiometricPrompt</li></ul>
-      
-      <p class="tlabel">팀 시스템 (팀원이 맡은 부분 포함)</p>
-      <ul class="pchips team"><li>Spring Batch · Scheduler</li><li>MySQL</li><li>Redis</li><li>ChromaDB (RAG)</li><li>SSAFY 금융망 API</li></ul>
-      
+      <ul class="pchips"><li><img src="../../assets/icons/kotlin.svg" alt="" width="16" height="16">Kotlin</li><li><img src="../../assets/icons/android.svg" alt="" width="16" height="16">Android</li><li>Android Keystore</li><li>BiometricPrompt</li><li>Spring Batch · Scheduler</li><li>MySQL</li><li>Redis</li><li>ChromaDB (RAG)</li><li>SSAFY 금융망 API</li></ul>
+      <p class="pstack sub">팀 프로젝트 전체의 기술입니다. 제가 맡은 부분은 위 '맡은 일'에 적었습니다.</p>
       
     </section>
   </div>

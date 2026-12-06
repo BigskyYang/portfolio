@@ -3,24 +3,29 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 {% if theme == "dark" %}
-:root { --bg: #161b22; --ink: #f0f6fc; --mu: #9198a1; --ac: #3fb9a8; --line: #30363d; --chip: #1f2a2b; }
+:root { --bg: #0d1117; --card: #161b22; --ink: #f0f6fc; --mu: #9198a1; --ac: #3fb9a8; --line: #30363d; --chip: #13302d; }
 {% else %}
-:root { --bg: #f4f7f6; --ink: #15181c; --mu: #59636e; --ac: #0f766e; --line: #d8e2df; --chip: #e7f3f1; }
+:root { --bg: #ffffff; --card: #eef6f3; --ink: #15181c; --mu: #59636e; --ac: #0f766e; --line: #d8e2df; --chip: #ffffff; }
 {% endif %}
 html, body { margin: 0; background: var(--bg); }
-body { width: 640px; height: 200px; box-sizing: border-box; padding: 44px 40px 0 48px; position: relative;
-  font-family: Pretendard, "Malgun Gothic", sans-serif; color: var(--ink); overflow: hidden; }
-body::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--ac); }
-h1 { margin: 0; font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-h1 small { font-size: 20px; font-weight: 500; color: var(--mu); letter-spacing: 0; margin-left: 10px; }
-ul { list-style: none; margin: 20px 0 0; padding: 0; display: flex; gap: 8px; }
-li { font-size: 19px; font-weight: 600; color: var(--ac); background: var(--chip); padding: 6px 14px; border-radius: 999px; }
-.side { position: absolute; right: 40px; top: 36px; text-align: right; font-size: 13.5px; line-height: 1.75; color: var(--mu); }
-.side b { color: var(--ink); font-weight: 600; }
-.foot { position: absolute; left: 44px; right: 40px; bottom: 0; height: 34px; border-top: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--mu); }
+body { width: 720px; height: 210px; box-sizing: border-box; padding: 8px; font-family: Pretendard, "Malgun Gothic", sans-serif; color: var(--ink); overflow: hidden; }
+.card { height: 194px; border-radius: 18px; background: var(--card); display: grid; grid-template-columns: 1fr 150px; overflow: hidden; position: relative; }
+.txt { padding: 30px 0 0 36px; }
+h1 { margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+h1 small { font-size: 18px; font-weight: 500; color: var(--mu); letter-spacing: 0; margin-left: 10px; }
+p { margin: 10px 0 0; font-size: 17px; color: var(--mu); font-weight: 500; }
+ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; gap: 8px; }
+li { font-size: 15px; font-weight: 700; color: var(--ac); background: var(--chip); padding: 5px 13px; border-radius: 999px; }
+.ph { position: relative; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 </style></head>
 <body>
-  <h1>{{ site.name }}<small>{{ site.name_en }}</small></h1>
-  <ul>{% for k in site.hero.kicker.split(' · ') %}<li>{{ k }}</li>{% endfor %}</ul>
+  <div class="card">
+    <div class="txt">
+      <h1>{{ site.name }}<small>{{ site.name_en }}</small></h1>
+      <p>데이터를 분석하고, 그 결과를 웹 서비스로 만듭니다.</p>
+      <ul>{% for k in site.hero.kicker.split(' · ') %}<li>{{ k }}</li>{% endfor %}</ul>
+    </div>
+    <div class="ph"><img src="{{ base }}{{ site.photo }}" alt=""></div>
+  </div>
 </body></html>

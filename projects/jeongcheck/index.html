@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js"</script>
 <title>대구 정Check | 양대천 포트폴리오</title>
 <meta name="description" content="구청 정책 담당자가 검토할 캐시백 정책을 말로 입력하면 AI가 분석 계획서를 먼저 내고, 승인하면 서버의 분석 도구가 실제 데이터로 계산해 지도와 보고서로 보여 주는 정책 검토 시제품입니다. 상가·인허가 자료 21만 건을 500m 격자에 결합하고 상권 지표를 다시 설계하는 일과 React 화면을 맡았습니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/jeongcheck/">
@@ -16,7 +17,9 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061819">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612062223">
+<link rel="stylesheet" href="../../assets/css/charts.css?v=202612062223">
+<script src="../../assets/js/site.js?v=202612062223" defer></script>
 </head>
 <body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -25,7 +28,8 @@
     <a class="brand" href="../../">양대천</a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="../../#projects">프로젝트</a>
-      <a class="hide-sm" href="../../#path">이력</a>
+      <a class="hide-sm" href="../../#path">소개</a>
+      <a class="hide-sm" href="../../#skills">기술</a>
       <a class="hide-sm" href="../../#activities">활동</a>
       <a href="../../#contact">연락</a>
       <a class="pdf" href="../../portfolio.pdf">PDF</a>
@@ -54,7 +58,7 @@
   </header>
   
   <figure class="pcover tinted" style="--tb: #ffffff">
-    <img src="../../assets/img/projects/jeongcheck/map.webp" alt="대구 500m 격자별 추가 캐시백 구간 지도와 범례" width="877" height="747">
+    <a class="zoom vt" href="../../assets/img/projects/jeongcheck/map.webp" data-cap="결과 검토 화면의 지도. 500m 격자별 추가 캐시백 구간(0·+3·+5%p)과 구간별 격자 수" style="view-transition-name: pv-jeongcheck"><img src="../../assets/img/projects/jeongcheck/map.webp" alt="대구 500m 격자별 추가 캐시백 구간 지도와 범례" width="877" height="747"></a>
     <figcaption>결과 검토 화면의 지도. 500m 격자별 추가 캐시백 구간(0·+3·+5%p)과 구간별 격자 수</figcaption>
   </figure>
   
@@ -62,38 +66,47 @@
 
 <div class="wrap pbody">
   <nav class="toc" aria-label="이 페이지 목차">
-    <a href="#overview">개요</a><a href="#role">맡은 일</a><a href="#screens">화면</a>
+    <a href="#overview">개요</a><a href="#role">맡은 일</a><a href="#corr">경쟁 압력 지표를 다시 설계한 결과</a><a href="#screens">화면</a>
     <a href="#stack">기술</a>
   </nav>
   <div>
     
-    <section class="psec" id="overview">
+    <section class="psec reveal" id="overview">
       <h2>개요</h2>
       
         <p>대구로페이 캐시백을 상권별로 차등 지원하는 정책을 예시로 만들었습니다. AI는 분석 계획과 설명을 맡고, 숫자는 서버의 분석 도구가 데이터로 계산합니다. 구청 정책 담당자를 사용자로 가정한 공모전 시제품입니다.</p>
       
     </section>
     
-    <section class="psec" id="role">
+    <section class="psec reveal" id="role">
       <h2>맡은 일</h2>
       
         <ul><li>데이터 정제·결합. 상가·인허가 점 자료 215,453건 중 좌표가 있고 격자 안에 드는 211,474건을 SGIS 500m 격자 8,692개에 결합했습니다. 기관마다 다른 좌표계 5종을 하나로 맞추고, 작은 값이 가려진 통계 칸은 0이 아닌 결측으로 두었습니다.</li><li>상권 지표 4개 중 3개로 8개 유형을 나누고 나머지 하나로 유형 안 순위를 매겨 캐시백을 0/3/5%p로 배분했습니다.</li><li>처음 만든 경쟁 압력 지표는 수요 지표와 분모가 같아, 분석 대상 828개 격자에서 두 지표의 순위 상관(Spearman)이 0.87이었습니다. 두 지표가 사실상 같은 격자를 높게 매겨 경쟁을 따로 볼 수 없었습니다. 분모를 인구와 종사자 수의 합으로 바꾸자 0.48로 내려가, 수요가 많은 곳과 경쟁이 심한 곳을 나눠 볼 수 있게 됐습니다.</li><li>React·Leaflet 웹 화면. AI 서버를 맡은 팀원과 함께 계획·결과 JSON 형식과 SSE 이벤트 형식을 먼저 정하고, 화면 쪽 수신 코드와 mock·replay·live 전환을 만들었습니다. LLM API 호출과 서버 도구는 팀원이 맡았습니다.</li></ul>
       
     </section>
     
-    <section class="psec" id="screens">
+    <section class="psec wide reveal" id="corr">
+      <h2>경쟁 압력 지표를 다시 설계한 결과</h2>
+      
+        
+        <figure class="chart ch-bars" id="chart-jc-corr" aria-labelledby="chart-jc-corr-t"><figcaption><p class="ch-title" id="chart-jc-corr-t">수요 지표와 경쟁 압력 지표의 순위 상관</p><p class="ch-sub">분석 대상 828개 격자의 Spearman 순위 상관. 낮을수록 두 지표가 서로 다른 격자를 높게 매깁니다.</p></figcaption><div class="ch-panel"><p class="ch-plabel">순위 상관 (Spearman)</p><div class="ch-plot"><div class="ch-grid" aria-hidden="true"><i style="--x:0.00%"></i><i style="--x:25.00%"></i><i style="--x:50.00%"></i><i style="--x:75.00%"></i><i style="--x:100.00%"></i></div><ul class="ch-rows"><li class="ch-row is-base" tabindex="0" data-tip="처음 지표 (분모가 같음) · 0.87" aria-label="처음 지표 (분모가 같음) · 0.87"><span class="ch-lab">처음 지표 (분모가 같음)</span><span class="ch-track"><span class="ch-bar" style="--v:87.00%"></span><span class="ch-val" style="--v:87.00%">0.87</span></span></li><li class="ch-row is-pick" tabindex="0" data-tip="분모를 인구 + 종사자로 바꾼 뒤 · 0.48" aria-label="분모를 인구 + 종사자로 바꾼 뒤 · 0.48"><span class="ch-lab">분모를 인구 + 종사자로 바꾼 뒤</span><span class="ch-track"><span class="ch-bar" style="--v:48.00%"></span><span class="ch-val" style="--v:48.00%">0.48</span></span></li></ul><div class="ch-axis" aria-hidden="true"><span style="--x:0.00%">0</span><span style="--x:25.00%">0.25</span><span style="--x:50.00%">0.50</span><span style="--x:75.00%">0.75</span><span style="--x:100.00%">1</span></div></div></div><p class="ch-note">처음에는 두 지표의 분모가 같아 사실상 같은 격자를 높게 매겼습니다.</p><p class="ch-src">자료: 대구 정Check 데이터 정제·지표 설계 결과</p><details class="ch-table"><summary>표로 보기</summary><table><thead><tr><th scope="col">항목</th><th scope="col">지표</th><th scope="col">값</th></tr></thead><tbody><tr><th scope="row">처음 지표 (분모가 같음)</th><td>순위 상관 (Spearman)</td><td>0.87</td></tr><tr><th scope="row">분모를 인구 + 종사자로 바꾼 뒤</th><td>순위 상관 (Spearman)</td><td>0.48</td></tr></tbody></table></details></figure>
+        
+      
+    </section>
+    
+    <section class="psec wide reveal" id="screens">
       <h2>화면</h2>
       
         
         <div class="gallery">
           
           <figure class="shot full">
-            <img src="../../assets/jc-plan.webp" alt="정Check AI 분석 계획서 화면" width="1400" height="875" loading="lazy" decoding="async">
+            <a class="zoom" href="../../assets/jc-plan.webp" data-cap="AI가 먼저 내는 분석 계획서. 데이터별 적합도와 한계, 대체안을 보여 주고 승인을 받습니다."><img src="../../assets/jc-plan.webp" alt="정Check AI 분석 계획서 화면" width="1400" height="875" loading="lazy" decoding="async"></a>
             <figcaption>AI가 먼저 내는 분석 계획서. 데이터별 적합도와 한계, 대체안을 보여 주고 승인을 받습니다.</figcaption>
           </figure>
           
           <figure class="shot full">
-            <img src="../../assets/jc-report.webp" alt="정Check 결과 보고 화면" width="1400" height="875" loading="lazy" decoding="async">
+            <a class="zoom" href="../../assets/jc-report.webp" data-cap="분석 결과 보고 화면"><img src="../../assets/jc-report.webp" alt="정Check 결과 보고 화면" width="1400" height="875" loading="lazy" decoding="async"></a>
             <figcaption>분석 결과 보고 화면</figcaption>
           </figure>
           
@@ -101,14 +114,10 @@
       
     </section>
     
-    <section class="psec" id="stack">
+    <section class="psec reveal" id="stack">
       <h2>기술</h2>
-      <p class="tlabel">제가 쓴 기술</p>
-      <ul class="pchips"><li><img src="../../assets/icons/python.svg" alt="" width="16" height="16">Python</li><li><img src="../../assets/icons/pandas.svg" alt="" width="16" height="16">pandas</li><li><img src="../../assets/icons/geopandas.svg" alt="" width="16" height="16">GeoPandas</li><li>Shapely</li><li><img src="../../assets/icons/react.svg" alt="" width="16" height="16">React 19</li><li><img src="../../assets/icons/vite.svg" alt="" width="16" height="16">Vite</li><li><img src="../../assets/icons/leaflet.svg" alt="" width="16" height="16">Leaflet</li><li>Recharts</li></ul>
-      
-      <p class="tlabel">팀 시스템 (팀원이 맡은 부분 포함)</p>
-      <ul class="pchips team"><li>LLM API 서버(팀원 담당)</li></ul>
-      
+      <ul class="pchips"><li><img src="../../assets/icons/python.svg" alt="" width="16" height="16">Python</li><li><img src="../../assets/icons/pandas.svg" alt="" width="16" height="16">pandas</li><li><img src="../../assets/icons/geopandas.svg" alt="" width="16" height="16">GeoPandas</li><li>Shapely</li><li><img src="../../assets/icons/react.svg" alt="" width="16" height="16">React 19</li><li><img src="../../assets/icons/vite.svg" alt="" width="16" height="16">Vite</li><li><img src="../../assets/icons/leaflet.svg" alt="" width="16" height="16">Leaflet</li><li>Recharts</li><li>LLM API 서버(팀원 담당)</li></ul>
+      <p class="pstack sub">팀 프로젝트 전체의 기술입니다. 제가 맡은 부분은 위 '맡은 일'에 적었습니다.</p>
       
     </section>
   </div>

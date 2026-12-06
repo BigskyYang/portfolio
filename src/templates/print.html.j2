@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>{{ site.name }} 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="{{ base }}assets/css/charts.css">
 <style>
 @page { size: A4; margin: 12mm 14mm 12mm; @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt "Pretendard Variable", Pretendard, sans-serif; color: #5b636c; } }
 :root { --ink:#15181c; --text:#2b3036; --sub:#5b636c; --line:#e2e5e8; --accent:#0f766e; --accent-ink:#0b5e58; --soft:#f5f6f4; --accent-soft:#e7f3f1; }
@@ -99,7 +100,8 @@ td.w { white-space: nowrap; color: var(--sub); }
 .shots.row3 img { height: 44mm; object-fit: contain; }
 .shots.row3 figure.wide img { object-fit: cover; object-position: left center; background: #0f1b2d; }
 .compact .pcover { padding: 2.5mm; }
-.compact .pcover img { max-height: 46mm; }
+.compact .pcover img { max-height: 40mm; }
+.compact .pchart .ch-sub { display: none; }
 .shots.pair figure { max-width: none; }
 .shots.pair img { height: 48mm; object-fit: contain; }
 .mtable { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 3pt 0; }
@@ -125,6 +127,15 @@ td.w { white-space: nowrap; color: var(--sub); }
 .rows.tgrid li { grid-template-columns: 27mm 1fr; font-size: 8.6pt; padding: 2pt 0; line-height: 1.4; align-items: start; }
 .rows.tgrid .sk { line-height: 1.4; }
 .rows.tgrid li.wide { grid-column: 1 / -1; }
+/* 차트: 웹과 같은 마크업을 인쇄 크기로 줄인다 (움직임·툴팁·표 열기 없음) */
+.pchart { break-inside: avoid; margin: 2pt 0 7pt; }
+.pchart .chart { zoom: .6; padding: 12px 18px 10px; }
+.pchart .ch-note { font-size: 13px; margin-top: 8px; }
+.pchart .ch-row { min-height: 28px; }
+.pchart .ch-panel { margin-top: 12px; }
+.pchart .ch-panel + .ch-panel { margin-top: 12px; padding-top: 10px; }
+.proj:not(.compact) .pcover img { max-height: 50mm; }
+.cstate { color: #8a5a00; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -180,12 +191,12 @@ td.w { white-space: nowrap; color: var(--sub); }
     </div>
     <div>
       <h2 class="sec">자격</h2>
-      <ul class="rows">{% for c in site.certs %}<li><span class="when">{{ c.when }}</span><span>{{ c.what }}{% if c.note %}<span class="note">{{ c.note }}</span>{% endif %}</span></li>{% endfor %}</ul>
+      <ul class="rows">{% for c in site.certs %}<li><span class="when">{{ c.when }}</span><span>{{ c.what }}{% if c.state %} — <span class="cstate">{{ c.state }}</span>{% endif %}{% if c.note %}<span class="note">{{ c.note }}</span>{% endif %}</span></li>{% endfor %}</ul>
     </div>
   </div>
   <h2 class="sec">기술</h2>
   <ul class="rows tgrid">
-    {% for c in site.tech_cats %}<li class="half"><span class="when">{{ c.name }}</span><span class="sk">{% for t in c.main %}<span class="ti">{% if t.icon %}<img src="{{ base }}assets/icons/{{ t.icon }}.svg" alt="">{% endif %}{{ t.name }}</span>{% endfor %}</span></li>{% endfor %}
+    {% for c in site.tech_cats if c.main %}<li class="half"><span class="when">{{ c.name }}</span><span class="sk">{% for t in c.main %}<span class="ti">{% if t.icon %}<img src="{{ base }}assets/icons/{{ t.icon }}.svg" alt="">{% endif %}{{ t.name }}</span>{% endfor %}</span></li>{% endfor %}
     {% if site.domain %}<li class="wide"><span class="when">분야 지식</span><span class="sk">{% for name, where in site.domain %}{{ name }}: {{ where }}{% if not loop.last %} · {% endif %}{% endfor %}</span></li>{% endif %}
     {% if site.tools %}<li class="wide"><span class="when">AI 코딩 도구</span><span class="sk">{{ site.tools }}</span></li>{% endif %}
   </ul>
@@ -236,11 +247,12 @@ td.w { white-space: nowrap; color: var(--sub); }
       {% elif s.type == "decisions" or s.type == "compare" %}{% for d in s["items"] %}<div class="dec"><b>{{ d.h }}</b>{{ d.p }}</div>{% endfor %}
       {% elif s.type == "table" %}{% if s.intro %}<p>{{ s.intro }}</p>{% endif %}<table class="mtable"><thead><tr>{% for h in s.head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in s.rows %}<tr>{% for c in r %}{% if loop.first %}<th>{{ c }}</th>{% else %}<td>{{ c }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table>{% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
       {% elif s.type == "flow" %}<ol class="flow">{% for h, d in s.steps %}<li><b>{{ h }}</b><span>{{ d }}</span></li>{% endfor %}</ol>{% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
+      {% elif s.type == "chart" %}{% if s.intro %}<p>{{ s.intro }}</p>{% endif %}<div class="pchart">{{ charts[s.chart] }}</div>{% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
       {% endif %}
     </div>
     {% endif %}
   {% endfor %}
-  <p class="stack">핵심 기술: {% for t in p.stack_items if t.main %}<span class="ti">{% if t.icon %}<img src="{{ base }}assets/icons/{{ t.icon }}.svg" alt="">{% endif %}{{ t.label }}</span>{% endfor %}{% if p.team_stack %} · 팀 시스템(팀원 담당): {{ p.team_stack[:6]|join(", ") }}{% if p.team_stack|length > 6 %} 등{% endif %}{% endif %}</p>
+  <p class="stack">기술: {% for t in p.stack_items if t.main %}<span class="ti">{% if t.icon %}<img src="{{ base }}assets/icons/{{ t.icon }}.svg" alt="">{% endif %}{{ t.label }}</span>{% endfor %}{% if p.team_stack %}{{ p.team_stack[:6]|join(", ") }}{% if p.team_stack|length > 6 %} 등{% endif %}{% endif %}</p>
   {% if p.source %}<p class="stack">자료 출처: {{ p.source }}</p>{% endif %}
 </section>
 {% endfor %}
@@ -266,7 +278,7 @@ td.w { white-space: nowrap; color: var(--sub); }
       {% else %}{% for d in s["items"] %}<div class="dec"><b>{{ d.h }}</b>{{ d.p }}</div>{% endfor %}{% endif %}
     </div>
     {% endfor %}
-    <p class="stack">핵심 기술: {% for t in p.stack_items if t.main %}<span class="ti">{% if t.icon %}<img src="{{ base }}assets/icons/{{ t.icon }}.svg" alt="">{% endif %}{{ t.label }}</span>{% endfor %}{% if p.team_stack %} · 팀 시스템: {{ p.team_stack|join(", ") }}{% endif %}</p>
+    <p class="stack">기술: {% for t in p.stack_items if t.main %}<span class="ti">{% if t.icon %}<img src="{{ base }}assets/icons/{{ t.icon }}.svg" alt="">{% endif %}{{ t.label }}</span>{% endfor %}{% if p.team_stack %}{{ p.team_stack|join(", ") }}{% endif %}</p>
   </div>
   {% endfor %}
 </section>

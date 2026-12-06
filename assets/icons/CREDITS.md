@@ -4,17 +4,20 @@
 모양은 그대로 두고 각 브랜드의 공식 색(Simple Icons에 기록된 값)만 fill로 넣었습니다.
 상표권은 각 회사·프로젝트에 있으며, 여기서는 기술을 썼다는 표시로만 씁니다.
 아래 '라이선스' 칸이 있는 로고는 그 조건(저작자 표시 등)을 따릅니다.
-공식 로고가 없는 기술(LightGBM, Recharts, SQL 등)은 로고를 만들지 않고 글자 배지로 표시합니다.
+공식 로고가 없거나 Simple Icons에서 빠진 기술(LightGBM, Recharts, SQL, OpenAI Codex 등)은 로고를 만들지 않고 글자 배지로 표시합니다.
 
 | 이름 | 파일 | 색 | 라이선스 | 사용 지침 |
 |---|---|---|---|---|
 | Android | android.svg | #3DDC84 | CC-BY-3.0 | https://developer.android.com/distribute/marketing-tools/brand-guidelines#brand-android |
 | Claude | claude.svg | #D97757 | - | - |
+| Claude Code | claudecode.svg | #D97757 | - | - |
 | Django | django.svg | #092E20 | - | - |
 | FastAPI | fastapi.svg | #009688 | - | - |
 | GeoPandas | geopandas.svg | #139C5A | - | https://geopandas.org/en/stable/about/logo.html |
 | Git | git.svg | #F03C2E | CC-BY-3.0 | - |
 | GitHub | github.svg | #181717 | - | https://github.com/logos |
+| Google Gemini | googlegemini.svg | #8E75B2 | - | - |
+| Jira | jira.svg | #0052CC | - | https://atlassian.design/foundations/logos |
 | Kotlin | kotlin.svg | #7F52FF | - | https://www.jetbrains.com/company/brand/ |
 | Leaflet | leaflet.svg | #199900 | - | - |
 | Next.js | nextdotjs.svg | #000000 | - | https://vercel.com/design/brands#next-js |

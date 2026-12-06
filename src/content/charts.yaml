@@ -1,0 +1,113 @@
+# 차트 데이터: 웹(인라인 SVG + 툴팁)과 PDF(같은 SVG, 정적)가 이 파일만 읽는다.
+# 숫자는 모두 실제 분석 결과에서 옮긴 값이다. 새 숫자를 지어내지 않는다.
+#   olflow-*  : OLFLOW 공개 저장소 analysis/out/metrics.json (exit_model.py 실행 결과)
+#   nbti-*    : 팀 분석 결과(이력서·발표에 쓴 값, projects.yaml 본문과 같은 값)
+#   jc-*      : 대구 정Check 데이터 정제 결과(projects.yaml 본문과 같은 값)
+# kind: bars | slope | dots | dumbbell
+# sim: true 면 '모의실험' 표시를 붙인다(실제 운영 결과와 구분).
+
+olflow-models:
+  kind: bars
+  title: 7월 검증 공연일 12개에서 본 예보 오차
+  sub: 학습에 쓰지 않은 공연일 기준. 낮을수록 잘 맞힌 것입니다.
+  panels:
+    - label: 피크 15분 출차량 오차 (MAPE)
+      unit: "%"
+      max: 40
+      ticks: [0, 10, 20, 30, 40]
+      rows:
+        - [평균 곡선, 26.3, base]
+        - [기준선 (서비스에 씀), 22.1, pick]
+        - [LightGBM, 27.8, alt]
+        - [LightGBM (동시 행사 제외), 32.4, base]
+    - label: 출차가 끝나는 시각의 오차
+      unit: 분
+      max: 40
+      ticks: [0, 10, 20, 30, 40]
+      rows:
+        - [평균 곡선, 23.8, base]
+        - [기준선 (서비스에 씀), 23.8, pick]
+        - [LightGBM, 16.2, alt]
+        - [LightGBM (동시 행사 제외), 21.2, base]
+  note: 관객 수는 실제 운영처럼 좌석 수와 점유율로 추정한 값을 넣었습니다. 피크 오차 차이(LightGBM − 기준선)의 95% 부트스트랩 구간은 −4.9 ~ +19.8%p로 0을 포함합니다.
+  source: OLFLOW 분석 결과 (metrics.json, 2025년 올림픽공원 입출차 기록)
+
+olflow-fit:
+  kind: slope
+  title: 학습 자료에서는 LightGBM, 처음 보는 공연일에서는 기준선
+  sub: 피크 15분 출차량 오차 (MAPE, %). 낮을수록 잘 맞힌 것입니다.
+  unit: "%"
+  max: 35
+  ticks: [0, 10, 20, 30]
+  cols: [학습한 공연일 47개, 검증 공연일 12개]
+  series:
+    - [기준선, pick, 29.9, 24.8]
+    - [LightGBM, alt, 16.5, 27.2]
+  note: 두 열 모두 실제 관객 수를 넣어 같은 조건으로 계산했습니다.
+  source: OLFLOW 분석 결과 (metrics.json의 train_in_sample_ref, test_actual_audience_ref)
+  steps:
+    - 학습에 쓴 3~6월 공연일 47개에서는 LightGBM의 피크 오차가 16.5%로, 장소별 평균 곡선에 관객 규모를 곱한 기준선(29.9%)보다 훨씬 작았습니다.
+    - 학습에 쓰지 않은 7월 공연일 12개에서는 LightGBM 27.2%, 기준선 24.8%로 순서가 뒤집혔습니다. 학습 자료에 지나치게 맞춰졌다는 신호로 봤습니다.
+    - 실제 운영처럼 관객 수를 추정값으로 넣어도 기준선 22.1%, LightGBM 27.8%였고, 차이의 95% 구간이 0을 포함했습니다. 그래서 설명하기 쉬운 기준선을 예보에 썼습니다.
+
+olflow-nudge:
+  kind: bars
+  sim: true
+  title: 출발을 30분 늦추는 차량 비율별 피크 감소율
+  sub: 가장 붐비는 30분 구간의 공연 차량 일부가 30분 늦게 나간다고 가정했을 때, 피크 15분 출차량이 줄어드는 비율 (공연일 59개).
+  panels:
+    - label: 피크 15분 출차량 감소율 (평균)
+      unit: "%"
+      max: 10
+      ticks: [0, 2, 4, 6, 8, 10]
+      median: [6.1, 6.3, 3.7]
+      rows:
+        - [10% 늦게 출발, 4.6, pick]
+        - [20% 늦게 출발, 7.6, pick]
+        - [30% 늦게 출발, 8.1, pick]
+  note: 막대는 평균, 점은 중앙값입니다. 관객이 안내를 실제로 따를지는 검증하지 못했고, 실제 운영 결과가 아닙니다.
+  source: OLFLOW 분석 결과 (metrics.json의 nudge_simulation)
+
+nbti-auc:
+  kind: dots
+  title: 생활습관 유형이 영양소 부족 예측에 더하는 정도
+  sub: 영양소 부족 여부 예측 AUC. 0.5는 무작위로 맞히는 수준입니다.
+  min: 0.5
+  max: 0.7
+  ticks: [0.5, 0.55, 0.6, 0.65, 0.7]
+  rows:
+    - [성별·나이, 0.600, base]
+    - [성별·나이 + 생활습관 유형, 0.632, pick]
+    - [설문 응답을 그대로 씀, 0.663, base]
+  note: 유형은 예측을 조금 돕지만 응답을 그대로 쓰는 모델보다 낮아, 유형을 진단이 아닌 생활습관 설명에 썼습니다. 축은 0.5부터 시작합니다.
+  source: NBTI 팀 분석 결과 (국민건강영양조사 2022~2024 성인 15,062명)
+
+nbti-k:
+  kind: dumbbell
+  title: 7유형안과 12유형안 비교
+  sub: 세 지표 모두 0~1 범위이며 클수록 좋습니다.
+  min: 0
+  max: 1
+  ticks: [0, 0.25, 0.5, 0.75, 1]
+  series: [[7유형, base], [12유형 (택함), pick]]
+  rows:
+    - [표본을 바꿔도 같은 유형 (ARI), 0.911, 0.679]
+    - [운동 습관을 가르는 정도 (η²), 0.32, 0.71]
+    - [영양 섭취 설명력, 0.097, 0.096]
+  note: 7유형이 더 안정적이었지만 흡연·음주가 유형을 갈랐고, 12유형은 운동 습관을 훨씬 잘 갈랐습니다. 영양 설명력은 거의 같았습니다.
+  source: NBTI 팀 분석 결과
+
+jc-corr:
+  kind: bars
+  title: 수요 지표와 경쟁 압력 지표의 순위 상관
+  sub: 분석 대상 828개 격자의 Spearman 순위 상관. 낮을수록 두 지표가 서로 다른 격자를 높게 매깁니다.
+  panels:
+    - label: 순위 상관 (Spearman)
+      unit: ""
+      max: 1
+      ticks: [0, 0.25, 0.5, 0.75, 1]
+      rows:
+        - [처음 지표 (분모가 같음), 0.87, base]
+        - [분모를 인구 + 종사자로 바꾼 뒤, 0.48, pick]
+  note: 처음에는 두 지표의 분모가 같아 사실상 같은 격자를 높게 매겼습니다.
+  source: 대구 정Check 데이터 정제·지표 설계 결과
