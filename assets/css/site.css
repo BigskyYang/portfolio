@@ -228,7 +228,12 @@ section[id], tr[id], article[id] { scroll-margin-top: 80px; }
   .ptable, .ptable tbody, .ptable tr, .ptable td { display: block; width: auto !important; }
   .ptable tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .ptable td { border: 0; padding: 1px 0; }
-  .ptable td.team::before { content: "인원 "; color: var(--sub); }
+  .ptable tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0; }
+  .ptable td.when, .ptable td.team { font-size: 14px; color: var(--sub); grid-row: 1; }
+  .ptable td.team::before { content: "\00a0· "; }
+  .ptable td.org { display: none; }
+  .ptable td.name { grid-column: 1 / -1; grid-row: 2; margin-top: 2px; }
+  .ptable td.res { grid-column: 1 / -1; grid-row: 3; margin-top: 4px; font-size: 14px; }
   .pmeta { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -252,11 +257,19 @@ section[id], tr[id], article[id] { scroll-margin-top: 80px; }
 @media (max-width: 760px) {
   .flow li { grid-template-columns: 30px minmax(0, 1fr); }
   .flow li span { grid-column: 2; }
-  .ptable td.org { margin-bottom: 2px; }
-  .pcard .thumb.flowthumb { padding: 20px; }
+  .pcard .thumb.flowthumb { padding: 18px 20px; aspect-ratio: auto; height: auto; }
+  .flowthumb li { padding: 4px 0 4px 32px; font-size: 14px; }
+  .flowthumb li::before { top: 4px; }
+  .flowthumb li + li::after { top: -7px; height: 10px; }
   .pcard.wide .body, .pcard .body { padding: 20px; }
   .pcard.wide h3 { font-size: 22px; }
 }
+
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus { left: 16px; top: 12px; z-index: 100; background: #fff; padding: 8px 12px; border: 1px solid var(--accent); }
+.skills-note { margin-top: 24px; color: var(--sub); font-size: 15px; }
+.phead { padding-bottom: 24px; }
+.pbody { padding-top: 40px; }
 
 /* print (PDF uses its own template; this only tidies browser printing) */
 @media print {

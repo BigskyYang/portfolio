@@ -16,9 +16,10 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061154">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061208">
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="../../">양대천</a>
@@ -31,7 +32,7 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 
 <div class="wrap">
   <p class="crumb"><a href="../../#all">← 전체 프로젝트</a></p>
@@ -63,7 +64,7 @@
     <section class="psec" id="problem">
       <h2>문제</h2>
       
-        <p>올림픽공원은 공연이 끝나면 관객 차량이 한꺼번에 같은 출구로 나갑니다. 공연 일정, 날씨 자료와 2025년 입출차 기록으로 공연별 출구 출차량을 미리 계산하고, 차량 일부가 조금 늦게 출발하도록 안내하면 혼잡이 얼마나 줄어드는지 봤습니다.</p><p>입출차 기록은 원천 241만 건 중 공개 API로 받을 수 있었던 95.6만 건을 정제해 94.9만 건을 썼습니다. 달마다 받은 비율이 35~100%로 달라, 받은 비율의 역수로 가중해 보정했습니다.</p>
+        <p>올림픽공원은 공연이 끝나면 관객 차량이 한꺼번에 같은 출구로 나갑니다. 공연 일정, 날씨 자료와 2025년 입출차 기록으로 공연별 출구 출차량을 미리 계산하고, 차량 일부가 조금 늦게 출발하도록 안내하면 혼잡이 얼마나 줄어드는지 봤습니다.</p><p>입출차 기록은 원천 241만 건 중 공개 API로 받을 수 있었던 95.6만 건을 정제해 94.9만 건을 썼습니다. API 수집이 중간에 막혀 달마다 받은 비율이 35~100%로 달랐습니다. 입차월별 연속 ID 구간으로 원천 건수를 거꾸로 계산하고, 받은 비율의 역수로 가중해 보정했습니다.</p>
       
     </section>
     
@@ -87,12 +88,12 @@
           </figure>
           
           <figure class="shot">
-            <img src="../../assets/ol-admin.webp" alt="OLFLOW 운영 화면" width="1400" height="875" loading="lazy" decoding="async">
+            <img src="../../assets/ol-admin.webp" alt="OLFLOW 운영자 승인 화면" width="1400" height="875" loading="lazy" decoding="async">
             <figcaption>운영 화면. 화면마다 안내할 출구를 승인하고 비상 모드로 전환</figcaption>
           </figure>
           
           <figure class="shot">
-            <img src="../../assets/ol-mobile.webp" alt="OLFLOW 모바일 화면" width="375" height="812" loading="lazy" decoding="async">
+            <img src="../../assets/ol-mobile.webp" alt="OLFLOW 관객용 모바일 화면" width="375" height="812" loading="lazy" decoding="async">
             <figcaption>관객용 모바일 화면</figcaption>
           </figure>
           

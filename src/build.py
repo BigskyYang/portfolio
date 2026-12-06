@@ -38,13 +38,17 @@ def load():
     projects = yaml.safe_load((SRC / "content" / "projects.yaml").read_text(encoding="utf-8"))
     for p in projects:
         for k, v in {"wide": False, "alias": None, "card_one": None, "links": [], "thumb": None,
-                     "thumb_mode": "cover", "thumb_flow": [], "featured": None}.items():
+                     "thumb_mode": "cover", "thumb_flow": [], "featured": None, "print_compact": False}.items():
             p.setdefault(k, v)
         for s in p["sections"]:
             s.setdefault("kind", None)
             s.setdefault("note", None)
+            s.setdefault("print_skip", False)
             for g in s.get("shots", []):
                 g.setdefault("full", False)
+    for p in projects:
+        alts = [g["alt"] for s in p["sections"] for g in s.get("shots", []) if g["src"] == p["thumb"]]
+        p["thumb_alt"] = alts[0] if alts else p["name"] + " 화면"
     for a in site["activities"]:
         a.setdefault("link", None)
     for a in site["awards"] + site["certs"]:
@@ -136,10 +140,11 @@ def render_flow_thumb(p, dst):
     """설계 흐름 카드(코드·화면 비공개 프로젝트)를 웹과 같은 CSS로 그려 800x500 이미지로 저장."""
     css = (ROOT / "assets" / "css" / "site.css").as_uri()
     items = "".join(f"<li>{escape(x)}</li>" for x in p["thumb_flow"])
+    pad, fs = (5, 15) if len(p["thumb_flow"]) <= 5 else (3, 14)
     html = (f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
             f'<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">'
             f'<link rel="stylesheet" href="{css}"><style>body{{margin:0}}.pcard .thumb.flowthumb{{width:400px;height:250px;aspect-ratio:auto;border:0;padding:20px 40px}}'
-            f'.flowthumb li{{font-size:15px;padding:5px 0 5px 34px}}.flowthumb li::before{{top:5px}}</style></head>'
+            f'.flowthumb li{{font-size:{fs}px;padding:{pad}px 0 {pad}px 34px}}.flowthumb li::before{{top:{pad}px}}.flowthumb li + li::after{{top:-{pad+2}px;height:{pad*2}px}}</style></head>'
             f'<body><div class="pcard"><div class="thumb flowthumb"><ol>{items}</ol></div></div></body></html>')
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="flow-"))
     (tmp / "f.html").write_text(html, encoding="utf-8")

@@ -16,12 +16,13 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/site.css?v=202612061154">
+<link rel="stylesheet" href="assets/css/site.css?v=202612061208">
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="">양대천</a>
+    <a class="brand" href="./">양대천</a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="#projects">프로젝트</a>
       <a class="hide-sm" href="#path">이력</a>
@@ -31,7 +32,7 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
@@ -39,7 +40,7 @@
       <p class="kicker">데이터 분석 · AI 서비스 · 소프트웨어 개발</p>
       <h1 id="hero-title">안녕하세요, 양대천입니다.</h1>
       <div class="intro">
-        <p>세무학을 전공하고 SSAFY 14기에서 웹·앱 개발을 배워 우수 수료했습니다. 지금은 iM Digital Banker Academy에서 데이터 분석을 공부하고 있습니다.</p><p>공공·금융 데이터를 정리하고 분석하는 일부터 그 결과를 웹 화면과 LLM 기능으로 만드는 일까지 해 왔습니다. 혼자 만든 AI 사주 서비스는 지인 30여 명에게 무료로 풀이해 주고, 받은 의견으로 고쳐 가고 있습니다.</p>
+        <p>세무학을 전공하고 SSAFY 14기에서 웹·앱 개발을 배워 우수 수료했습니다. 지금은 iM Digital Banker Academy에서 데이터 분석을 공부하고 있습니다.</p><p>공공·금융 데이터를 정리하고 분석하는 일부터 웹 서비스로 만들고 필요한 곳에 LLM 기능을 붙이는 일까지 해 왔습니다. 혼자 만든 AI 사주 서비스는 지인과 오픈채팅방 참여자 30여 명에게 무료로 풀이해 주며 고쳐 가고 있습니다.</p>
       </div>
       <dl class="facts">
         <dt>교육</dt><dd>SSAFY 14기 우수 수료 (2026.06) · iM Digital Banker Academy 수강 중</dd><dt>전공</dt><dd>서울시립대학교 세무학과 (2024.08 졸업)</dd><dt>수상</dt><dd>SSAFY 프로젝트 우수상 2회, 1학기 성적우수상</dd><dt>자격</dt><dd>ADsP, SQLD</dd>
@@ -65,33 +66,48 @@
     </div>
     <div class="featured">
       
-      <a class="pcard wide" href="projects/saju/">
+      <a class="pcard wide" href="projects/olflow/">
         
         <div class="thumb">
-          <img src="assets/img/projects/saju/og.webp" alt="AI 사주 풀이 서비스 화면" width="1200" height="630">
-        </div>
-        
-        <div class="body">
-          <p class="ctx">2026 하반기 – 진행 중 · 개인 · 개인 서비스 개발</p>
-          <h3>AI 사주 풀이 서비스 <span class="alias">사주냥이</span></h3>
-          <p class="one">계산 엔진이 결론을 정하고 LLM은 문장만 쓰는 사주 풀이 서비스. 지인 30여 명에게 무료로 풀이해 주며 고쳐 왔습니다.</p>
-          <p class="role"><b>맡은 일</b> 기획, 계산 엔진, 웹, 서버, 캐릭터 디자인 방향</p>
-          <span class="status muted">출시 준비 중 · 소스 비공개</span>
-        </div>
-      </a>
-      
-      <a class="pcard" href="projects/olflow/">
-        
-        <div class="thumb">
-          <img src="assets/ol-signage.webp" alt="OLFLOW 화면" width="1400" height="788" loading="lazy" decoding="async">
+          <img src="assets/ol-signage.webp" alt="OLFLOW 로비 안내 화면" width="1400" height="788">
         </div>
         
         <div class="body">
           <p class="ctx">2026.11 – 12 · 개인 · 한국체육산업개발 공공데이터 활용 경진대회 출품</p>
           <h3>OLFLOW</h3>
-          <p class="one">올림픽공원 입출차 기록과 공연 일정으로 공연 후 출구별 출차량을 예보하고, 화면 3종으로 출발을 나눠 안내합니다. 혼자 진행했습니다.</p>
+          <p class="one">올림픽공원 입출차 기록과 공연 일정으로 공연 후 출구별 출차량을 예보하고, 화면 3종으로 출발을 나눠 안내합니다.</p>
           <p class="role"><b>맡은 일</b> 데이터 수집·분석, 예보 모델, 화면 3종</p>
           <span class="status">코드 공개 · 데모</span>
+        </div>
+      </a>
+      
+      <a class="pcard" href="projects/nbti/">
+        
+        <div class="thumb contain">
+          <img src="assets/img/projects/nbti/phones.webp" alt="NBTI 영양 유형 검사 화면" width="1120" height="700" loading="lazy" decoding="async">
+        </div>
+        
+        <div class="body">
+          <p class="ctx">2026.10 – 11 · 5인 팀 (팀장) · iM Digital Banker Academy 팀 프로젝트</p>
+          <h3>NBTI 영양 유형 검사 <span class="alias">Matchum</span></h3>
+          <p class="one">국민건강영양조사 자료로 생활습관 유형 12가지를 만들고, 유형별로 부족하기 쉬운 영양소를 참고 정보로 보여 주는 웹 서비스. 팀장을 맡았습니다.</p>
+          <p class="role"><b>맡은 일</b> 팀장, 군집 결과 검증, 웹 서비스 구현·배포</p>
+          <span class="status">코드 공개 · 배포 중</span>
+        </div>
+      </a>
+      
+      <a class="pcard" href="projects/saju/">
+        
+        <div class="thumb flowthumb" aria-hidden="true">
+          <ol><li>생년월일시·출생지 입력</li><li>천문력 계산 엔진</li><li>고정 해석 규칙</li><li>LLM 문장 작성</li><li>자동 검사</li><li>웹 · PDF 풀이</li></ol>
+        </div>
+        
+        <div class="body">
+          <p class="ctx">2026 하반기 – 진행 중 · 개인 · 자체 서비스 개발</p>
+          <h3>AI 사주 풀이 서비스 <span class="alias">사주냥이</span></h3>
+          <p class="one">생년월일시로 사주를 계산하고, 해석은 규칙 코드가, 문장은 LLM이 맡는 풀이 서비스. 지인과 오픈채팅방 참여자 30여 명에게 무료로 풀이해 주며 고쳤습니다.</p>
+          <p class="role"><b>맡은 일</b> 기획, 계산 엔진, 웹, 서버, 캐릭터 디자인 방향</p>
+          <span class="status muted">출시 준비 중 · 소스 비공개</span>
         </div>
       </a>
       
@@ -110,31 +126,16 @@
         </div>
       </a>
       
-      <a class="pcard" href="projects/nbti/">
-        
-        <div class="thumb contain">
-          <img src="assets/img/projects/nbti/phones.webp" alt="NBTI 영양 유형 검사 화면" width="1120" height="700" loading="lazy" decoding="async">
-        </div>
-        
-        <div class="body">
-          <p class="ctx">2026.10 – 11 · 5인 팀 (팀장) · iM Digital Banker Academy 팀 프로젝트</p>
-          <h3>NBTI 영양 유형 검사 <span class="alias">Matchum</span></h3>
-          <p class="one">국민건강영양조사 자료로 생활습관 유형을 나누고, 설문만으로 먼저 살필 영양소를 알려 주는 웹 서비스. 팀장을 맡았습니다.</p>
-          <p class="role"><b>맡은 일</b> 팀장, 군집 결과 검증, 웹 서비스 구현·배포</p>
-          <span class="status">코드 공개 · 서비스 운영 중</span>
-        </div>
-      </a>
-      
       <a class="pcard" href="projects/jeongcheck/">
         
         <div class="thumb">
-          <img src="assets/jc-plan.webp" alt="대구 정Check 화면" width="1400" height="875" loading="lazy" decoding="async">
+          <img src="assets/jc-plan.webp" alt="정Check AI 분석 계획서 화면" width="1400" height="875" loading="lazy" decoding="async">
         </div>
         
         <div class="body">
           <p class="ctx">2026.09 · 4인 팀 · 2026 AI Blockchain Challenge in Daegu 출품</p>
           <h3>대구 정Check</h3>
-          <p class="one">정책을 말로 입력하면 AI가 분석 계획서를 내고, 승인하면 분석 도구가 실제 데이터로 계산하는 정책 검토 시제품.</p>
+          <p class="one">상가 자료 21만 건을 500m 격자에 결합해 상권 유형을 나누고, AI 정책 검토 시제품의 지도·결과 화면을 만들었습니다.</p>
           <p class="role"><b>맡은 일</b> 데이터 정제·결합, 상권 유형 설계, React 웹 화면</p>
           <span class="status">코드 공개 · 시연 영상</span>
         </div>
@@ -157,7 +158,7 @@
         <tr id="p-saju">
           <td class="when">2026 하반기 – 진행 중</td>
           <td class="name"><a href="projects/saju/">AI 사주 풀이 서비스</a><span>기획, 계산 엔진, 웹, 서버, 캐릭터 디자인 방향</span></td>
-          <td class="org">개인 서비스 개발</td>
+          <td class="org">자체 서비스 개발</td>
           <td class="team">개인</td>
           <td class="res">무료 시범 풀이 30여 명, 정식 출시 전<span>출시 준비 중 · 소스 비공개</span></td>
         </tr>
@@ -174,7 +175,7 @@
           <td class="when">2026.11</td>
           <td class="name"><a href="projects/chaeum/">채움</a><span>기획·총괄, 화면 시제품, 자료 수집·분석</span></td>
           <td class="org">대구 로컬 AI 그라운드 출품</td>
-          <td class="team">3인 팀 (총괄)</td>
+          <td class="team">3인 팀</td>
           <td class="res">대회 출품<span>코드 공개 · 시제품</span></td>
         </tr>
         
@@ -183,7 +184,7 @@
           <td class="name"><a href="projects/nbti/">NBTI 영양 유형 검사</a><span>팀장, 군집 결과 검증, 웹 서비스 구현·배포</span></td>
           <td class="org">iM Digital Banker Academy 팀 프로젝트</td>
           <td class="team">5인 팀 (팀장)</td>
-          <td class="res">배포 (matchum.vercel.app)<span>코드 공개 · 서비스 운영 중</span></td>
+          <td class="res">배포 (matchum.vercel.app)<span>코드 공개 · 배포 중</span></td>
         </tr>
         
         <tr id="oneteam">
@@ -215,7 +216,7 @@
           <td class="name"><a href="projects/billage/">빌리지</a><span>기획·서비스 설계, Kotlin Android 화면, 발표</span></td>
           <td class="org">SSAFY 2학기 특화 프로젝트 (핀테크)</td>
           <td class="team">6인 팀</td>
-          <td class="res">배포 (팀)<span>코드 비공개(SSAFY) · 화면 공개</span></td>
+          <td class="res">완료 (배포는 팀원)<span>코드 비공개(SSAFY) · 화면 공개</span></td>
         </tr>
         
         <tr id="p-draftgo">
@@ -223,7 +224,7 @@
           <td class="name"><a href="projects/draftgo/">Draft-Go</a><span>React 화면, WebSocket 채팅, AI 팀 분석 기능</span></td>
           <td class="org">SSAFY 2학기 공통 프로젝트</td>
           <td class="team">5인 팀</td>
-          <td class="res">배포 (팀)<span>코드 비공개(SSAFY) · 화면 공개</span></td>
+          <td class="res">완료 (배포는 팀원)<span>코드 비공개(SSAFY) · 화면 공개</span></td>
         </tr>
         
         <tr id="p-moneybean">
@@ -257,16 +258,17 @@
       </div>
       
       <div class="skill">
-        <h3>AI·LLM 기능</h3>
-        <ul><li><b>LLM 출력 구조화</b><span>BATANG 변경 요청을 Pydantic 필드로 고정, Draft-Go SWOT 형식</span></li><li><b>LLM 결과 검사</b><span>AI 사주 풀이 문장과 계산 결과 자동 대조</span></li><li><b>AI 코딩 도구</b><span>Claude Code·Codex로 구현하고 판단 기준과 검증은 직접 정함</span></li></ul>
+        <h3>LLM 기능 개발</h3>
+        <ul><li><b>LLM API 연동</b><span>AI 사주 풀이 문장 작성, 머니빈 예·적금 상품 안내, Draft-Go 팀 분석</span></li><li><b>LLM 출력 구조화</b><span>BATANG 변경 요청을 Pydantic 필드로 고정, Draft-Go SWOT 형식</span></li><li><b>LLM 결과 검사</b><span>AI 사주 풀이 문장과 계산 결과 자동 대조</span></li></ul>
       </div>
       
       <div class="skill">
         <h3>도메인</h3>
-        <ul><li><b>세무·회계</b><span>세무학 전공, 금융 데이터 해석</span></li><li><b>금융 데이터</b><span>iM 아카데미 법인 고객 패널(반출 제한 자료) 분석</span></li></ul>
+        <ul><li><b>세무·회계</b><span>세무학 전공 (세법·회계·경제 과목)</span></li><li><b>금융 데이터</b><span>iM 아카데미 법인 고객 패널(반출 제한 자료) 분석</span></li></ul>
       </div>
       
     </div>
+    <p class="skills-note">구현에는 Claude Code·Codex 같은 AI 코딩 도구를 씁니다. 쓸 자료와 모델, 검증 기준은 직접 정합니다.</p>
   </div>
 </section>
 
@@ -276,12 +278,12 @@
       <h2 id="path-title">걸어온 길</h2>
     </div>
     <div class="story">
-      <div class="text"><p>주식, 채권, 가상자산에 투자하며 단기 트레이딩과 기술적 분석에 빠져 있던 시기가 있었습니다. 감정에 휘둘리는 매매를 줄이려고 보조지표로 신호를 만들어 자동으로 주문하는 프로그램을 짰고, 이것이 처음 해 본 개발이었습니다. 수익은 좋지 않았지만, 혼자 공부하는 데 한계를 느끼고 개발을 제대로 배우기로 했습니다.</p><p>SSAFY 14기에서 1년 동안 Python, Django·Vue, React, Kotlin으로 팀 프로젝트 네 개를 했고, 그중 두 개가 우수상을 받았습니다. 같은 기간 반 자치회를 맡았습니다.</p><p>수료 후에는 iM Digital Banker Academy에서 데이터 분석을 배우며 공공데이터 공모전과 팀 과제를 하고 있고, 따로 AI 사주 서비스를 혼자 만들고 있습니다. 세무학 전공과 새로 배운 기술을 함께 쓸 수 있는 일을 찾고 있습니다.</p></div>
+      <div class="text"><p>주식과 가상자산에 투자하며 기술적 분석을 공부하던 때, 감정에 휘둘리는 매매를 줄이려고 보조지표로 신호를 만들어 자동으로 주문하는 프로그램을 짰고, 이것이 처음 해 본 개발이었습니다. 수익은 좋지 않았지만, 혼자 공부하는 데 한계를 느끼고 개발을 제대로 배우기로 했습니다.</p><p>SSAFY 14기에서 1년 동안 Python, Django·Vue, React, Kotlin으로 팀 프로젝트 네 개를 했고, 그중 두 개가 우수상을 받았습니다. 같은 기간 반 자치회를 맡았습니다.</p><p>수료 후에는 iM Digital Banker Academy에서 데이터 분석을 배우며 공공데이터 공모전과 팀 과제를 하고 있고, 따로 AI 사주 서비스를 혼자 만들고 있습니다. 세무학 전공과 새로 배운 기술을 함께 쓸 수 있는 일을 찾고 있습니다.</p></div>
       <ol class="timeline">
         
         <li><p class="when">2026.08 – 수강 중</p><p class="what">iM Digital Banker Academy</p><p class="note">iM뱅크 데이터분석 전문가 양성과정</p></li>
         
-        <li><p class="when">2025.07 – 2026.06</p><p class="what">삼성청년SW·AI아카데미(SSAFY) 14기</p><p class="note">1,628시간 · 우수 수료(상위 30%) · SW역량테스트 모의 A등급</p></li>
+        <li><p class="when">2025.07 – 2026.06</p><p class="what">삼성청년SW·AI아카데미(SSAFY) 14기</p><p class="note">1,628시간 · 우수 수료(상위 30%) · SW역량테스트 A등급(모의시험)</p></li>
         
         <li><p class="when">2017.02 – 2024.08</p><p class="what">서울시립대학교 세무학과</p><p class="note">세무학사 · 회계, 세법, 경제 전공</p></li>
         
@@ -306,7 +308,7 @@
           
           <li><span class="when">2025.12</span><span>SSAFY 1학기 성적우수상<span class="note">삼성전자 · 서울 2반 3등 · 개인</span></span></li>
           
-          <li><span class="when">2022.09</span><span>이 달의 우수 사회복무요원<span class="note">경인지방병무청 · 노인 주간보호센터 복무 · <a href="https://www.kihoilbo.co.kr/news/articleView.html?idxno=995004">기사</a></span></span></li>
+          <li><span class="when">2022.09</span><span>이 달의 우수 사회복무요원<span class="note">경인지방병무청 · 노인 주간보호센터 복무 · <a href="https://www.kihoilbo.co.kr/news/articleView.html?idxno=995004">기호일보 기사</a></span></span></li>
           
         </ul>
       </div>
@@ -353,9 +355,9 @@
       
       <article class="act">
         
-        <p class="when">대한적십자사</p>
+        
         <h3>전혈 헌혈 20회</h3>
-        <p>꾸준히 전혈 헌혈을 해 왔고, 지금까지 20회 참여했습니다.</p>
+        <p>대한적십자사에서 전혈 헌혈을 20회 했습니다.</p>
         
       </article>
       

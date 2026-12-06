@@ -19,9 +19,10 @@
 <link rel="stylesheet" href="{{ root }}assets/css/site.css?v={{ build_id }}">
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="{{ root }}">{{ site.name }}</a>
+    <a class="brand" href="{{ root or './' }}">{{ site.name }}</a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="{{ root }}#projects">프로젝트</a>
       <a class="hide-sm" href="{{ root }}#path">이력</a>
@@ -31,7 +32,7 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 {% block main %}{% endblock %}
 </main>
 <footer class="site-foot">

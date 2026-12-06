@@ -39,7 +39,7 @@
         </div>
         {% else %}
         <div class="thumb{% if p.thumb_mode == 'contain' %} contain{% endif %}">
-          {{ img(p.thumb, p.name ~ " 화면", eager=loop.first) }}
+          {{ img(p.thumb, p.thumb_alt, eager=loop.first) }}
         </div>
         {% endif %}
         <div class="body">
@@ -91,6 +91,7 @@
       </div>
       {% endfor %}
     </div>
+    <p class="skills-note">{{ site.skills_note }}</p>
   </div>
 </section>
 
@@ -149,7 +150,7 @@
         {% elif draft %}
         <div class="photo slot">사진 자리 · {{ a.photo_slot }}</div>
         {% endif %}
-        <p class="when">{{ a.when }}</p>
+        {% if a.when %}<p class="when">{{ a.when }}</p>{% endif %}
         <h3>{{ a.title }}</h3>
         <p>{{ a.body }}</p>
         {% if a.link %}<a class="src" href="{{ a.link }}">{{ a.link_label }}</a>{% endif %}

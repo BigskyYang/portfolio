@@ -1,4 +1,4 @@
-### 안녕하세요, {{ site.name }}입니다.
+## 안녕하세요, {{ site.name }}입니다.
 
 {{ site.hero.kicker }}
 
@@ -61,16 +61,18 @@ SSAFY 팀 프로젝트(BATANG, 빌리지, Draft-Go, 머니빈)의 코드는 SSAF
 {%- endfor %}
 
 {% endfor -%}
+{{ site.skills_note }}
+
 #### 이력
 
-| 기간 | 내용 |
-|---|---|
+| 구분 | 기간 | 내용 |
+|---|---|---|
 {% for e in site.education -%}
-| {{ e.when }} | {{ e.what }} · {{ e.note }} |
+| {% if loop.first %}교육{% endif %} | {{ e.when }} | {{ e.what }} · {{ e.note }} |
 {% endfor -%}
 {% for a in site.awards -%}
-| {{ a.when }} | {{ a.what }} · {{ a.note }} |
+| {% if loop.first %}수상{% endif %} | {{ a.when }} | {{ a.what }} · {{ a.note }} |
 {% endfor -%}
 {% for c in site.certs -%}
-| {{ c.when }} | {{ c.what }}{% if c.note %} · {{ c.note }}{% endif %} |
+| {% if loop.first %}자격{% endif %} | {{ c.when }} | {{ c.what }}{% if c.note %} · {{ c.note }}{% endif %} |
 {% endfor -%}

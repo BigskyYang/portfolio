@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 사주 풀이 서비스 | 양대천 포트폴리오</title>
-<meta name="description" content="생년월일시를 넣으면 계산 엔진이 결론을 정하고 LLM은 문장만 쓰는 사주 풀이 서비스입니다. 지인 30여 명에게 무료로 풀이해 주며 받은 의견으로 고쳐 왔습니다.">
+<meta name="description" content="생년월일시로 사주를 계산하고, 해석은 규칙 코드가, 문장은 LLM이 맡는 사주 풀이 서비스입니다. 지인과 오픈채팅방 참여자 30여 명에게 무료로 풀이해 주며 받은 의견으로 고쳐 왔습니다.">
 <link rel="canonical" href="https://bigskyyang.vercel.app/projects/saju/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="AI 사주 풀이 서비스 | 양대천 포트폴리오">
-<meta property="og:description" content="생년월일시를 넣으면 계산 엔진이 결론을 정하고 LLM은 문장만 쓰는 사주 풀이 서비스입니다. 지인 30여 명에게 무료로 풀이해 주며 받은 의견으로 고쳐 왔습니다.">
+<meta property="og:description" content="생년월일시로 사주를 계산하고, 해석은 규칙 코드가, 문장은 LLM이 맡는 사주 풀이 서비스입니다. 지인과 오픈채팅방 참여자 30여 명에게 무료로 풀이해 주며 받은 의견으로 고쳐 왔습니다.">
 <meta property="og:url" content="https://bigskyyang.vercel.app/projects/saju/">
 <meta property="og:image" content="https://bigskyyang.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061154">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061208">
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="../../">양대천</a>
@@ -31,14 +32,14 @@
     </nav>
   </div>
 </header>
-<main>
+<main id="main">
 
 <div class="wrap">
   <p class="crumb"><a href="../../#all">← 전체 프로젝트</a></p>
   <header class="phead">
-    <p class="ctx">개인 서비스 개발</p>
+    <p class="ctx">자체 서비스 개발</p>
     <h1>AI 사주 풀이 서비스 <span class="alias">사주냥이</span></h1>
-    <p class="one">생년월일시를 넣으면 계산 엔진이 결론을 정하고 LLM은 문장만 쓰는 사주 풀이 서비스입니다. 지인 30여 명에게 무료로 풀이해 주며 받은 의견으로 고쳐 왔습니다.</p>
+    <p class="one">생년월일시로 사주를 계산하고, 해석은 규칙 코드가, 문장은 LLM이 맡는 사주 풀이 서비스입니다. 지인과 오픈채팅방 참여자 30여 명에게 무료로 풀이해 주며 받은 의견으로 고쳐 왔습니다.</p>
     <dl class="pmeta">
       <div><dt>기간</dt><dd>2026 하반기 – 진행 중</dd></div>
       <div><dt>인원</dt><dd>개인</dd></div>
@@ -51,7 +52,7 @@
 
 <div class="wrap pbody">
   <nav class="toc" aria-label="이 페이지 목차">
-    <a href="#overview">어떤 서비스인가</a><a href="#structure">처리 구조</a><a href="#decisions">바꾼 것과 이유</a><a href="#feedback">피드백으로 고친 것</a><a href="#screens">화면과 그림</a><a href="#limits">공개 범위와 한계</a>
+    <a href="#overview">어떤 서비스인가</a><a href="#structure">처리 구조</a><a href="#decisions">바꾼 것과 이유</a><a href="#feedback">피드백으로 고친 것</a><a href="#screens">캐릭터 그림</a><a href="#limits">공개 범위와 한계</a>
     <a href="#stack">기술</a>
   </nav>
   <div>
@@ -67,9 +68,9 @@
       <h2>처리 구조</h2>
       
         <ol class="flow">
-          <li><b>입력</b><span>생년월일시, 양력·음력, 출생지, 성별</span></li><li><b>계산 엔진</b><span>천문력으로 절기 시각을 구하고 출생지 시차와 과거 표준시를 보정해 네 기둥을 계산 (Python)</span></li><li><b>해석 규칙</b><span>연도별 흐름, 지표 같은 결론을 고정 규칙으로 정함. 같은 입력이면 늘 같은 결과</span></li><li><b>LLM</b><span>규칙이 정한 값을 바꾸지 못하게 한 채 정해진 틀에 문장만 작성</span></li><li><b>자동 검사</b><span>풀이 문장과 계산 결과가 어긋나는지, 금지 표현이 있는지 검사</span></li><li><b>웹 · PDF</b><span>React 웹(맛보기, 장별 읽기, 인생 그래프)과 인쇄용 PDF</span></li>
+          <li><b>입력</b><span>생년월일시, 양력·음력, 출생지, 성별</span></li><li><b>계산 엔진</b><span>천문력으로 절기 시각을 구하고 출생지 시차와 과거 표준시를 보정해 네 기둥을 계산 (Python)</span></li><li><b>해석 규칙</b><span>연도별 흐름, 지표 같은 결론을 고정 규칙으로 정함. 같은 입력이면 늘 같은 결과</span></li><li><b>LLM</b><span>규칙이 낸 값은 고정하고, 정해진 틀 안에서 문장만 작성</span></li><li><b>자동 검사</b><span>풀이 문장과 계산 결과가 어긋나는지, 금지 표현이 있는지 검사</span></li><li><b>웹 · PDF</b><span>React 웹(맛보기, 장별 읽기, 인생 그래프)과 인쇄용 PDF</span></li>
         </ol>
-        <p class="note">해석 규칙의 내용, 프롬프트, 기준표는 상업화를 위해 공개하지 않습니다.</p>
+        <p class="note">해석 규칙의 내용, 프롬프트, 기준표는 공개하지 않습니다.</p>
       
     </section>
     
@@ -77,7 +78,7 @@
       <h2>바꾼 것과 이유</h2>
       
         <div class="decisions">
-          <div class="decision"><h3>결론을 LLM에서 코드로 옮겼습니다</h3><p>처음에는 해석을 LLM에 맡겼는데, 같은 사람을 두 번 넣으면 결과가 달라지고 누구에게나 비슷하게 좋은 말로 끝났습니다. 연도별 흐름과 지표를 고정 규칙으로 계산하게 바꾸고, 무작위 출생 200명으로 결과가 한쪽으로 쏠리지 않는지 확인했습니다.</p></div><div class="decision"><h3>계산 엔진을 외부 결과와 대조했습니다</h3><p>외부 만세력의 경계 사례 59건과 1900~2052년 절기 시각 1,836건을 독립 라이브러리와 비교하고, 어긋난 곳은 원인을 찾아 고치거나 기록했습니다. 학파마다 갈리는 계산은 기본값을 정하고 다른 결과도 함께 보여 줍니다.</p></div><div class="decision"><h3>처음 보는 사람 기준으로 다시 썼습니다</h3><p>사주를 처음 보는 사람도 읽을 수 있도록 본문에는 결론만 짧게 두고 용어 설명은 부록으로 옮겼습니다. 경험과 맞지 않거나 표현이 어색하다는 의견이 나온 부분은 해석 규칙과 문장을 다시 검토했습니다.</p></div>
+          <div class="decision"><h3>결론을 LLM에서 코드로 옮겼습니다</h3><p>처음에는 해석을 LLM에 맡겼는데, 같은 사람을 두 번 넣으면 결과가 달라지고 누구에게나 비슷하게 좋은 말로 끝났습니다. 연도별 흐름과 지표를 고정 규칙으로 계산하게 바꾸고, 무작위 출생 200명의 결과 분포를 보고, 한쪽으로 치우치던 판정(신강·신약)을 보정했습니다.</p></div><div class="decision"><h3>계산 엔진을 외부 결과와 대조했습니다</h3><p>외부 만세력에서 판단이 갈리기 쉬운 경계 사례 59건을 대조했습니다. 1900~2052년 절기 시각 1,836건은 독립 천문 라이브러리와 비교했습니다. 어긋난 곳은 원인을 찾아 고치거나 기록했습니다. 학파마다 갈리는 계산은 기본값을 정하고 다른 결과도 함께 보여 줍니다.</p></div><div class="decision"><h3>처음 보는 사람 기준으로 다시 썼습니다</h3><p>사주를 처음 보는 사람도 읽을 수 있도록 본문에는 결론만 짧게 두고 용어 설명은 부록으로 옮겼습니다. 경험과 맞지 않거나 표현이 어색하다는 의견이 나온 부분은 해석 규칙과 문장을 다시 검토했습니다.</p></div>
         </div>
       
     </section>
@@ -85,28 +86,18 @@
     <section class="psec" id="feedback">
       <h2>피드백으로 고친 것</h2>
       
-        <ul><li>PDF로만 보내던 결과를 웹에서도 볼 수 있게 했습니다. 단계별 입력, 결제 전 맛보기, 장별 읽기, 이어 보기를 만들었습니다.</li><li>글 위주였던 풀이에 인생 그래프, 오행 바퀴, 지표 레이더 같은 SVG 시각화 30여 종을 차트 라이브러리 없이 직접 그려 넣었습니다.</li><li>서비스 분위기에 맞춰 캐릭터를 한복 입은 백호에서 점집의 검은 고양이로 바꿨습니다. 그림은 이미지 생성 AI로 만들었고, 방향을 정하고 고르는 일을 했습니다.</li><li>민감한 내용은 눌러야 열리도록 가리고, 궁합 풀이와 FastAPI 서버, 시범 결제 흐름을 추가했습니다.</li></ul>
+        <ul><li>PDF로만 보내던 결과를 웹에서도 볼 수 있게 했습니다. 단계별 입력, 맛보기 화면, 장별 읽기, 이어 보기를 만들었습니다.</li><li>글 위주였던 풀이에 차트 라이브러리 없이 SVG로 30여 종의 시각화(인생 그래프, 오행 바퀴, 지표 레이더 등)를 만들었습니다.</li><li>서비스 분위기에 맞춰 캐릭터를 한복 입은 백호에서 점집의 검은 고양이로 바꿨습니다. 그림은 이미지 생성 AI로 만들었고, 방향을 정하고 고르는 일을 했습니다.</li><li>민감한 내용은 눌러야 열리도록 가리고, 궁합 풀이와 FastAPI 서버, 결제 화면 시제품(0원 시범, 실제 결제 없음)을 추가했습니다.</li></ul>
       
     </section>
     
     <section class="psec" id="screens">
-      <h2>화면과 그림</h2>
+      <h2>캐릭터 그림</h2>
       
         <div class="gallery">
           
-          <figure class="shot full">
-            <img src="../../assets/img/projects/saju/og.webp" alt="사주냥이 공유 배너. 촛불 앞에 앉은 검은 고양이 캐릭터" width="1200" height="630" loading="lazy" decoding="async">
-            <figcaption>공유용 배너와 캐릭터</figcaption>
-          </figure>
-          
-          <figure class="shot">
-            <img src="../../assets/img/projects/saju/cut-unroll.webp" alt="두루마리를 펼치는 고양이 그림" width="720" height="480" loading="lazy" decoding="async">
-            <figcaption>장 표지 그림 (인생 흐름 장)</figcaption>
-          </figure>
-          
           <figure class="shot">
             <img src="../../assets/img/projects/saju/before-after.webp" alt="첫 캐릭터인 백호와 바꾼 검은 고양이 캐릭터 비교" width="720" height="640" loading="lazy" decoding="async">
-            <figcaption>첫 캐릭터(왼쪽)와 바꾼 캐릭터(오른쪽)</figcaption>
+            <figcaption>첫 캐릭터(왼쪽)와 바꾼 캐릭터(오른쪽). 그림은 이미지 생성 AI로 만들었습니다. 서비스 화면은 면접에서 시연합니다.</figcaption>
           </figure>
           
         </div>
@@ -116,7 +107,7 @@
     <section class="psec" id="limits">
       <h2>공개 범위와 한계</h2>
       
-        <ul><li>상업화를 준비하고 있어 소스 코드, 해석 규칙, 프롬프트, 데이터는 공개하지 않습니다. 면접에서는 화면 시연과 구조 설명으로 보여 드릴 수 있습니다.</li><li>사주 풀이는 재미와 자기 성찰을 위한 콘텐츠입니다. 과학적 타당성이나 예측 정확도를 주장하지 않습니다.</li><li>30여 명에게 한 무료 풀이는 반응을 보기 위한 시범이었고, 이용자 수나 매출이 아닙니다.</li><li>AI 코딩 도구를 적극적으로 쓰며 혼자 개발했습니다. 해석 방향, 검증 기준, 화면 구성은 직접 정했습니다.</li></ul>
+        <ul><li>정식 출시를 준비하고 있어 소스 코드, 해석 규칙, 프롬프트, 데이터는 공개하지 않습니다. 면접에서는 화면 시연과 구조 설명으로 보여 드릴 수 있습니다.</li><li>사주 풀이는 재미와 자기 성찰을 위한 콘텐츠입니다. 과학적 타당성이나 예측 정확도를 주장하지 않습니다.</li><li>30여 명에게 한 무료 풀이는 반응을 보기 위한 시범이었고, 이용자 수나 매출이 아닙니다.</li><li>AI 코딩 도구를 적극적으로 쓰며 혼자 개발했습니다. 해석 방향, 검증 기준, 화면 구성은 직접 정했습니다.</li></ul>
       
     </section>
     

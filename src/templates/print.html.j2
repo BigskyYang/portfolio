@@ -28,8 +28,8 @@ img { display: block; max-width: 100%; }
 h2.sec { font-size: 12pt; margin: 12pt 0 6pt; padding-bottom: 4pt; border-bottom: 1.2pt solid var(--ink); }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
 .rows { list-style: none; margin: 0; padding: 0; }
-.rows li { display: grid; grid-template-columns: 22mm 1fr; gap: 6pt; padding: 2.5pt 0; border-bottom: 1px solid var(--line); font-size: 9pt; }
-.rows .when { color: var(--sub); }
+.rows li { display: grid; grid-template-columns: 29mm 1fr; gap: 6pt; padding: 2.5pt 0; border-bottom: 1px solid var(--line); font-size: 9pt; }
+.rows .when { color: var(--sub); white-space: nowrap; }
 .rows .note { display: block; color: var(--sub); font-size: 8.4pt; }
 table { width: 100%; border-collapse: collapse; font-size: 8.3pt; }
 th { text-align: left; color: var(--sub); font-weight: 600; border-bottom: 1.2pt solid var(--ink); padding: 4pt 6pt 4pt 0; }
@@ -58,7 +58,8 @@ td.w { white-space: nowrap; color: var(--sub); }
 .flow b { color: var(--ink); }
 .note { color: var(--sub); font-size: 8.4pt; margin-top: 4pt; }
 .shots { display: flex; gap: 6pt; margin: 4pt 0 8pt; align-items: flex-start; }
-.shots figure { margin: 0; flex: 1; }
+.shots figure { margin: 0; flex: 1; max-width: 50%; }
+.shots.phones figure { max-width: 34%; }
 .shots img { border: 1px solid var(--line); border-radius: 3pt; width: 100%; height: 46mm; object-fit: cover; object-position: top; background: var(--soft); }
 .shots.big img { height: 62mm; }
 .shots.phones img { height: 62mm; object-fit: contain; }
@@ -67,6 +68,14 @@ td.w { white-space: nowrap; color: var(--sub); }
 .half { break-inside: avoid; padding-bottom: 8pt; margin-bottom: 10pt; border-bottom: 1px solid var(--line); }
 .half:last-child { border-bottom: 0; }
 .half h2 { font-size: 14pt; margin-bottom: 3pt; }
+.half .psec { margin-bottom: 4pt; }
+.half .psec h3 { font-size: 9.8pt; margin-bottom: 2pt; }
+.sk { font-size: 8.4pt; }
+.sk b { color: var(--ink); font-weight: 600; }
+.compact { font-size: 8.3pt; line-height: 1.47; }
+.compact .one { font-size: 9.4pt; }
+.compact .psec { margin-bottom: 5pt; }
+.compact .flow li { font-size: 8.3pt; padding: 2pt 0; }
 .acts { display: grid; grid-template-columns: 1fr; gap: 6pt; }
 .act b { color: var(--ink); }
 .act .when { color: var(--sub); font-size: 8.4pt; }
@@ -122,16 +131,17 @@ td.w { white-space: nowrap; color: var(--sub); }
   </div>
   <h2 class="sec">기술</h2>
   <ul class="rows">
-    {% for g in site.skills %}<li><span class="when">{{ g.group }}</span><span>{% for name, where in g["items"] %}{{ name }}{% if not loop.last %}, {% endif %}{% endfor %}</span></li>{% endfor %}
+    {% for g in site.skills %}<li><span class="when">{{ g.group }}</span><span class="sk">{% for name, where in g["items"] %}<b>{{ name }}</b> ({{ where }}){% if not loop.last %} · {% endif %}{% endfor %}</span></li>{% endfor %}
   </ul>
+  <p class="note">{{ site.skills_note }}</p>
   <h2 class="sec">활동</h2>
   <div class="acts">
-    {% for a in site.activities %}<p class="act"><b>{{ a.title }}</b> <span class="when">{{ a.when }}</span><br>{{ a.body }}</p>{% endfor %}
+    {% for a in site.activities %}<p class="act"><b>{{ a.title }}</b>{% if a.when %} <span class="when">· {{ a.when }}</span>{% endif %}<br>{{ a.body }}</p>{% endfor %}
   </div>
 </section>
 
 {% for p in featured %}
-<section class="page proj">
+<section class="page proj{% if p.print_compact %} compact{% endif %}">
   <div class="top"><span>{{ site.name }} 포트폴리오</span><span>대표 프로젝트 {{ loop.index }}</span></div>
   <p class="ctx">{{ p.org }}</p>
   <h1>{{ p.name }}{% if p.alias %} <span style="font-size:11pt;color:var(--sub);font-weight:500">{{ p.alias }}</span>{% endif %}</h1>
@@ -144,7 +154,8 @@ td.w { white-space: nowrap; color: var(--sub); }
   </dl>
   {% if p.links %}<p class="links">{% for label, url in p.links %}<a href="{{ abs(url) }}">{{ label }}: {{ abs(url) | replace("https://", "") }}</a>{% endfor %}</p>{% endif %}
   {% for s in p.sections %}
-    {% if s.type == "gallery" %}
+    {% if s.type == "gallery" and s.print_skip %}
+    {% elif s.type == "gallery" %}
       <div class="shots{% if s.kind == 'phones' %} phones{% endif %}{% if p.wide %} big{% endif %}">
         {% for g in (s.shots if s.kind == 'phones' else s.shots[:3]) %}<figure><img src="{{ base }}{{ g.src }}" alt="{{ g.alt }}"><figcaption>{{ g.cap }}</figcaption></figure>{% endfor %}
       </div>
@@ -177,13 +188,14 @@ td.w { white-space: nowrap; color: var(--sub); }
       <div><dt>맡은 일</dt><dd>{{ p.role }}</dd></div>
       <div><dt>결과 · 공개</dt><dd>{{ p.result }}</dd></div>
     </dl>
-    {% for s in p.sections if s.type in ["list", "decisions"] %}{% if loop.index <= 1 %}
+    {% if p.links %}<p class="links">{% for label, url in p.links %}<a href="{{ abs(url) }}">{{ label }}: {{ abs(url) | replace("https://", "") }}</a>{% endfor %}</p>{% endif %}
+    {% for s in p.sections if s.type in ["text", "list", "decisions"] %}
     <div class="psec"><h3>{{ s.title }}</h3>
-      {% if s.type == "list" %}<ul>{% for it in s["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
+      {% if s.type == "text" %}{% for para in s.paras %}<p>{{ para }}</p>{% endfor %}
+      {% elif s.type == "list" %}<ul>{% for it in s["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
       {% else %}{% for d in s["items"] %}<div class="dec"><b>{{ d.h }}</b>{{ d.p }}</div>{% endfor %}{% endif %}
     </div>
-    {% endif %}{% endfor %}
-    {% if p.links %}<p class="links">{% for label, url in p.links %}<a href="{{ abs(url) }}">{{ label }}</a>{% endfor %}</p>{% endif %}
+    {% endfor %}
     <p class="stack">기술: {{ p.stack|join(", ") }}</p>
   </div>
   {% endfor %}
