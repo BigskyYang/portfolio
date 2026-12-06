@@ -120,12 +120,42 @@ activities:
     when: "2025.10"
     title: 부총리 SSAFY 방문 교육생 간담회 참석
     body: 부총리 겸 기획재정부 장관이 SSAFY를 찾아 연 교육생 간담회에 참석했습니다. 자치회 교육생 사전 면담을 거쳐 참석자로 뽑혔고, 세무학을 전공하고 AI와 IT를 함께 공부하는 진로에 대해 질문하고 이야기를 나눴습니다.
-    link: https://www.mofe.go.kr/nw/mosfnw/photoDetail.do?searchNttId1=MOSF_000000000075477&menuNo=4010400
-    link_label: 재정경제부 사진뉴스
-    link2: https://www.etoday.co.kr/news/view/2512471
-    link2_label: 이투데이 사진 기사
+    link: "#press"
+    link_label: 관련 보도 2건 보기
     photo: ""
-    photo_slot: 사진은 공개본에 싣지 않음(재정경제부 사진은 공공누리 4유형·변경금지라 얼굴 가림 불가). 기사 링크만 둠
+    photo_slot: 사진은 공개본에 싣지 않음(재정경제부 사진은 공공누리 4유형·변경금지라 얼굴 가림 불가). 아래 언론 보도 카드로 원문 연결
+
+# 언론 보도·외부 소개 카드. 활동 하나에 기사 여러 건을 묶는다(group).
+# 제목·날짜·아이콘 주소는 `python src/build.py --press`(또는 --all)가 기사 쪽 메타데이터를 읽어
+# src/content/press_meta.json에 적어 두고, 빌드는 그 기록을 쓴다. 여기에 title/date를 적으면 그 값이 먼저다.
+# 썸네일: 기사 사진은 받지도, 저장소에 두지도 않는다. 사용 허락이 확인된 경우에만 thumb: allowed로
+#   기사 쪽 og:image 주소를 그대로 쓴다. 2026-12-07 확인 결과 세 건 모두 허락 근거가 없어 아이콘 카드로 둔다.
+# desc는 기사 요약문(og:description)을 옮기지 않고 직접 쓴 한 줄이다.
+press:
+  - when: "2025.10"
+    title: 부총리 SSAFY 방문 교육생 간담회
+    note: 자치회 교육생 사전 면담을 거쳐 참석자로 뽑혀 진로에 대해 질문했습니다.
+    items:
+      - url: https://www.mofe.go.kr/nw/mosfnw/photoDetail.do?searchNttId1=MOSF_000000000075477&menuNo=4010400
+        outlet: 재정경제부
+        kind: 사진뉴스
+        date: "2025.10.01"
+        desc: 부총리가 SSAFY를 찾아 연 교육생·강사 간담회와 시설 방문을 담은 공식 사진 10장
+        thumb_note: 공공누리 4유형(상업적 이용금지·변경금지). og:image는 기관 공통 배너라 쓰지 않음
+      - url: https://www.etoday.co.kr/news/view/2512471
+        outlet: 이투데이
+        kind: 사진 기사
+        desc: 간담회를 마친 뒤 교육생들과 함께한 기념촬영 장면을 전한 사진 기사
+        thumb_note: 기사 쪽에 무단전재·수집·복사·재배포 금지 표시
+  - when: "2022.09"
+    title: 이 달의 우수 사회복무요원
+    note: 경인지방병무청이 노인 주간보호센터 복무를 평가해 선정했습니다.
+    items:
+      - url: https://www.kihoilbo.co.kr/news/articleView.html?idxno=995004
+        outlet: 기호일보
+        kind: 기사
+        desc: 노인 주간보호센터에서 복무하며 이 달의 우수 사회복무요원으로 선정된 소식
+        thumb_note: 기사 쪽에 무단전재·재배포 금지 표시, 사진에 센터 이용자가 보임
 
 # 기술 목록은 tech.yaml 로 옮겼다(웹·README·PDF 공용). 여기에는 로고로 나타낼 수 없는 분야 지식만 둔다.
 domain: []

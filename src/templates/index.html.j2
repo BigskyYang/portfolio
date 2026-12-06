@@ -181,6 +181,48 @@
   </div>
 </section>
 
+{# 7-2. 언론 보도·외부 소개: 링크 미리보기 카드. 기사 사진은 쓰지 않고(허락 근거 없음) 언론사 아이콘·제목·날짜·한 줄 설명.
+   아이콘은 언론사 서버의 주소를 그대로 쓰고, 못 읽으면 글자 표시로 남는다. 카드 전체가 원문 링크다. #}
+{% if site.press %}
+<section id="press" class="section" aria-labelledby="press-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="press-title">언론 보도·외부 소개</h2>
+      <p class="sec-sub">활동이 소개된 기사와 기관 사진뉴스입니다. 카드를 누르면 원문으로 이동합니다.</p>
+    </div>
+    <div class="press">
+      {% for g in site.press %}
+      <section class="pgroup reveal" aria-labelledby="pg-{{ loop.index }}">
+        <div class="pg-head">
+          <p class="when">{{ g.when }}</p>
+          <h3 id="pg-{{ loop.index }}">{{ g.title }}</h3>
+          {% if g.note %}<p class="note">{{ g.note }}</p>{% endif %}
+        </div>
+        <ul class="pcards{% if g['items']|length > 1 %} two{% endif %}">
+          {% for it in g['items'] %}
+          <li>
+            <a class="pcard{% if it.thumb_url %} has-thumb{% endif %}" href="{{ it.url }}" rel="noopener">
+              <span class="pc-body">
+                <span class="pc-src">
+                  <span class="pc-ico" aria-hidden="true"><span>{{ it.mark }}</span>{% if it.icon %}<img src="{{ it.icon }}" alt="" width="16" height="16" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">{% endif %}</span>
+                  <span class="pc-outlet">{{ it.outlet }}</span>{% if it.kind %}<span class="pc-kind">{{ it.kind }}</span>{% endif %}
+                </span>
+                <span class="pc-title">{{ it.title }}</span>
+                {% if it.desc %}<span class="pc-desc">{{ it.desc }}</span>{% endif %}
+                <span class="pc-meta">{% if it.date %}<time datetime="{{ it.datetime }}">{{ it.date }}</time>{% endif %}<span class="pc-host">{{ it.host }}<span aria-hidden="true"> ↗</span></span></span>
+              </span>
+              {% if it.thumb_url %}<span class="pc-thumb" aria-hidden="true"><img src="{{ it.thumb_url }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>{% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 {# 8. 연락 #}
 <section id="contact" class="section contact" aria-labelledby="contact-title">
   <div class="wrap">

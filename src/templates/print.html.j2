@@ -119,6 +119,8 @@ td.w { white-space: nowrap; color: var(--sub); }
 .tools { font-size: 8.4pt; color: var(--sub); margin-top: 4pt; }
 .act b { color: var(--ink); }
 .act .when { color: var(--sub); font-size: 8.4pt; }
+.press-list { margin-top: 8pt; }
+.press-list a { color: var(--accent-ink); }
 .ti { white-space: nowrap; margin-right: 6pt; }
 .ti img { display: inline-block; width: 8.5pt; height: 8.5pt; vertical-align: -1.2pt; margin-right: 2.5pt; }
 .sk .ti { font-weight: 600; color: var(--ink); }
@@ -208,6 +210,7 @@ td.w { white-space: nowrap; color: var(--sub); }
   <div class="acts">
     {% for a in site.activities if a.print %}<p class="act"><b>{{ a.title }}</b>{% if a.when %} <span class="when">· {{ a.when }}</span>{% endif %}<br>{{ a.body }}</p>{% endfor %}
   </div>
+
 </section>
 
 {% for p in featured %}
@@ -286,6 +289,15 @@ td.w { white-space: nowrap; color: var(--sub); }
     <p class="stack">기술: {% for t in p.stack_items if t.main %}<span class="ti">{% if t.icon %}<img src="{{ base }}assets/icons/{{ t.icon }}.svg" alt="">{% endif %}{{ t.label }}</span>{% endfor %}{% if p.team_stack %}{{ p.team_stack|join(", ") }}{% endif %}</p>
   </div>
   {% endfor %}
+  {% if site.press %}
+  {# 언론 보도: PDF에는 외부 사진 없이 기사 제목(원문 링크)과 출처만. 마지막 쪽 빈 자리에 둔다 #}
+  <div class="press-list">
+    <h2 class="sec">언론 보도·외부 소개</h2>
+    <ul class="rows">
+      {% for g in site.press %}{% for it in g['items'] %}<li><span class="when">{{ it.date }}</span><span><a href="{{ it.url }}">{{ it.title }}</a><span class="note">{{ it.outlet }}{% if it.kind %} {{ it.kind }}{% endif %} · {{ g.title }} · {{ it.host }}</span></span></li>{% endfor %}{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
 </section>
 
 </body>

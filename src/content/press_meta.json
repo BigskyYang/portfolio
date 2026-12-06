@@ -1,0 +1,38 @@
+{
+  "https://www.mofe.go.kr/nw/mosfnw/photoDetail.do?searchNttId1=MOSF_000000000075477&menuNo=4010400": {
+    "checked": "2026-12-07",
+    "status": 200,
+    "final_url": "https://www.mofe.go.kr/nw/mosfnw/photoDetail.do?searchNttId1=MOSF_000000000075477&menuNo=4010400",
+    "og_title": "재정경제부",
+    "title_tag": "구윤철 부총리, 인재양성 관련 현장방문 | 사진뉴스 | 재정경제부",
+    "site_name": null,
+    "published": null,
+    "og_image": "https://www.mofe.go.kr/images/common/og-image.jpg",
+    "icon": "https://www.mofe.go.kr/images/ico/moef.ico",
+    "last_error": null
+  },
+  "https://www.etoday.co.kr/news/view/2512471": {
+    "checked": "2026-12-07",
+    "status": 200,
+    "final_url": "https://www.etoday.co.kr/news/view/2512471",
+    "og_title": "SSAFY 찾은 구윤철 부총리 [포토]",
+    "title_tag": "SSAFY 찾은 구윤철 부총리 [포토] - 이투데이",
+    "site_name": "이투데이",
+    "published": "2025-10-01T16:20:00+09:00",
+    "og_image": "https://img.etoday.co.kr/pto_db/2025/10/20251001161906_2234748_1199_768.JPG",
+    "icon": "https://www.etoday.co.kr/favicon.ico",
+    "last_error": null
+  },
+  "https://www.kihoilbo.co.kr/news/articleView.html?idxno=995004": {
+    "checked": "2026-12-07",
+    "status": 200,
+    "final_url": "https://www.kihoilbo.co.kr/news/articleView.html?idxno=995004",
+    "og_title": "경인지방병무청,  이 달의 우수 사회복무요원 선정 - 기호일보",
+    "title_tag": "경인지방병무청, 이 달의 우수 사회복무요원 선정 < 경기 < 사람과 사람 < 기사본문 - 기호일보",
+    "site_name": "기호일보",
+    "published": "2022-09-07T17:49:25+09:00",
+    "og_image": "https://cdn.kihoilbo.co.kr/news/photo/202209/995004_371669_5145.jpeg",
+    "icon": "https://cdn.kihoilbo.co.kr/favicon.ico",
+    "last_error": null
+  }
+}

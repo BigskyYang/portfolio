@@ -8,7 +8,8 @@ src/content/*.yaml 하나를 읽어 다음을 만든다.
 
 사용법 (portfolio-web 폴더에서):
   python src/build.py             웹만
-  python src/build.py --all       웹 + PDF + README
+  python src/build.py --all       웹 + PDF + README (+ 언론 보도 메타데이터 확인)
+  python src/build.py --press     언론 보도 카드의 기사 메타데이터만 다시 확인한 뒤 웹 빌드
   python src/build.py --draft     사진 자리 표시가 보이는 비공개 미리보기 (_draft/ 에 생성, 커밋하지 않음)
 """
 import re
@@ -27,6 +28,7 @@ from PIL import Image, ImageEnhance, ImageOps, ImageStat
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import charts as chartlib  # noqa: E402
+import press  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -47,6 +49,7 @@ def load():
     site.setdefault("algo", None)
     site.setdefault("algo_detail", None)
     site.setdefault("domain", [])
+    site.setdefault("press", [])
     projects = yaml.safe_load((SRC / "content" / "projects.yaml").read_text(encoding="utf-8"))
     for p in projects:
         for k, v in {"wide": False, "alias": None, "card_one": None, "links": [], "thumb": None,
@@ -101,6 +104,7 @@ def load():
             if len(rest) == 1 and rest[0].get("ratio", 1) < 0.9:
                 rest[0]["solo"] = True
     load_tech(site, projects)
+    press.resolve(site)
     slugs = [p["slug"] for p in projects]
     assert len(slugs) == len(set(slugs)), "slug 중복"
     featured = sorted([p for p in projects if p.get("featured")], key=lambda p: p["featured"])
@@ -385,7 +389,13 @@ def main():
     ap.add_argument("--readme", action="store_true")
     ap.add_argument("--og", action="store_true")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--press", action="store_true", help="언론 보도 카드의 기사 메타데이터를 다시 확인")
     a = ap.parse_args()
+    if a.press or a.all:
+        site = yaml.safe_load((SRC / "content" / "site.yaml").read_text(encoding="utf-8"))
+        print("언론 보도 메타데이터 확인")
+        for line in press.refresh([it["url"] for g in site.get("press", []) for it in g["items"]]):
+            print(line)
     if a.draft:
         out = ROOT / "_draft"
         build_web(out, draft=True)
