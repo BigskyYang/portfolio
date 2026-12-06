@@ -211,7 +211,7 @@
   point: [AI·AX 기획 · 문제 발굴부터 제안까지, "법정 보고 기한과 기관별 서식을 조사하고 현장 의견을 반영해, AI·프로그램·사람이 맡을 일을 나눈 서비스를 제안했습니다. 2026.11 제출, 예선 결과 발표 전입니다."]
   one: 도시재생 거점시설을 운영하는 마을 협동조합이 같은 활동을 기관마다 다른 서식으로 반복 보고하는 문제를 찾고, AI가 서식을 먼저 읽고 담당자에게 먼저 묻는 AI 서류비서를 기획했습니다. 제안서와 함께 규칙으로 움직이는 흐름 시제품을 만들었고, 실제 AI 연동과 현장 운영은 하지 않았습니다.
   card_one: 같은 활동을 기관마다 다른 서식으로 반복 보고하는 마을 협동조합의 부담을 문제로 잡고, AI가 서식을 먼저 읽고 먼저 묻는 AI 서류비서를 제안했습니다. 제안서와 흐름 시제품까지 만들었고, 예선 결과 발표 전입니다.
-  status: 기획 · 흐름 시제품 · 코드 공개
+  status: 기획 · 흐름 시제품
   access: public
   result: 제안서 제출, 예선 결과 발표 전 (2026.12 예정)
   thumb: assets/ch-main.webp
@@ -221,7 +221,6 @@
   stack: [React 19, TypeScript, Vite, Vitest, Python, pandas, Kakao Map API, SGIS API]
   links:
     - [시제품 눌러 보기, /demo/chaeum.html]
-    - [GitHub, https://github.com/BigskyYang/chaeum-daegu]
   sections:
     - type: text
       id: contest
