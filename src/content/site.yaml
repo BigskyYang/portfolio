@@ -32,9 +32,9 @@ story:
   - 수료 후에는 iM Digital Banker Academy에서 데이터 분석을 배우며 공공데이터 공모전과 팀 과제를 하고 있고, 따로 AI 사주 서비스를 혼자 만들고 있습니다. 세무학 전공과 새로 배운 기술을 함께 쓸 수 있는 일을 찾고 있습니다.
 
 education:
-  - when: "2026.08 – 수강 중"
-    what: iM Digital Banker Academy
-    note: iM뱅크 데이터분석 전문가 양성과정
+  - when: "2026.08 – 2027.02"
+    what: iM Digital Banker Academy 9기
+    note: iM뱅크 데이터분석 전문가 양성과정 · 2027.02 수료 예정
   - when: "2025.07 – 2026.06"
     what: 삼성청년SW·AI아카데미(SSAFY) 14기
     note: 1,628시간 · 우수 수료(상위 30%) · SW역량테스트 A등급(모의시험)
@@ -45,7 +45,7 @@ education:
 awards:
   - when: "2026.05"
     what: SSAFY 2학기 자율 프로젝트 우수상
-    note: 삼성전자 · 서울 2반 3등 · 팀(BATANG)
+    note: 삼성전자 · 팀(BATANG)
   - when: "2025.12"
     what: SSAFY 1학기 관통 프로젝트 우수상
     note: 삼성전자 · 서울 2반 2등 · 팀(머니빈)
