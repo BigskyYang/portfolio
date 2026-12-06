@@ -128,7 +128,7 @@
   result: 대회 출품
   thumb: assets/ol-signage.webp
   thumb_mode: fit
-  stack: [Python, pandas, LightGBM, Next.js, TypeScript, Leaflet, Recharts, 공공데이터 API]
+  stack: [Python, pandas, LightGBM, Next.js, TypeScript, Tailwind CSS, Leaflet, Recharts, Claude API, Upstash Redis, Vercel, 공공데이터 API]
   links:
     - [데모 보기, https://olflow.vercel.app/demo]
     - [GitHub, https://github.com/BigskyYang/olflow]
@@ -168,6 +168,13 @@
       items:
         - 공공데이터 API(KOPIS 공연, 기상청, 서울시) 수집, 입출차 기록 정제, 예보 모델 비교, 모의실험, 기획서를 맡았습니다.
         - Next.js로 화면 3종을 만들었습니다. 운영자가 안내를 승인하거나 취소하고, 비상 시에는 모든 화면을 "안내 요원의 지시에 따라 주세요"로 바꿉니다.
+    - type: list
+      id: chat
+      title: 안내 챗봇과 화면 동기화
+      print_skip: true
+      items:
+        - 관객 질문에는 FAQ와 예보 자료를 BM25로 먼저 찾고, 찾은 내용을 LLM(Claude API)에 넘겨 답하게 하는 안내 챗봇을 붙였습니다.
+        - 운영자의 승인 상태는 Upstash Redis에 두어 로비·관객·운영 화면끼리 공유했습니다.
 
 - slug: chaeum
   name: 채움
@@ -321,7 +328,8 @@
   thumb: assets/img/projects/jeongcheck/map-card.webp
   thumb_mode: cover
   thumb_alt: 대구 500m 격자별 추가 캐시백 구간 지도와 범례
-  stack: [Python, pandas, GeoPandas, React 19, Vite, Leaflet, Recharts]
+  stack: [Python, pandas, GeoPandas, Shapely, React 19, Vite, Leaflet, Recharts]
+  team_stack: [LLM API 서버(팀원 담당)]
   links:
     - [시연 영상, https://youtu.be/qsHHuV-lYqg]
     - [GitHub, https://github.com/BigskyYang/daegu-jeongcheck]
@@ -360,24 +368,45 @@
   org: SSAFY 2학기 자율 프로젝트
   team: 7인 팀
   role: LLM 변경 요청 구조화, 검증 후 도면 반영
-  one: 건축주와 건축가가 설계 변경을 주고받는 웹 플랫폼입니다. 그중 건축주가 말로 남긴 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다.
-  tagline: 건축주와 건축가가 설계 변경을 주고받는 웹 플랫폼입니다. 건축주가 말로 남긴 변경 요청을 도면에 반영합니다.
+  one: 설계자와 건축주를 잇는 실시간 건축 설계 통합 플랫폼입니다. 버블 다이어그램, 2D 도면, 3D 모델, 렌더링 사진을 한 흐름으로 잇고, 실시간 댓글과 LLM 채팅으로 설계를 고칩니다. 그중 말로 남긴 변경 요청을 필드로 정리하고, 빠진 조건은 다시 묻고, 도면 위 배치를 검증해 반영하는 부분을 맡았습니다.
+  tagline: 설계자와 건축주를 잇는 실시간 건축 설계 통합 플랫폼입니다. 말로 남긴 변경 요청을 검증해 도면에 반영합니다.
   card_one: "\"거실에 창문 달아줘\"처럼 층이 빠진 요청은 어느 층인지 다시 묻고, 경계를 벗어나거나 겹치는 배치는 Shapely로 걸러 도면에 반영하는 부분을 맡았습니다."
-  cover: [assets/img/projects/batang-diagram.webp, "변경 요청 처리 도식. 거실에 창문 요청, 층이 빠져 다시 묻기, 도면에서 경계와 겹침 검증", 설명을 위해 다시 그린 도식입니다. 실제 서비스 화면이 아닙니다.]
-  thumb_bg: "#f4f6f8"
+  cover: [assets/img/projects/batang/llm-chat.webp, "BATANG LLM 채팅 수정 화면. 3D 모델 옆 채팅창에 벽 색을 초록색으로 바꿔 달라는 요청이 들어가 있음", "LLM 채팅 수정 화면. 3D 모델에 \"벽 색 전부 초록색으로 바꿔줘\"를 보낸 직후 (팀 최종 발표자료 17쪽)"]
+  thumb_bg: "#f4f5fa"
   status: SSAFY 자율 프로젝트 우수상(팀) · 코드 비공개
   access: private-team
   result: SSAFY 자율 프로젝트 우수상(팀)
-  thumb: assets/img/projects/batang-diagram.webp
-  thumb_mode: cover
+  thumb: assets/img/projects/batang/llm-chat.webp
+  thumb_mode: fit
   stack: [Python, FastAPI, Pydantic, instructor, Shapely, LLM API]
+  team_stack: [Spring Boot, React, RabbitMQ, PostgreSQL, Redis, MinIO, Docker Compose, NGINX, AWS EC2, Ollama (Gemma 4 E4B · Qwen 3.5 9B), Realistic Vision · ControlNet]
   links: []
   sections:
     - type: text
       id: problem
       title: 문제
       paras:
-        - 건축주가 "거실에 창문 달아줘"처럼 말로 변경을 요청하면 어느 층, 어느 벽인지 같은 정보가 자주 빠집니다. 그대로 도면에 반영하면 엉뚱한 곳이 바뀌거나 겹치는 배치가 생깁니다.
+        - 설계 과정에서 피드백과 수정이 반복되면 설계 시간이 늘어납니다. 팀은 버블 다이어그램, 2D 도면, 3D 모델링, 렌더링이 서로 다른 도구로 끊겨 있는 점을 줄이려고 이 플랫폼을 기획했습니다.
+        - 그런데 "거실에 창문 달아줘"처럼 말로 변경을 요청하면 어느 층, 어느 벽인지 같은 정보가 자주 빠집니다. 그대로 도면에 반영하면 엉뚱한 곳이 바뀌거나 겹치는 배치가 생깁니다.
+    - type: list
+      id: team
+      title: 팀이 만든 기능
+      items:
+        - 대지 입력부터 버블 다이어그램, 2D 도면, 3D 모델, 렌더링 사진까지 한 플랫폼에서 이어지는 설계 흐름
+        - 2D 도면 위 실시간 댓글, 3D 모델 옆 LLM 채팅 수정, IFC 모델을 사진처럼 렌더링하는 기능(ControlNet으로 건물 형태 고정)
+        - 이 기능들과 서버, 작업 큐, 배포는 팀원들이 나눠 맡았습니다. 아래 '변경 요청 처리 흐름'이 제가 맡은 부분입니다.
+    - type: gallery
+      id: screens
+      title: 서비스 화면 (팀)
+      print_skip: true
+      note: 팀 최종 발표자료에서 화면 부분만 잘랐습니다. 댓글 작성자 이름은 가렸습니다.
+      shots:
+        - src: assets/img/projects/batang/door-result.webp
+          alt: BATANG 3D 모델. 1층 남쪽 현관 벽에 문을 만들어 달라는 요청이 반영되어 현관 벽에 문이 생긴 모습
+          cap: "\"1층 남쪽 현관 벽에 문을 만들어줘\" 요청이 3D 모델에 반영된 결과 (29쪽)"
+        - src: assets/img/projects/batang/comments.webp
+          alt: BATANG 2D 도면 실시간 댓글 화면. 거실에 통창을 내 달라는 댓글
+          cap: 2D 도면 위 실시간 댓글 (16쪽, 작성자 이름 가림)
     - type: flow
       id: flow
       title: 변경 요청 처리 흐름 (맡은 부분)
@@ -388,7 +417,7 @@
         - [대상 확인, "요청한 층과 공간이 있는지, 후보가 여럿인지 확인. 1층과 2층에 모두 거실이 있으면 어느 층인지 다시 물음"]
         - [배치 확인, "Shapely로 경계를 벗어나거나 기존 요소와 겹치는지 계산"]
         - [반영 또는 안내, "통과하면 도면에 반영하고, 실패하면 이유를 보여 줌"]
-      note: 코드와 화면은 SSAFY 팀 저장소에 있어 공개하지 않습니다. 이 흐름은 설명을 위해 다시 정리한 것입니다.
+      note: 코드는 SSAFY 팀 저장소에 있어 공개하지 않습니다. 이 흐름은 설명을 위해 다시 정리한 것입니다.
     - type: decisions
       id: decisions
       title: 고민한 지점
@@ -402,22 +431,31 @@
       title: 결과
       items:
         - 팀 결과로 SSAFY 자율 프로젝트 우수상(팀, 2026.05.21)을 받았습니다.
-        - 나머지 기능과 배포는 팀원들이 맡았고, 이 페이지는 제가 맡은 변경 요청 처리만 다룹니다.
+    - type: gallery
+      id: arch
+      title: 팀 시스템 구조
+      print_skip: true
+      note: 팀 최종 발표자료 21쪽의 구성도입니다. 서버, 작업 큐, 저장소, 배포는 팀원들이 맡았습니다.
+      shots:
+        - src: assets/img/projects/batang/architecture.webp
+          alt: BATANG 아키텍처 구성도. AWS EC2 안 Docker Compose 환경에 NGINX, Spring Boot API, RabbitMQ, PostgreSQL, Redis, MinIO, IFC 편집·버블-IFC·렌더링·LLM 작업자가 있고, 로컬 LLM 런타임 Ollama와 웹 클라이언트가 연결됨
+          cap: 웹 클라이언트 → NGINX → Spring Boot API → RabbitMQ → 작업자(IFC 편집, 버블→IFC, 렌더링, LLM 2D·3D), 로컬 LLM은 Ollama
 
 - slug: billage
-  name: 빌리지
+  name: BILLAGE
   when: "2026.03 – 04"
   when_short: "2026.03"
   org: SSAFY 2학기 특화 프로젝트 (핀테크)
   team: 6인 팀
-  role: 기획·서비스 설계, Kotlin Android 화면, 발표
-  one: 개인 사이 금전거래의 차용증 작성, 상환, 독촉을 관리하는 안드로이드 앱입니다.
+  role: 기획·서비스 설계, Kotlin Android 화면(프론트엔드 리더), 발표
+  one: 개인 사이 금전거래를 전자서명 차용증, 자동이체, 상환 알림으로 관리하는 안드로이드 앱입니다.
   status: 코드 비공개(SSAFY) · 화면 공개
   access: private-team
   result: 완료 (배포는 팀원)
   thumb: assets/img/projects/billage/step.webp
   thumb_mode: contain
   stack: [Kotlin, Android, Android Keystore, BiometricPrompt]
+  team_stack: [Spring Batch · Scheduler, MySQL, Redis, ChromaDB (RAG), SSAFY 금융망 API]
   links: []
   sections:
     - type: list
@@ -428,19 +466,33 @@
         - 이자와 상환 기준을 정하는 서비스 설계에 참여했습니다. 중도 일부 상환은 자동이체와 이자 계산이 복잡해져 범위에서 빼고 전액 상환만 허용했습니다.
         - React Native도 검토했지만, Android Keystore 키 보관과 BiometricPrompt 인증을 직접 다루려고 Kotlin 네이티브를 골랐습니다.
         - 금액, 이자율, 상환 방법, 날짜를 한 화면에 하나씩 입력하는 단계형 화면을 만들었고, 최종 발표를 맡았습니다.
+    - type: list
+      id: team
+      title: 팀이 만든 기능
+      print_skip: true
+      items:
+        - 전자서명 기반 차용증 작성과 PDF 저장, 자동이체와 상환 타임라인, 상환·계약 알림
+        - AI 차용증 검토(법령·판례 검색 기반)와 법적·세무 리스크 안내
+        - 자동이체 배치(Spring Batch), 중복 이체 방지(Redis 락), 양측 서명 검증, AI 검토와 응답 캐시는 팀원들이 맡았습니다.
     - type: gallery
       id: screens
       title: 화면
       kind: phones
       shots:
-        - src: assets/img/projects/billage/contract.webp
-          alt: 빌리지 계약 상세 화면
-          cap: 계약 상세 (이름 가림)
         - src: assets/img/projects/billage/step.webp
-          alt: 빌리지 계약 만들기 이자 입력 단계 화면
+          alt: BILLAGE 계약 만들기 이자 입력 단계 화면
           cap: 계약 만들기 4/6단계
+        - src: assets/img/projects/billage/sign.webp
+          alt: BILLAGE 전자서명 화면. 지문 인증 뒤 계약 서명을 진행한다는 안내와 지문 아이콘
+          cap: 전자서명. 지문 인증 뒤 서명 (발표자료 60쪽)
+        - src: assets/img/projects/billage/contract.webp
+          alt: BILLAGE 계약 상세 화면
+          cap: 계약 상세 (이름 가림)
+        - src: assets/img/projects/billage/alerts.webp
+          alt: BILLAGE 알림 목록. 계약 체결, 입금 확인, 계약 완료 알림
+          cap: 계약·입금 알림 (이름 가림, 발표자료 24쪽)
         - src: assets/img/projects/billage/home.webp
-          alt: 빌리지 홈 화면
+          alt: BILLAGE 홈 화면
           cap: 홈 (이름 가림)
 
 - slug: draftgo

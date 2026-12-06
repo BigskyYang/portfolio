@@ -39,13 +39,12 @@ def load():
     site.setdefault("tools", None)
     site.setdefault("design", "a")
     site.setdefault("algo", None)
-    for g in site["skills"]:
-        g.setdefault("badges", [])
+    site.setdefault("domain", [])
     projects = yaml.safe_load((SRC / "content" / "projects.yaml").read_text(encoding="utf-8"))
     for p in projects:
         for k, v in {"wide": False, "alias": None, "card_one": None, "links": [], "thumb": None,
                      "thumb_mode": "cover", "tagline": None, "cover": None, "thumb_bg": None, "readme_thumb_mode": None, "readme_sentence": None, "print_cover_row": False, "thumb_flow": [], "featured": None, "print_compact": False, "source": None,
-                     "print_thumb": False, "thumb_alt": None, "print_shot": None}.items():
+                     "print_thumb": False, "thumb_alt": None, "print_shot": None, "team_stack": []}.items():
             p.setdefault(k, v)
         for s in p["sections"]:
             s.setdefault("kind", None)
@@ -59,7 +58,9 @@ def load():
         if not p["thumb_alt"]:
             p["thumb_alt"] = alts[0] if alts else p["name"] + " 화면"
     for a in site["activities"]:
-        a.setdefault("link", None)
+        for k in ("link", "photo_cap", "photo_fit"):
+            a.setdefault(k, None)
+        a.setdefault("print", True)
     for a in site["awards"] + site["certs"]:
         a.setdefault("link", None)
         a.setdefault("note", None)
@@ -81,11 +82,59 @@ def load():
             rest = [g for g in sec["shots"] if not g["full"]]
             if len(rest) == 1 and rest[0].get("ratio", 1) < 0.9:
                 rest[0]["solo"] = True
+    load_tech(site, projects)
     slugs = [p["slug"] for p in projects]
     assert len(slugs) == len(set(slugs)), "slug 중복"
     featured = sorted([p for p in projects if p.get("featured")], key=lambda p: p["featured"])
     others = [p for p in projects if not p.get("featured")]
     return site, projects, featured, others
+
+
+def load_tech(site, projects):
+    """tech.yaml을 읽어 기술별 쓴 프로젝트를 projects.yaml stack에서 찾아 붙인다.
+
+    site["tech_cats"]: 분류별 {name, main: [...], more: [...]} (hide 제외)
+    p["stack_items"]: 프로젝트 stack을 기술 항목(로고 포함)으로 바꾼 목록. 목록에 없는 이름은 글자 배지.
+    """
+    data = yaml.safe_load((SRC / "content" / "tech.yaml").read_text(encoding="utf-8"))
+    by_name = {}
+    for t in data["tech"]:
+        t.setdefault("icon", "")
+        t.setdefault("main", False)
+        t.setdefault("hide", False)
+        t.setdefault("note", None)
+        t.setdefault("alias", [])
+        t.setdefault("logo_color", None)
+        t["projects"] = []
+        if t["icon"] and not (ROOT / "assets" / "icons" / f"{t['icon']}.svg").exists():
+            raise FileNotFoundError(f"로고 없음: {t['icon']}")
+        for n in [t["name"], *t["alias"]]:
+            assert n not in by_name, f"기술 이름 중복: {n}"
+            by_name[n] = t
+    order = sorted(projects, key=lambda p: (p.get("featured") or 99))
+    unknown = set()
+    for p in projects:
+        p["stack_items"] = []
+        for n in p["stack"]:
+            t = by_name.get(n)
+            if t is None:
+                unknown.add(n)
+                p["stack_items"].append({"name": n, "icon": "", "label": n, "main": True})
+                continue
+            p["stack_items"].append({"name": t["name"], "icon": t["icon"], "label": n, "main": t["main"] and not t["hide"]})
+    for p in order:
+        for n in p["stack"]:
+            t = by_name.get(n)
+            if t and p not in t["projects"]:
+                t["projects"].append(p)
+    if unknown:
+        print("tech.yaml에 없는 기술(글자로만 표시):", ", ".join(sorted(unknown)))
+    cats = []
+    for c in data["categories"]:
+        items = [t for t in data["tech"] if t["cat"] == c["id"] and not t["hide"]]
+        cats.append({"id": c["id"], "name": c["name"],
+                     "main": [t for t in items if t["main"]], "more": [t for t in items if not t["main"]]})
+    site["tech_cats"] = cats
 
 
 def make_env(out_root, page_root):

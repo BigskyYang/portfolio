@@ -78,17 +78,32 @@
 <section id="skills" class="section soft" aria-labelledby="skills-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="skills-title">기술과 쓴 곳</h2>
+      <h2 id="skills-title">기술</h2>
+      <p class="sec-sub">프로젝트에서 직접 쓴 기술만 적었습니다. 이름 옆은 그 기술을 쓴 프로젝트입니다. 팀원이 맡은 기술은 각 프로젝트 상세에 따로 적었습니다.</p>
     </div>
-    <div class="skills">
-      {% for g in site.skills %}
-      <div class="skill">
-        <h3>{{ g.group }}</h3>
-        <ul>{% for name, where in g["items"] %}<li><b>{{ name }}</b><span>{{ where }}</span></li>{% endfor %}</ul>
+    <div class="tech">
+      {% for c in site.tech_cats %}
+      <div class="tcat">
+        <h3>{{ c.name }}</h3>
+        <ul class="tmain">
+          {% for t in c.main %}
+          <li>
+            <span class="tname">{% if t.icon %}<img src="{{ root }}assets/icons/{{ t.icon }}.svg" alt="" width="20" height="20">{% else %}<span class="tnoicon" aria-hidden="true"></span>{% endif %}{{ t.name }}</span>
+            <span class="tuse">{% if t.projects %}{% for p in t.projects[:4] %}<a href="{{ root }}projects/{{ p.slug }}/">{{ p.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if t.projects|length > 4 %} 외 {{ t.projects|length - 4 }}개{% endif %}{% endif %}{% if t.note %}{% if t.projects %} · {% endif %}{{ t.note }}{% endif %}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% if c.more %}
+        <p class="tmore"><span class="lbl">함께 쓴 것</span>{% for t in c.more %}<span class="tchip" title="{% for p in t.projects %}{{ p.name }}{% if not loop.last %}, {% endif %}{% endfor %}">{% if t.icon %}<img src="{{ root }}assets/icons/{{ t.icon }}.svg" alt="" width="14" height="14">{% endif %}{{ t.name }}</span>{% endfor %}</p>
+        {% endif %}
       </div>
       {% endfor %}
     </div>
-    {% if site.tools %}<p class="tools"><b>개발 도구</b> {{ site.tools }}</p>{% endif %}
+    <dl class="tdomain">
+      {% for name, where in site.domain %}<div><dt>{{ name }}</dt><dd>{{ where }}</dd></div>{% endfor %}
+      {% if site.tools %}<div><dt>AI 코딩 도구</dt><dd>{{ site.tools }}</dd></div>{% endif %}
+    </dl>
+    <p class="tcredit">로고: <a href="https://simpleicons.org">Simple Icons</a>(CC0). Android·Git 로고는 CC BY 3.0, Vue.js 로고는 CC BY-NC-SA 4.0. 상표는 각 소유자의 것입니다. 공식 로고가 없는 기술은 이름만 적었습니다.</p>
   </div>
 </section>
 
@@ -145,7 +160,8 @@
       {% for a in site.activities %}
       <article class="act">
         {% if a.photo %}
-        <div class="photo">{{ img(a.photo, a.title ~ " 사진") }}</div>
+        <figure class="photo{% if a.photo_fit == 'contain' %} contain{% endif %}"><a href="{{ root }}{{ a.photo }}">{{ img(a.photo, a.title ~ " 사진") }}</a></figure>
+        {% if a.photo_cap %}<p class="pcap">{{ a.photo_cap }}</p>{% endif %}
         {% elif draft %}
         <div class="photo slot">사진 자리 · {{ a.photo_slot }}</div>
         {% endif %}

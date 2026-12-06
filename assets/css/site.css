@@ -420,3 +420,45 @@ section[id], tr[id], article[id] { scroll-margin-top: 80px; }
 @media print {
   .site-head, .site-foot, .toc, .pnav { display: none; }
 }
+
+/* 기술 (tech.yaml) — 로고+이름, 분류별 카드. 숙련도 표시는 두지 않는다 */
+.sec-head .sec-sub { max-width: 560px; text-align: right; font-size: 14.5px; line-height: 1.6; word-break: keep-all; }
+.tech { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.tcat { background: #fff; border-radius: var(--r2); box-shadow: var(--shadow); padding: 20px 22px 18px; }
+.tcat h3 { font-size: 16px; margin-bottom: 10px; color: var(--accent-ink); }
+.tmain { list-style: none; margin: 0; padding: 0; }
+.tmain li { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.tmain li:first-child { border-top: 0; }
+.tname { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); font-size: 15px; }
+.tname img, .tnoicon { width: 20px; height: 20px; flex: none; object-fit: contain; }
+.tnoicon { position: relative; }
+.tnoicon::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--line-2); }
+.tuse { font-size: 14px; color: var(--sub); word-break: keep-all; }
+.tuse a { color: var(--sub); text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.tuse a:hover { color: var(--accent-ink); }
+.tmore { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; }
+.tmore .lbl { color: var(--sub); margin-right: 4px; }
+.tchip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: var(--soft); color: var(--ink); }
+.tchip img { width: 14px; height: 14px; }
+.tdomain { margin: 22px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tdomain div { font-size: 14.5px; }
+.tdomain dt { font-weight: 600; color: var(--ink); }
+.tdomain dd { margin: 2px 0 0; color: var(--sub); }
+.tcredit { margin-top: 16px; font-size: 12.5px; color: var(--sub); }
+.tcredit a { color: var(--sub); }
+.tlabel { font-size: 14px; color: var(--sub); margin: 0 0 8px; }
+.pchips { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pchips li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 14.5px; }
+.pchips li img { width: 16px; height: 16px; }
+.pchips.team li { background: var(--soft); border-color: transparent; color: var(--sub); }
+/* 활동 사진 */
+.act figure.photo { margin: -22px -22px 0; }
+.act figure.photo a { display: block; height: 100%; }
+.act figure.photo.contain { background: #24262a; }
+.act figure.photo.contain img { object-fit: contain; }
+.act .pcap { font-size: 13px; color: var(--sub); margin-top: -2px; }
+@media (max-width: 860px) {
+  .tech, .tdomain { grid-template-columns: minmax(0, 1fr); }
+  .sec-head .sec-sub { text-align: left; }
+  .tmain li { grid-template-columns: 1fr; gap: 2px; }
+}

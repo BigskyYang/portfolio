@@ -35,26 +35,29 @@
 - **[{{ p.name }}]({{ site.url }}/projects/{{ p.slug }}/)** <sub>{{ p.when_short }} · {{ p.team }}</sub><br>{{ p.role }}<br><sub>{{ p.result }}</sub>
 {%- endfor %}
 
-<sub>SSAFY 팀 프로젝트(BATANG, 빌리지, Draft-Go, 머니빈)의 코드는 SSAFY 저장소에 있어 공개하지 않고, 웹 포트폴리오에 화면과 맡은 일을 정리했습니다. AI 사주 서비스는 출시 준비 중이라 소스를 공개하지 않습니다.</sub>
+<sub>SSAFY 팀 프로젝트(BATANG, BILLAGE, Draft-Go, 머니빈)의 코드는 SSAFY 저장소에 있어 공개하지 않고, 웹 포트폴리오에 화면과 맡은 일을 정리했습니다. AI 사주 서비스는 출시 준비 중이라 소스를 공개하지 않습니다.</sub>
 
 <br>
 
 ## 기술
-{% for g in site.skills %}
-**{{ g.group }}**{% if g.badges %}<br>
-{% for b in g.badges %}<img src="https://img.shields.io/badge/{{ b[0]|replace('-','--')|replace(' ','_') }}-{{ b[1] }}?style=flat-square{% if b[2] %}&logo={{ b[2] }}&logoColor=white{% endif %}" alt="{{ b[0] }}"> {% endfor %}{% endif %}
-
-<details><summary>쓴 곳</summary>
-{% for name, where in g["items"] %}
-- {{ name }}: {{ where }}
-{%- endfor %}
+<sub>프로젝트에서 직접 쓴 기술만 적었습니다. 팀원이 맡은 기술은 각 프로젝트 페이지에 따로 적었습니다.</sub>
+{% for c in site.tech_cats %}
+**{{ c.name }}**<br>
+{% for x in c.main %}<img src="https://img.shields.io/badge/{{ x.name|replace('-','--')|replace(' ','_') }}-{{ x.color }}?style=flat-square{% if x.icon %}&logo={{ x.icon }}&logoColor={{ x.logo_color or 'white' }}{% endif %}" alt="{{ x.name }}"> {% endfor %}{% if c.more %}<br><sub>함께 쓴 것: {% for x in c.more %}{{ x.name }}{% if not loop.last %} · {% endif %}{% endfor %}</sub>{% endif %}
+{% endfor %}
+<details><summary>기술별로 쓴 프로젝트</summary>
+{% for c in site.tech_cats %}{% for x in c.main + c.more if x.projects %}
+- {{ x.name }}: {% for p in x.projects %}{{ p.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+{%- endfor %}{% endfor %}
 
 </details>
+
+{% for name, where in site.domain %}**{{ name }}** {{ where }}<br>
 {% endfor %}
 {% if site.algo %}**알고리즘** {{ site.algo }}
 
 {% endif -%}
-{% if site.tools %}**개발 도구** {{ site.tools }}
+{% if site.tools %}**AI 코딩 도구** {{ site.tools }}
 
 {% endif -%}
 <br>

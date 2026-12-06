@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/site.css?v=202612061618">
+<link rel="stylesheet" href="assets/css/site.css?v=202612061819">
 </head>
 <body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -49,7 +49,7 @@
       </div>
     </div>
     <figure class="portrait">
-      <span class="frame"><img src="assets/profile.webp" alt="양대천 사진" width="300" height="400"></span>
+      <span class="frame"><img src="assets/profile.webp" alt="양대천 사진" width="600" height="800"></span>
     </figure>
   </div>
 </section>
@@ -110,16 +110,16 @@
         </div>
       </a>
       
-      <a class="pcard" href="projects/batang/" style="--tb: #f4f6f8">
+      <a class="pcard" href="projects/batang/" style="--tb: #f4f5fa">
         
-        <div class="thumb">
-          <img src="assets/img/projects/batang-diagram.webp" alt="BATANG 화면" width="1120" height="700" loading="lazy" decoding="async">
+        <div class="thumb fit">
+          <img src="assets/img/projects/batang/llm-chat.webp" alt="BATANG 화면" width="1600" height="669" loading="lazy" decoding="async">
         </div>
         
         <div class="body">
           <p class="ctx"><span class="num">04</span>2026.05 · 7인 팀 · SSAFY 2학기 자율 프로젝트</p>
           <h3>BATANG</h3>
-          <p class="what">건축주와 건축가가 설계 변경을 주고받는 웹 플랫폼입니다. 건축주가 말로 남긴 변경 요청을 도면에 반영합니다.</p>
+          <p class="what">설계자와 건축주를 잇는 실시간 건축 설계 통합 플랫폼입니다. 말로 남긴 변경 요청을 검증해 도면에 반영합니다.</p>
           <p class="role"><b>맡은 일</b> LLM 변경 요청 구조화, 검증 후 도면 반영</p>
           <p class="one">&#34;거실에 창문 달아줘&#34;처럼 층이 빠진 요청은 어느 층인지 다시 묻고, 경계를 벗어나거나 겹치는 배치는 Shapely로 걸러 도면에 반영하는 부분을 맡았습니다.</p>
           <span class="status muted">SSAFY 자율 프로젝트 우수상(팀) · 코드 비공개</span>
@@ -214,7 +214,7 @@
         
         <tr id="p-billage">
           <td class="when">2026.03 – 04</td>
-          <td class="name"><a href="projects/billage/">빌리지</a><span>기획·서비스 설계, Kotlin Android 화면, 발표</span></td>
+          <td class="name"><a href="projects/billage/">BILLAGE</a><span>기획·서비스 설계, Kotlin Android 화면(프론트엔드 리더), 발표</span></td>
           <td class="org">SSAFY 2학기 특화 프로젝트 (핀테크)</td>
           <td class="team">6인 팀</td>
           <td class="res">완료 (배포는 팀원)<span>코드 비공개(SSAFY) · 화면 공개</span></td>
@@ -244,32 +244,183 @@
 <section id="skills" class="section soft" aria-labelledby="skills-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="skills-title">기술과 쓴 곳</h2>
+      <h2 id="skills-title">기술</h2>
+      <p class="sec-sub">프로젝트에서 직접 쓴 기술만 적었습니다. 이름 옆은 그 기술을 쓴 프로젝트입니다. 팀원이 맡은 기술은 각 프로젝트 상세에 따로 적었습니다.</p>
     </div>
-    <div class="skills">
+    <div class="tech">
       
-      <div class="skill">
-        <h3>데이터 분석</h3>
-        <ul><li><b>Python · pandas</b><span>OLFLOW 입출차 기록 정제, 정Check 격자 결합, NBTI 군집 결과 검증</span></li><li><b>scikit-learn · LightGBM</b><span>NBTI 7유형 비교안과 군집 결과 검증, OLFLOW 출차량 예보 비교</span></li><li><b>GeoPandas · 공간 데이터</b><span>정Check 상가 점 자료를 500m 격자에 결합</span></li><li><b>SQL</b><span>SQLD 취득, 프로그래머스 SQL 57문제</span></li></ul>
+      <div class="tcat">
+        <h3>언어</h3>
+        <ul class="tmain">
+          
+          <li>
+            <span class="tname"><img src="assets/icons/python.svg" alt="" width="20" height="20">Python</span>
+            <span class="tuse"><a href="projects/olflow/">OLFLOW</a>, <a href="projects/nbti/">NBTI 영양 유형 검사</a>, <a href="projects/saju/">AI 사주 풀이 서비스</a>, <a href="projects/batang/">BATANG</a> 외 3개</span>
+          </li>
+          
+          <li>
+            <span class="tname"><img src="assets/icons/typescript.svg" alt="" width="20" height="20">TypeScript</span>
+            <span class="tuse"><a href="projects/olflow/">OLFLOW</a>, <a href="projects/saju/">AI 사주 풀이 서비스</a>, <a href="projects/chaeum/">채움</a></span>
+          </li>
+          
+          <li>
+            <span class="tname"><span class="tnoicon" aria-hidden="true"></span>SQL</span>
+            <span class="tuse">SQLD, 프로그래머스 SQL 57문제</span>
+          </li>
+          
+          <li>
+            <span class="tname"><img src="assets/icons/kotlin.svg" alt="" width="20" height="20">Kotlin</span>
+            <span class="tuse"><a href="projects/billage/">BILLAGE</a></span>
+          </li>
+          
+        </ul>
+        
       </div>
       
-      <div class="skill">
-        <h3>서비스 개발</h3>
-        <ul><li><b>React · TypeScript</b><span>AI 사주 웹, OLFLOW 화면 3종, NBTI, 채움 시제품, Draft-Go</span></li><li><b>Python 백엔드</b><span>AI 사주 FastAPI 서버, 머니빈 Django</span></li><li><b>Vue.js</b><span>머니빈 프론트엔드</span></li><li><b>Kotlin Android</b><span>빌리지 화면, Keystore와 생체인증</span></li></ul>
+      <div class="tcat">
+        <h3>데이터 분석·머신러닝</h3>
+        <ul class="tmain">
+          
+          <li>
+            <span class="tname"><img src="assets/icons/pandas.svg" alt="" width="20" height="20">pandas</span>
+            <span class="tuse"><a href="projects/olflow/">OLFLOW</a>, <a href="projects/nbti/">NBTI 영양 유형 검사</a>, <a href="projects/jeongcheck/">대구 정Check</a>, <a href="projects/chaeum/">채움</a> 외 1개</span>
+          </li>
+          
+          <li>
+            <span class="tname"><img src="assets/icons/scikitlearn.svg" alt="" width="20" height="20">scikit-learn</span>
+            <span class="tuse"><a href="projects/nbti/">NBTI 영양 유형 검사</a></span>
+          </li>
+          
+          <li>
+            <span class="tname"><span class="tnoicon" aria-hidden="true"></span>LightGBM</span>
+            <span class="tuse"><a href="projects/olflow/">OLFLOW</a></span>
+          </li>
+          
+          <li>
+            <span class="tname"><img src="assets/icons/geopandas.svg" alt="" width="20" height="20">GeoPandas</span>
+            <span class="tuse"><a href="projects/jeongcheck/">대구 정Check</a></span>
+          </li>
+          
+        </ul>
+        
+        <p class="tmore"><span class="lbl">함께 쓴 것</span><span class="tchip" title="법인 고객 거래 위축 신호 분석"><img src="assets/icons/numpy.svg" alt="" width="14" height="14">NumPy</span><span class="tchip" title="BATANG, 대구 정Check">Shapely</span><span class="tchip" title="법인 고객 거래 위축 신호 분석">matplotlib</span></p>
+        
       </div>
       
-      <div class="skill">
-        <h3>LLM 기능 개발</h3>
-        <ul><li><b>LLM API 연동</b><span>AI 사주 풀이 문장 작성, 머니빈 예·적금 상품 안내, Draft-Go 팀 분석</span></li><li><b>LLM 출력 구조화</b><span>BATANG 변경 요청을 Pydantic 필드로 고정, Draft-Go SWOT 형식</span></li><li><b>LLM 결과 검사</b><span>AI 사주 풀이 문장과 계산 결과 자동 대조</span></li></ul>
+      <div class="tcat">
+        <h3>LLM·생성형 AI</h3>
+        <ul class="tmain">
+          
+          <li>
+            <span class="tname"><span class="tnoicon" aria-hidden="true"></span>LLM API</span>
+            <span class="tuse"><a href="projects/olflow/">OLFLOW</a>, <a href="projects/saju/">AI 사주 풀이 서비스</a>, <a href="projects/batang/">BATANG</a>, <a href="projects/draftgo/">Draft-Go</a> 외 1개</span>
+          </li>
+          
+          <li>
+            <span class="tname"><img src="assets/icons/pydantic.svg" alt="" width="20" height="20">Pydantic</span>
+            <span class="tuse"><a href="projects/batang/">BATANG</a></span>
+          </li>
+          
+        </ul>
+        
+        <p class="tmore"><span class="lbl">함께 쓴 것</span><span class="tchip" title="BATANG">instructor</span><span class="tchip" title="AI 사주 풀이 서비스">이미지 생성 AI</span></p>
+        
       </div>
       
-      <div class="skill">
-        <h3>도메인</h3>
-        <ul><li><b>세무·회계</b><span>세무학 전공 (세법·회계·경제 과목)</span></li><li><b>금융 데이터</b><span>iM Digital Banker Academy 은행 제공 자료 팀 과제 (반출 제한, 내용 비공개)</span></li></ul>
+      <div class="tcat">
+        <h3>백엔드·데이터베이스</h3>
+        <ul class="tmain">
+          
+          <li>
+            <span class="tname"><img src="assets/icons/fastapi.svg" alt="" width="20" height="20">FastAPI</span>
+            <span class="tuse"><a href="projects/saju/">AI 사주 풀이 서비스</a>, <a href="projects/batang/">BATANG</a></span>
+          </li>
+          
+          <li>
+            <span class="tname"><img src="assets/icons/django.svg" alt="" width="20" height="20">Django</span>
+            <span class="tuse"><a href="projects/moneybean/">머니빈</a></span>
+          </li>
+          
+        </ul>
+        
+        <p class="tmore"><span class="lbl">함께 쓴 것</span><span class="tchip" title="AI 사주 풀이 서비스"><img src="assets/icons/sqlite.svg" alt="" width="14" height="14">SQLite</span><span class="tchip" title="OLFLOW"><img src="assets/icons/upstash.svg" alt="" width="14" height="14">Upstash Redis</span><span class="tchip" title="AI 사주 풀이 서비스">skyfield</span></p>
+        
+      </div>
+      
+      <div class="tcat">
+        <h3>프론트엔드</h3>
+        <ul class="tmain">
+          
+          <li>
+            <span class="tname"><img src="assets/icons/react.svg" alt="" width="20" height="20">React</span>
+            <span class="tuse"><a href="projects/nbti/">NBTI 영양 유형 검사</a>, <a href="projects/saju/">AI 사주 풀이 서비스</a>, <a href="projects/jeongcheck/">대구 정Check</a>, <a href="projects/chaeum/">채움</a> 외 1개</span>
+          </li>
+          
+          <li>
+            <span class="tname"><img src="assets/icons/nextdotjs.svg" alt="" width="20" height="20">Next.js</span>
+            <span class="tuse"><a href="projects/olflow/">OLFLOW</a></span>
+          </li>
+          
+          <li>
+            <span class="tname"><img src="assets/icons/vuedotjs.svg" alt="" width="20" height="20">Vue.js</span>
+            <span class="tuse"><a href="projects/moneybean/">머니빈</a></span>
+          </li>
+          
+          <li>
+            <span class="tname"><img src="assets/icons/leaflet.svg" alt="" width="20" height="20">Leaflet</span>
+            <span class="tuse"><a href="projects/olflow/">OLFLOW</a>, <a href="projects/jeongcheck/">대구 정Check</a></span>
+          </li>
+          
+        </ul>
+        
+        <p class="tmore"><span class="lbl">함께 쓴 것</span><span class="tchip" title="AI 사주 풀이 서비스, 대구 정Check, 채움"><img src="assets/icons/vite.svg" alt="" width="14" height="14">Vite</span><span class="tchip" title="OLFLOW, NBTI 영양 유형 검사"><img src="assets/icons/tailwindcss.svg" alt="" width="14" height="14">Tailwind CSS</span><span class="tchip" title="OLFLOW, 대구 정Check">Recharts</span><span class="tchip" title="NBTI 영양 유형 검사, 채움"><img src="assets/icons/vitest.svg" alt="" width="14" height="14">Vitest</span><span class="tchip" title="Draft-Go">WebSocket</span></p>
+        
+      </div>
+      
+      <div class="tcat">
+        <h3>모바일</h3>
+        <ul class="tmain">
+          
+          <li>
+            <span class="tname"><img src="assets/icons/android.svg" alt="" width="20" height="20">Android</span>
+            <span class="tuse"><a href="projects/billage/">BILLAGE</a></span>
+          </li>
+          
+        </ul>
+        
+        <p class="tmore"><span class="lbl">함께 쓴 것</span><span class="tchip" title="BILLAGE">Android Keystore</span><span class="tchip" title="BILLAGE">BiometricPrompt</span></p>
+        
+      </div>
+      
+      <div class="tcat">
+        <h3>배포·협업</h3>
+        <ul class="tmain">
+          
+          <li>
+            <span class="tname"><img src="assets/icons/vercel.svg" alt="" width="20" height="20">Vercel</span>
+            <span class="tuse"><a href="projects/olflow/">OLFLOW</a>, <a href="projects/nbti/">NBTI 영양 유형 검사</a></span>
+          </li>
+          
+          <li>
+            <span class="tname"><img src="assets/icons/git.svg" alt="" width="20" height="20">Git</span>
+            <span class="tuse">모든 개인 프로젝트의 버전 관리</span>
+          </li>
+          
+          <li>
+            <span class="tname"><img src="assets/icons/github.svg" alt="" width="20" height="20">GitHub</span>
+            <span class="tuse">공개 저장소와 프로필 README 관리</span>
+          </li>
+          
+        </ul>
+        
       </div>
       
     </div>
-    <p class="tools"><b>개발 도구</b> Git·GitHub, Vercel, Claude Code, Codex</p>
+    <dl class="tdomain">
+      <div><dt>세무·회계</dt><dd>세무학 전공 (세법·회계·경제 과목)</dd></div><div><dt>금융 데이터</dt><dd>iM Digital Banker Academy 은행 제공 자료 팀 과제 (반출 제한, 내용 비공개)</dd></div>
+      <div><dt>AI 코딩 도구</dt><dd>Claude Code, Codex</dd></div>
+    </dl>
+    <p class="tcredit">로고: <a href="https://simpleicons.org">Simple Icons</a>(CC0). Android·Git 로고는 CC BY 3.0, Vue.js 로고는 CC BY-NC-SA 4.0. 상표는 각 소유자의 것입니다. 공식 로고가 없는 기술은 이름만 적었습니다.</p>
   </div>
 </section>
 
@@ -342,9 +493,45 @@
       
       <article class="act">
         
+        <figure class="photo"><a href="assets/img/activities/ca-broadcast.webp"><img src="assets/img/activities/ca-broadcast.webp" alt="SSAFY 반 자치회 사진" width="1200" height="676" loading="lazy" decoding="async"></a></figure>
+        <p class="pcap">SSAFY 로비 방송 촬영 (2026.01, 뒤쪽 사람 가림)</p>
+        
         <p class="when">2025.07 – 2026.06</p>
         <h3>SSAFY 반 자치회</h3>
         <p>서울 2반 자치회를 1년 동안 맡았습니다. 매달 동기 두세 명씩 돌아가며 만나 불편한 점을 듣고, 간식 구성과 반 행사, 학급비 쓰임에 반영했습니다. 2학기에는 교육생 전체 행사 기획 회의에 참여했습니다.</p>
+        
+      </article>
+      
+      <article class="act">
+        
+        <figure class="photo"><a href="assets/img/activities/ssafy-class.webp"><img src="assets/img/activities/ssafy-class.webp" alt="SSAFY 14기 반 동기들과 사진" width="1200" height="900" loading="lazy" decoding="async"></a></figure>
+        <p class="pcap">다른 분들 얼굴은 가렸습니다.</p>
+        
+        <p class="when">2025.11</p>
+        <h3>SSAFY 14기 반 동기들과</h3>
+        <p>1학기를 마칠 무렵 같은 반 동기들과 찍은 사진입니다.</p>
+        
+      </article>
+      
+      <article class="act">
+        
+        <figure class="photo"><a href="assets/img/activities/im-futsal.webp"><img src="assets/img/activities/im-futsal.webp" alt="iM Digital Banker Academy 동기 풋살 사진" width="1200" height="900" loading="lazy" decoding="async"></a></figure>
+        <p class="pcap">다른 분들 얼굴은 가렸습니다.</p>
+        
+        <p class="when">2026.11</p>
+        <h3>iM Digital Banker Academy 동기 풋살</h3>
+        <p>과정 동기들과 함께 풋살을 했습니다. 과정의 공식 행사가 아니라 동기들끼리 모인 자리입니다.</p>
+        
+      </article>
+      
+      <article class="act">
+        
+        <figure class="photo contain"><a href="assets/img/activities/blood-certs.webp"><img src="assets/img/activities/blood-certs.webp" alt="전혈 헌혈 20회 사진" width="900" height="1200" loading="lazy" decoding="async"></a></figure>
+        <p class="pcap">헌혈증서 20장 (생년월일과 증서 번호 가림)</p>
+        
+        <p class="when">2016 – 2026</p>
+        <h3>전혈 헌혈 20회</h3>
+        <p>2016년부터 대한적십자사에서 전혈 헌혈을 20회 했습니다.</p>
         
       </article>
       
@@ -354,14 +541,6 @@
         <h3>부총리 SSAFY 방문 교육생 간담회 참석</h3>
         <p>부총리 겸 기획재정부 장관이 SSAFY를 찾아 연 교육생 간담회에 참석했습니다. 자치회 교육생 사전 면담을 거쳐 참석자로 뽑혔고, 세무학을 전공하고 AI와 IT를 함께 공부하는 진로에 대해 질문하고 이야기를 나눴습니다.</p>
         <a class="src" href="https://www.etoday.co.kr/news/view/2512471">이투데이 사진 기사</a>
-      </article>
-      
-      <article class="act">
-        
-        
-        <h3>전혈 헌혈 20회</h3>
-        <p>대한적십자사에서 전혈 헌혈을 20회 했습니다.</p>
-        
       </article>
       
     </div>

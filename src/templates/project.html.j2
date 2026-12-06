@@ -89,7 +89,12 @@
     {% endfor %}
     <section class="psec" id="stack">
       <h2>기술</h2>
-      <p class="pstack">{{ p.stack|join(", ") }}</p>
+      <p class="tlabel">{% if p.team_stack %}제가 쓴 기술{% else %}쓴 기술{% endif %}</p>
+      <ul class="pchips">{% for t in p.stack_items %}<li>{% if t.icon %}<img src="{{ root }}assets/icons/{{ t.icon }}.svg" alt="" width="16" height="16">{% endif %}{{ t.label }}</li>{% endfor %}</ul>
+      {% if p.team_stack %}
+      <p class="tlabel">팀 시스템 (팀원이 맡은 부분 포함)</p>
+      <ul class="pchips team">{% for n in p.team_stack %}<li>{{ n }}</li>{% endfor %}</ul>
+      {% endif %}
       {% if p.source %}<p class="pstack">자료 출처: {{ p.source }}</p>{% endif %}
     </section>
   </div>

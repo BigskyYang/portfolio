@@ -16,7 +16,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=202612061618">
+<link rel="stylesheet" href="../../assets/css/site.css?v=202612061819">
 </head>
 <body class="d-b">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -62,7 +62,7 @@
 
 <div class="wrap pbody">
   <nav class="toc" aria-label="이 페이지 목차">
-    <a href="#model">예보 모델 비교와 선택</a><a href="#decisions">데이터를 보며 내린 판단</a><a href="#screens">관객·운영자 화면</a><a href="#role">한 일</a>
+    <a href="#model">예보 모델 비교와 선택</a><a href="#decisions">데이터를 보며 내린 판단</a><a href="#screens">관객·운영자 화면</a><a href="#role">한 일</a><a href="#chat">안내 챗봇과 화면 동기화</a>
     <a href="#stack">기술</a>
   </nav>
   <div>
@@ -115,9 +115,18 @@
       
     </section>
     
+    <section class="psec" id="chat">
+      <h2>안내 챗봇과 화면 동기화</h2>
+      
+        <ul><li>관객 질문에는 FAQ와 예보 자료를 BM25로 먼저 찾고, 찾은 내용을 LLM(Claude API)에 넘겨 답하게 하는 안내 챗봇을 붙였습니다.</li><li>운영자의 승인 상태는 Upstash Redis에 두어 로비·관객·운영 화면끼리 공유했습니다.</li></ul>
+      
+    </section>
+    
     <section class="psec" id="stack">
       <h2>기술</h2>
-      <p class="pstack">Python, pandas, LightGBM, Next.js, TypeScript, Leaflet, Recharts, 공공데이터 API</p>
+      <p class="tlabel">쓴 기술</p>
+      <ul class="pchips"><li><img src="../../assets/icons/python.svg" alt="" width="16" height="16">Python</li><li><img src="../../assets/icons/pandas.svg" alt="" width="16" height="16">pandas</li><li>LightGBM</li><li><img src="../../assets/icons/nextdotjs.svg" alt="" width="16" height="16">Next.js</li><li><img src="../../assets/icons/typescript.svg" alt="" width="16" height="16">TypeScript</li><li><img src="../../assets/icons/tailwindcss.svg" alt="" width="16" height="16">Tailwind CSS</li><li><img src="../../assets/icons/leaflet.svg" alt="" width="16" height="16">Leaflet</li><li>Recharts</li><li>Claude API</li><li><img src="../../assets/icons/upstash.svg" alt="" width="16" height="16">Upstash Redis</li><li><img src="../../assets/icons/vercel.svg" alt="" width="16" height="16">Vercel</li><li>공공데이터 API</li></ul>
+      
       
     </section>
   </div>

@@ -78,7 +78,7 @@ td.w { white-space: nowrap; color: var(--sub); }
 .compact .one { font-size: 9.4pt; }
 .compact .psec { margin-bottom: 5pt; }
 .compact .flow li { font-size: 8.6pt; padding: 2pt 0; }
-.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 5pt 12pt; font-size: 8.7pt; line-height: 1.5; }
+.acts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5pt 10pt; font-size: 8.5pt; line-height: 1.5; }
 .guide { margin-top: 9pt; border: 1px solid var(--line); border-radius: 4pt; padding: 8pt 10pt; background: var(--soft); }
 .guide h2 { font-size: 10.5pt; margin-bottom: 4pt; }
 .guide ol { list-style: none; margin: 0; padding: 0; }
@@ -117,6 +117,14 @@ td.w { white-space: nowrap; color: var(--sub); }
 .tools { font-size: 8.4pt; color: var(--sub); margin-top: 4pt; }
 .act b { color: var(--ink); }
 .act .when { color: var(--sub); font-size: 8.4pt; }
+.ti { white-space: nowrap; margin-right: 6pt; }
+.ti img { display: inline-block; width: 8.5pt; height: 8.5pt; vertical-align: -1.2pt; margin-right: 2.5pt; }
+.sk .ti { font-weight: 600; color: var(--ink); }
+.sk .tm { color: var(--sub); }
+.rows.tgrid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; }
+.rows.tgrid li { grid-template-columns: 27mm 1fr; font-size: 8.6pt; padding: 2pt 0; line-height: 1.4; align-items: start; }
+.rows.tgrid .sk { line-height: 1.4; }
+.rows.tgrid li.wide { grid-column: 1 / -1; }
 </style>
 </head>
 <body>
@@ -176,13 +184,14 @@ td.w { white-space: nowrap; color: var(--sub); }
     </div>
   </div>
   <h2 class="sec">기술</h2>
-  <ul class="rows">
-    {% for g in site.skills %}<li><span class="when">{{ g.group }}</span><span class="sk">{% for name, where in g["items"] %}<b>{{ name }}</b>: {{ where }}{% if not loop.last %} · {% endif %}{% endfor %}</span></li>{% endfor %}
-    {% if site.tools %}<li><span class="when">개발 도구</span><span class="sk">{{ site.tools }}</span></li>{% endif %}
+  <ul class="rows tgrid">
+    {% for c in site.tech_cats %}<li class="half"><span class="when">{{ c.name }}</span><span class="sk">{% for t in c.main %}<span class="ti">{% if t.icon %}<img src="{{ base }}assets/icons/{{ t.icon }}.svg" alt="">{% endif %}{{ t.name }}</span>{% endfor %}</span></li>{% endfor %}
+    {% if site.domain %}<li class="wide"><span class="when">분야 지식</span><span class="sk">{% for name, where in site.domain %}{{ name }}: {{ where }}{% if not loop.last %} · {% endif %}{% endfor %}</span></li>{% endif %}
+    {% if site.tools %}<li class="wide"><span class="when">AI 코딩 도구</span><span class="sk">{{ site.tools }}</span></li>{% endif %}
   </ul>
   <h2 class="sec">활동</h2>
   <div class="acts">
-    {% for a in site.activities %}<p class="act"><b>{{ a.title }}</b>{% if a.when %} <span class="when">· {{ a.when }}</span>{% endif %}<br>{{ a.body }}</p>{% endfor %}
+    {% for a in site.activities if a.print %}<p class="act"><b>{{ a.title }}</b>{% if a.when %} <span class="when">· {{ a.when }}</span>{% endif %}<br>{{ a.body }}</p>{% endfor %}
   </div>
 </section>
 
@@ -231,7 +240,7 @@ td.w { white-space: nowrap; color: var(--sub); }
     </div>
     {% endif %}
   {% endfor %}
-  <p class="stack">기술: {{ p.stack|join(", ") }}</p>
+  <p class="stack">핵심 기술: {% for t in p.stack_items if t.main %}<span class="ti">{% if t.icon %}<img src="{{ base }}assets/icons/{{ t.icon }}.svg" alt="">{% endif %}{{ t.label }}</span>{% endfor %}{% if p.team_stack %} · 팀 시스템(팀원 담당): {{ p.team_stack[:6]|join(", ") }}{% if p.team_stack|length > 6 %} 등{% endif %}{% endif %}</p>
   {% if p.source %}<p class="stack">자료 출처: {{ p.source }}</p>{% endif %}
 </section>
 {% endfor %}
@@ -250,14 +259,14 @@ td.w { white-space: nowrap; color: var(--sub); }
       <div><dt>결과 · 공개</dt><dd>{{ p.result }}</dd></div>
     </dl>
     {% if p.links %}<p class="links">{% for label, url in p.links %}<a href="{{ abs(url) }}">{{ label }}: {{ abs(url) | replace("https://", "") }}</a>{% endfor %}</p>{% endif %}
-    {% for s in p.sections if s.type in ["text", "list", "decisions"] %}
+    {% for s in p.sections if s.type in ["text", "list", "decisions"] and not s.print_skip %}
     <div class="psec"><h3>{{ s.title }}</h3>
       {% if s.type == "text" %}{% for para in s.paras %}<p>{{ para }}</p>{% endfor %}
       {% elif s.type == "list" %}<ul>{% for it in s["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
       {% else %}{% for d in s["items"] %}<div class="dec"><b>{{ d.h }}</b>{{ d.p }}</div>{% endfor %}{% endif %}
     </div>
     {% endfor %}
-    <p class="stack">기술: {{ p.stack|join(", ") }}</p>
+    <p class="stack">핵심 기술: {% for t in p.stack_items if t.main %}<span class="ti">{% if t.icon %}<img src="{{ base }}assets/icons/{{ t.icon }}.svg" alt="">{% endif %}{{ t.label }}</span>{% endfor %}{% if p.team_stack %} · 팀 시스템: {{ p.team_stack|join(", ") }}{% endif %}</p>
   </div>
   {% endfor %}
 </section>

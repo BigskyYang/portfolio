@@ -28,8 +28,8 @@ hero:
     - [자격, "ADsP, SQLD"]
 
 # 웹에서는 첫 화면이 아니라 '걸어온 길'에, PDF에서는 표지에 보인다
-# 개발 도구: 기술 목록과 분리해 한 줄로만 적는다
-tools: Git·GitHub, Vercel, Claude Code, Codex
+# 개발 도구(AI 코딩 도구): 기술 목록과 분리해 한 줄로만 적는다
+tools: Claude Code, Codex
 # 알고리즘 풀이 기록 (저장소가 비공개라 링크 없이 숫자만)
 algo: 프로그래머스 115문제 (Python 58, SQL 57 · 2026.07 – 2026.11)
 
@@ -81,13 +81,40 @@ certs:
 
 # 활동. photo가 비어 있으면 공개 빌드에서는 사진 칸 없이 글만 보이고,
 # --draft 빌드에서만 노란 사진 자리 표시가 보인다.
+# 사진은 PORTFOLIO_ASSETS/_processed 의 가림·EXIF 제거 사본에서 가져온다(원본은 저장소에 두지 않음).
+#   photo_fit: contain 이면 자르지 않고 전체를 보인다(세로 사진). photo_cap: 사진 아래 한 줄.
 activities:
   - id: ca
     when: "2025.07 – 2026.06"
     title: SSAFY 반 자치회
     body: 서울 2반 자치회를 1년 동안 맡았습니다. 매달 동기 두세 명씩 돌아가며 만나 불편한 점을 듣고, 간식 구성과 반 행사, 학급비 쓰임에 반영했습니다. 2학기에는 교육생 전체 행사 기획 회의에 참여했습니다.
-    photo: ""
+    photo: assets/img/activities/ca-broadcast.webp
+    photo_cap: SSAFY 로비 방송 촬영 (2026.01, 뒤쪽 사람 가림)
     photo_slot: 자치회 활동 사진 (4:3, 가로 1600px 이상)
+  - id: class
+    print: false
+    when: "2025.11"
+    title: SSAFY 14기 반 동기들과
+    body: 1학기를 마칠 무렵 같은 반 동기들과 찍은 사진입니다.
+    photo: assets/img/activities/ssafy-class.webp
+    photo_cap: 다른 분들 얼굴은 가렸습니다.
+    photo_slot: ""
+  - id: futsal
+    print: false
+    when: "2026.11"
+    title: iM Digital Banker Academy 동기 풋살
+    body: 과정 동기들과 함께 풋살을 했습니다. 과정의 공식 행사가 아니라 동기들끼리 모인 자리입니다.
+    photo: assets/img/activities/im-futsal.webp
+    photo_cap: 다른 분들 얼굴은 가렸습니다.
+    photo_slot: ""
+  - id: blood
+    when: "2016 – 2026"
+    title: 전혈 헌혈 20회
+    body: 2016년부터 대한적십자사에서 전혈 헌혈을 20회 했습니다.
+    photo: assets/img/activities/blood-certs.webp
+    photo_fit: contain
+    photo_cap: 헌혈증서 20장 (생년월일과 증서 번호 가림)
+    photo_slot: ""
   - id: meeting
     when: "2025.10"
     title: 부총리 SSAFY 방문 교육생 간담회 참석
@@ -95,36 +122,9 @@ activities:
     link: https://www.etoday.co.kr/news/view/2512471
     link_label: 이투데이 사진 기사
     photo: ""
-    photo_slot: 간담회 본인 사진 (4:3, 제3자 얼굴 동의 또는 흐림 처리)
-  - id: blood
-    when: ""
-    title: 전혈 헌혈 20회
-    body: 대한적십자사에서 전혈 헌혈을 20회 했습니다.
-    photo: ""
-    photo_slot: 헌혈증서 모음 사진 (4:3, 이름·번호 가림)
+    photo_slot: 기사 사진은 언론사 저작물이라 싣지 않음. 기사 링크만 둠
 
-skills:
-  - group: 데이터 분석
-    badges: [[Python, 3776AB, python], [pandas, 150458, pandas], [scikit-learn, F7931E, scikitlearn], [LightGBM, 2E7D32, ''], [GeoPandas, 139C5A, geopandas], [SQL, 4479A1, '']]
-    items:
-      - [Python · pandas, "OLFLOW 입출차 기록 정제, 정Check 격자 결합, NBTI 군집 결과 검증"]
-      - [scikit-learn · LightGBM, "NBTI 7유형 비교안과 군집 결과 검증, OLFLOW 출차량 예보 비교"]
-      - [GeoPandas · 공간 데이터, "정Check 상가 점 자료를 500m 격자에 결합"]
-      - [SQL, "SQLD 취득, 프로그래머스 SQL 57문제"]
-  - group: 서비스 개발
-    badges: [[React, 20232A, react], [TypeScript, 3178C6, typescript], [FastAPI, 009688, fastapi], [Django, 092E20, django], [Vue.js, 4FC08D, vuedotjs], [Kotlin, 7F52FF, kotlin]]
-    items:
-      - [React · TypeScript, "AI 사주 웹, OLFLOW 화면 3종, NBTI, 채움 시제품, Draft-Go"]
-      - [Python 백엔드, "AI 사주 FastAPI 서버, 머니빈 Django"]
-      - [Vue.js, "머니빈 프론트엔드"]
-      - [Kotlin Android, "빌리지 화면, Keystore와 생체인증"]
-  - group: LLM 기능 개발
-    badges: [[LLM API, 5A6270, ''], [Pydantic, E92063, pydantic]]
-    items:
-      - [LLM API 연동, "AI 사주 풀이 문장 작성, 머니빈 예·적금 상품 안내, Draft-Go 팀 분석"]
-      - [LLM 출력 구조화, "BATANG 변경 요청을 Pydantic 필드로 고정, Draft-Go SWOT 형식"]
-      - [LLM 결과 검사, "AI 사주 풀이 문장과 계산 결과 자동 대조"]
-  - group: 도메인
-    items:
-      - [세무·회계, "세무학 전공 (세법·회계·경제 과목)"]
-      - [금융 데이터, "iM Digital Banker Academy 은행 제공 자료 팀 과제 (반출 제한, 내용 비공개)"]
+# 기술 목록은 tech.yaml 로 옮겼다(웹·README·PDF 공용). 여기에는 로고로 나타낼 수 없는 분야 지식만 둔다.
+domain:
+  - [세무·회계, "세무학 전공 (세법·회계·경제 과목)"]
+  - [금융 데이터, "iM Digital Banker Academy 은행 제공 자료 팀 과제 (반출 제한, 내용 비공개)"]
