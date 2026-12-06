@@ -4,6 +4,7 @@
 # sections.type: text | list | decisions | flow | gallery
 
 - slug: saju
+  readme_sentence: 1
   name: AI 사주 풀이 서비스
   alias: 사주냥이
   featured: 3
@@ -92,11 +93,11 @@
       items:
         - h: 파일 하나로 받던 풀이를 웹에서 장별로
           p: 긴 PDF를 처음부터 끝까지 읽어야 했던 풀이를 웹에서 장별로 나눴습니다. 장마다 표지 그림, 한 줄 판결, 핵심 세 줄을 두고 이어 보기를 붙였습니다.
-          before: [assets/img/projects/saju/pdf-money.webp, PDF '돈' 장 첫 쪽, PDF의 '돈' 장 첫 쪽. 글 위주 구성]
+          before: [assets/img/projects/saju/pdf-money.webp, PDF '돈' 장 첫 쪽, PDF의 '돈' 장 첫 쪽. 글 위주 구성 (개선 전 방식 재현)]
           after: [assets/img/projects/saju/web-chapter.webp, 웹 '돈' 장 표지, 웹의 같은 장. 표지 그림과 진행 표시]
         - h: 글로 풀던 흐름을 그래프로
           p: 글로 설명하던 운의 흐름에 차트 라이브러리 없이 SVG로 만든 인생 그래프를 더했습니다. 오행 바퀴, 지표 레이더 등 시각화는 30여 종입니다.
-          before: [assets/img/projects/saju/pdf-flow.webp, PDF '운의 흐름' 장 본문, PDF의 '운의 흐름' 장 본문]
+          before: [assets/img/projects/saju/pdf-flow.webp, PDF '운의 흐름' 장 본문, PDF의 '운의 흐름' 장 본문 (개선 전 방식 재현)]
           after: [assets/img/projects/saju/web-graph.webp, 웹 인생 그래프 화면, 웹 인생 그래프. 나이별 높낮이와 제일 좋은·낮은 10년]
         - h: 서비스 분위기에 맞춰 캐릭터를 바꿨습니다
           p: 한복 입은 백호에서 점집의 검은 고양이로 바꿨습니다. 그림은 이미지 생성 AI로 만들었고, 방향을 정하고 고르는 일을 했습니다.
@@ -112,6 +113,8 @@
         - 사주 풀이는 재미와 자기 성찰을 위한 콘텐츠입니다. 과학적 타당성이나 예측 정확도를 주장하지 않습니다.
 
 - slug: olflow
+  readme_sentence: 1
+  readme_thumb_mode: fit
   name: OLFLOW
   featured: 1
   wide: true
@@ -221,6 +224,7 @@
           cap: 사업별 집계
 
 - slug: nbti
+  readme_sentence: 1
   name: NBTI 영양 유형 검사
   featured: 2
   when: "2026.10 – 11"
@@ -302,6 +306,7 @@
         - 은행이 반출을 제한한 자료로 진행한 과제입니다. 과정의 공개 허용 범위를 확인하기 전까지 분석 방법과 결론, 수치, 화면, 저장소는 싣지 않습니다.
 
 - slug: jeongcheck
+  readme_sentence: 2
   name: 대구 정Check
   featured: 5
   when: "2026.09"
@@ -350,6 +355,7 @@
           cap: 분석 결과 보고 화면
 
 - slug: batang
+  readme_sentence: 1
   name: BATANG
   featured: 4
   when: "2026.05"

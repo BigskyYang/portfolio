@@ -314,6 +314,14 @@ section[id], tr[id], article[id] { scroll-margin-top: 80px; }
   .pcard.wide .thumb { aspect-ratio: 16 / 9; min-height: 0; }
   #projects .sec-head { flex-direction: row; align-items: baseline; }
   .cmp .pair { gap: 10px; }
+  /* wide card: name and role above the image so they read on the first screen */
+  .pcard.wide .body { display: contents; }
+  .pcard.wide .ctx { order: -3; padding: 18px 20px 0; }
+  .pcard.wide h3 { order: -2; padding: 4px 20px 0; }
+  .pcard.wide .role { order: -1; margin: 0; padding: 4px 20px 16px; }
+  .pcard.wide .thumb { border-top: 1px solid var(--line); }
+  .pcard.wide .one { padding: 16px 20px 0; }
+  .pcard.wide .status { margin: 12px 20px 20px; }
 }
 
 /* print (PDF uses its own template; this only tidies browser printing) */

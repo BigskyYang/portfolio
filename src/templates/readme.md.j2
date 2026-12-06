@@ -22,7 +22,7 @@
 <sub><b>맡은 일</b> {{ p.role }}</sub>
 <br>
 <sub><a href="{{ site.url }}/projects/{{ p.slug }}/">상세</a>{% for label, url in p.links %} · <a href="{{ url if url.startswith('http') else site.url ~ url }}">{{ '저장소' if url.startswith('https://github.com') else label }}</a>{% endfor %} · {{ p.status }}</sub>
-<p>{{ p.card_one or p.one }}</p>
+<p>{{ p.readme_one }}</p>
 <a href="{{ site.url }}/projects/{{ p.slug }}/"><img src="assets/projects/{{ p.slug }}.webp" alt="{{ p.thumb_alt }}" width="100%"></a>
 </td>
 {%- endfor %}

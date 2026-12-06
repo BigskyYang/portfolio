@@ -11,6 +11,7 @@ src/content/*.yaml 하나를 읽어 다음을 만든다.
   python src/build.py --all       웹 + PDF + README
   python src/build.py --draft     사진 자리 표시가 보이는 비공개 미리보기 (_draft/ 에 생성, 커밋하지 않음)
 """
+import re
 import argparse
 import pathlib
 import shutil
@@ -39,7 +40,7 @@ def load():
     projects = yaml.safe_load((SRC / "content" / "projects.yaml").read_text(encoding="utf-8"))
     for p in projects:
         for k, v in {"wide": False, "alias": None, "card_one": None, "links": [], "thumb": None,
-                     "thumb_mode": "cover", "thumb_flow": [], "featured": None, "print_compact": False, "source": None,
+                     "thumb_mode": "cover", "readme_thumb_mode": None, "readme_sentence": None, "thumb_flow": [], "featured": None, "print_compact": False, "source": None,
                      "print_thumb": False, "thumb_alt": None, "print_shot": None}.items():
             p.setdefault(k, v)
         for s in p["sections"]:
@@ -179,6 +180,12 @@ def render_flow_thumb(p, dst):
 def build_readme():
     site, projects, featured, others = load()
     env = make_env(ROOT, "")
+    for p in featured:
+        text = p["card_one"] or p["one"]
+        if p["readme_sentence"]:
+            parts = [s if s.endswith(".") else s + "." for s in re.split(r"(?<=다\.)\s+", text.strip())]
+            text = parts[p["readme_sentence"] - 1]
+        p["readme_one"] = text
     md = env.get_template("readme.md.j2").render(site=site, projects=projects, featured=featured)
     while "\n\n\n" in md:
         md = md.replace("\n\n\n", "\n\n")
@@ -195,7 +202,13 @@ def build_readme():
             im = Image.open(ROOT / p["thumb"]).convert("RGB")
             w, h = im.size
             th = int(w * 10 / 16)
-            if p["thumb_mode"] == "contain":
+            mode = p["readme_thumb_mode"] or p["thumb_mode"]
+            if mode == "fit":  # 16:9 등 넓은 화면: 자르지 않고 위아래를 가장자리 색으로 채움
+                fill = im.getpixel((2, h - 2))
+                canvas = Image.new("RGB", (w, max(th, h)), fill)
+                canvas.paste(im, (0, (canvas.height - h) // 2))
+                im = canvas
+            elif mode == "contain":
                 im.thumbnail((w, th))
                 canvas = Image.new("RGB", (w, th), (245, 246, 244))
                 canvas.paste(im, ((w - im.width) // 2, (th - im.height) // 2))
