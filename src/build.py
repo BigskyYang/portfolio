@@ -12,7 +12,9 @@ src/content/*.yaml 하나를 읽어 다음을 만든다.
   python src/build.py --press     언론 보도 카드의 기사 메타데이터만 다시 확인한 뒤 웹 빌드
   python src/build.py --draft     사진 자리 표시가 보이는 비공개 미리보기 (_draft/ 에 생성, 커밋하지 않음)
 """
+import base64
 import re
+import urllib.parse
 import argparse
 import pathlib
 import shutil
@@ -73,9 +75,12 @@ def load():
         if not p["thumb_alt"]:
             p["thumb_alt"] = alts[0] if alts else p["name"] + " 화면"
     for a in site["activities"]:
-        for k in ("link", "link2", "photo_cap", "photo_fit"):
+        for k in ("link", "link2", "photo_cap", "photo_fit", "org", "body", "when"):
             a.setdefault(k, None)
         a.setdefault("print", True)
+        a.setdefault("snap", False)
+    site["acts_main"] = [a for a in site["activities"] if not a["snap"]]
+    site["acts_snap"] = [a for a in site["activities"] if a["snap"]]
     for a in site["awards"] + site["certs"]:
         a.setdefault("link", None)
         a.setdefault("note", None)
@@ -127,9 +132,20 @@ def load_tech(site, projects):
         t.setdefault("note", None)
         t.setdefault("alias", [])
         t.setdefault("logo_color", None)
+        t.setdefault("badge_logo", None)
         t["projects"] = []
         if t["icon"] and not (ROOT / "assets" / "icons" / f"{t['icon']}.svg").exists():
             raise FileNotFoundError(f"로고 없음: {t['icon']}")
+        # README 배지 로고: shields.io 내장 아이콘(Simple Icons 이름) 또는 저장소 SVG를 흰색으로 바꾼 data URI
+        if t["badge_logo"] == "local":
+            svg = (ROOT / "assets" / "icons" / f"{t['icon']}.svg").read_text(encoding="utf-8")
+            svg = re.sub(r'(fill|stroke)="#[0-9A-Fa-f]{3,6}"', r'="#ffffff"', svg)
+            uri = "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+            t["badge_logo_param"] = "&logo=" + urllib.parse.quote(uri, safe=":;,")
+        elif t["icon"]:
+            t["badge_logo_param"] = f"&logo={t['icon']}&logoColor={t['logo_color'] or 'white'}"
+        else:
+            t["badge_logo_param"] = ""
         for n in [t["name"], *t["alias"]]:
             assert n not in by_name, f"기술 이름 중복: {n}"
             by_name[n] = t
@@ -154,7 +170,7 @@ def load_tech(site, projects):
     cats = []
     for c in data["categories"]:
         items = [t for t in data["tech"] if t["cat"] == c["id"] and not t["hide"]]
-        cats.append({"id": c["id"], "name": c["name"], "items": items,
+        cats.append({"id": c["id"], "name": c["name"], "group": c.get("group", "skill"), "items": items,
                      "main": [t for t in items if t["main"]], "more": [t for t in items if not t["main"]]})
     site["tech_cats"] = cats
 

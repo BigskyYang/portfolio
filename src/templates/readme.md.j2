@@ -44,7 +44,7 @@
 <table>
 {%- for c in site.tech_cats if c.main %}
 <tr><th align="left" width="150"><sub>{{ c.name }}</sub></th><td>
-{%- for x in c.main %}<img src="https://img.shields.io/badge/{{ x.name|replace('-','--')|replace(' ','_') }}-{{ x.color }}?style=flat-square{% if x.icon %}&logo={{ x.icon }}&logoColor={{ x.logo_color or 'white' }}{% endif %}" alt="{{ x.name }}"> {% endfor -%}
+{%- for x in c.main %}<img src="https://img.shields.io/badge/{{ x.name|replace('-','--')|replace(' ','_') }}-{{ x.color }}?style=flat-square{{ x.badge_logo_param }}" alt="{{ x.name }}"> {% endfor -%}
 </td></tr>
 {%- endfor %}
 </table>

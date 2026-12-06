@@ -20,7 +20,7 @@ hero:
   heading: 안녕하세요, 양대천입니다.
   intro:
     - 세무학을 전공하고 SSAFY 14기에서 소프트웨어 개발을 배워 우수 수료했습니다.
-    - 지금은 iM Digital Banker Academy에서 데이터 분석을 공부하며, 데이터를 분석하고 그 결과를 웹 서비스로 만드는 프로젝트를 하고 있습니다.
+    - 지금은 iM Digital Banker Academy에서 데이터 분석을 공부하며, 분석 결과를 웹 서비스로 만드는 프로젝트를 하고 있습니다.
   facts:
     - [교육, "SSAFY 14기 우수 수료 (2026.06) · iM Digital Banker Academy 수강 중"]
     - [전공, "서울시립대학교 세무학과 (2024.08 졸업)"]
@@ -42,9 +42,9 @@ algo_detail:
 
 # 짧은 경로 이야기 (About)
 story:
-  - 세무사·회계사 시험을 준비하던 때 투자를 시작하면서 기술적 분석을 공부했습니다. 감정에 흔들리지 않는 매매를 해 보고 싶어 이동평균, RSI, 볼린저 밴드로 매매 신호를 만들고 거래소 API로 자동 주문하는 프로그램을 독학으로 만들었습니다. 처음 해 본 개발이었고, 제대로 배우고 싶어 SSAFY에 지원했습니다.
-  - SSAFY 14기에서 1년 동안 Python, Django·Vue, React, Kotlin으로 팀 프로젝트 네 개를 했고, 그중 두 개가 우수상을 받았습니다. 같은 기간 반 자치회를 맡았습니다.
-  - 수료 후에는 iM Digital Banker Academy에서 데이터 분석을 배우며 공공데이터 공모전과 팀 과제를 하고 있고, 따로 AI 사주 서비스를 개인 프로젝트로 만들고 있습니다. 세무학 전공과 새로 배운 기술을 함께 쓸 수 있는 일을 찾고 있습니다.
+  - 세무학을 전공하고 세무사·회계사 시험을 준비하던 중 투자를 시작하며 기술적 분석을 공부했습니다. 이동평균, RSI, 볼린저 밴드로 매매 신호를 만들고 거래소 API로 자동 주문하는 프로그램을 독학으로 만든 것이 첫 개발 경험이었고, 개발을 체계적으로 배우기 위해 SSAFY에 지원했습니다.
+  - SSAFY 14기에서 1년 동안 Python, Django·Vue, React, Kotlin으로 팀 프로젝트 네 개를 했고, 그중 두 개가 우수상을 받았습니다.
+  - 수료 후에는 iM Digital Banker Academy에서 데이터 분석을 배우며 공공데이터 공모전과 팀 과제를 하고, 개인 프로젝트로 AI 사주 풀이 서비스를 만들고 있습니다. 세무학 전공과 데이터 분석, AI 활용을 함께 살릴 수 있는 일을 찾고 있습니다.
 
 education:
   - when: "2026.08 – 2027.02"
@@ -92,42 +92,46 @@ certs:
 # --draft 빌드에서만 노란 사진 자리 표시가 보인다.
 # 사진은 PORTFOLIO_ASSETS/_processed 의 가림·EXIF 제거 사본에서 가져온다(원본은 저장소에 두지 않음).
 #   photo_fit: contain 이면 자르지 않고 전체를 보인다(세로 사진). photo_cap: 사진 아래 한 줄.
+#   snap: true 면 카드가 아니라 활동 아래 작은 사진 줄에 사진과 한 줄 설명만 보인다(단체사진 등 일상 기록).
+#   body는 비워도 된다. 활동명·날짜·기관·사진으로 충분하면 문장을 붙이지 않는다.
 activities:
   - id: ca
     when: "2025.07 – 2026.06"
-    title: SSAFY 서울 2반 자치회
-    body: 1년 동안 반 동기들의 이야기를 듣고 반 운영에 반영하는 역할을 맡았습니다. 매달 두세 명씩 돌아가며 만나 불편한 점을 듣고 간식, 반 행사, 학급비 쓰임을 정했습니다. 2학기에는 교육생 전체 행사 기획 회의에도 참여했습니다.
+    org: SSAFY 14기 서울 2반
+    title: SSAFY 자치회 (CA)
+    body: 교육생 의견 수렴과 학급 운영, 행사 기획을 맡았습니다. 매달 교육생 두세 명과 면담해 간식, 반 행사, 학급비 사용을 정했고, 2학기에는 교육생 전체 행사 기획 회의에 참여했습니다.
     photo: assets/img/activities/ca-broadcast.webp
     photo_cap: SSAFY 로비 방송 촬영 (2026.01)
     photo_slot: 자치회 활동 사진 (4:3, 가로 1600px 이상)
-  - id: class
-    print: false
-    when: "2025.11"
-    title: 1년을 함께한 SSAFY 서울 2반
-    body: 자치회를 맡았던 반입니다. 1학기를 마칠 무렵 반 동기들과 함께 찍었습니다.
-    photo: assets/img/activities/ssafy-class.webp
-    photo_slot: ""
-  - id: futsal
-    print: false
-    when: "2026.11"
-    title: 새 과정에서도 동기들과 함께
-    body: iM Digital Banker Academy 과정 동기들과 풋살을 했습니다. 새로 만난 사람들과도 금방 어울리는 편입니다.
-    photo: assets/img/activities/im-futsal.webp
-    photo_slot: ""
+  - id: meeting
+    when: "2025.10"
+    title: 경제부총리 SSAFY 교육생 간담회
+    body: 세무학과 AI·IT를 함께 공부하는 진로에 관해 질문하고 의견을 나눴습니다.
+    photo: ""
+    photo_slot: 활동 사진 칸은 두지 않음. 관련 기사는 아래 press 묶음이 이 카드 안에 링크 미리보기로 붙는다
   - id: blood
     when: ""
+    org: 대한적십자사
     title: 전혈 헌혈 20회
-    body: 대한적십자사에서 전혈 헌혈을 20회 했습니다. 몇 년에 걸쳐 꾸준히 이어 온 일입니다.
+    body: ""
     photo: assets/img/activities/blood-certs.webp
     photo_fit: contain
     photo_cap: 헌혈증서 20장
     photo_slot: ""
-  - id: meeting
-    when: "2025.10"
-    title: 부총리 SSAFY 방문 교육생 간담회 참석
-    body: 자치회 교육생 사전 면담을 거쳐 참석자로 뽑혔습니다. 부총리에게 세무학을 전공하고 AI와 IT를 함께 공부하는 진로에 대해 질문하고 이야기를 나눴습니다.
-    photo: ""
-    photo_slot: 활동 사진 칸은 두지 않음. 관련 기사는 아래 press 묶음이 이 카드 안에 링크 미리보기로 붙는다
+  - id: class
+    snap: true
+    print: false
+    title: SSAFY 서울 2반
+    photo_cap: 2025.11 · 1학기 단체사진
+    photo: assets/img/activities/ssafy-class.webp
+    photo_slot: ""
+  - id: futsal
+    snap: true
+    print: false
+    title: iM Digital Banker Academy
+    photo_cap: 2026.11 · 과정 동기들과 풋살
+    photo: assets/img/activities/im-futsal.webp
+    photo_slot: ""
 
 # 기사 링크 미리보기. 따로 구역을 두지 않고 activity(활동 id) 또는 award(수상 what) 항목 안에 붙는다.
 # 제목·날짜·아이콘·공유용 그림 주소는 `python src/build.py --press`(또는 --all)가 기사 쪽 메타데이터를 읽어
@@ -137,7 +141,7 @@ activities:
 # group의 title/note는 PDF 목록에만 쓰인다(웹에서는 활동·수상 설명을 되풀이하지 않음).
 press:
   - when: "2025.10"
-    title: 부총리 SSAFY 방문 교육생 간담회
+    title: 경제부총리 SSAFY 교육생 간담회
     activity: meeting
     items:
       - url: https://www.mofe.go.kr/nw/mosfnw/photoDetail.do?searchNttId1=MOSF_000000000075477&menuNo=4010400

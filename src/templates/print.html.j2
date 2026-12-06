@@ -208,7 +208,7 @@ td.w { white-space: nowrap; color: var(--sub); }
   </ul>
   <h2 class="sec">활동</h2>
   <div class="acts">
-    {% for a in site.activities if a.print %}<p class="act"><b>{{ a.title }}</b>{% if a.when %} <span class="when">· {{ a.when }}</span>{% endif %}<br>{{ a.body }}</p>{% endfor %}
+    {% for a in site.activities if a.print %}<p class="act"><b>{{ a.title }}</b>{% if a.when %} <span class="when">· {{ a.when }}</span>{% endif %}{% if a.org %} <span class="when">· {{ a.org }}</span>{% endif %}{% if a.body %}<br>{{ a.body }}{% endif %}</p>{% endfor %}
   </div>
 
 </section>

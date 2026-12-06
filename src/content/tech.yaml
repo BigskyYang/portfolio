@@ -1,11 +1,12 @@
 # 기술 목록: 웹(기술 구역·상세 페이지), GitHub README 배지, PDF가 모두 이 파일을 읽는다.
 #
-# 여기에는 '내가 직접 쓴 기술'만 넣는다. 팀원이 맡은 기술은 projects.yaml의 team_stack에만 적는다.
+# 여기에는 내가 쓴 기술만 넣는다. 팀원이 맡은 기술은 projects.yaml의 team_stack에만 적는다.
 # 기술마다 쓴 프로젝트는 projects.yaml의 stack에서 자동으로 찾는다(이름 또는 alias가 같으면 연결).
 #
 #   name   표시 이름
 #   cat    분류 id (아래 categories)
-#   icon   assets/icons/<icon>.svg (Simple Icons). 공식 로고가 없으면 비워 두고 글자 배지로 표시한다.
+#   icon   assets/icons/<icon>.svg. 브랜드 로고는 Simple Icons, 공식 로고가 없으면 g-*.svg 일반 아이콘(Lucide)
+#   badge_logo  local 이면 README 배지 로고를 shields.io 내장 아이콘 대신 이 SVG(흰색)로 넣는다
 #   color  README 배지 바탕색 (브랜드 색. 검정 계열 로고는 어두운 테마에서 안 보여 회색 바탕)
 #   main   README 배지·PDF에 넣을 대표 기술이면 true (웹 기술 구역은 hide가 아닌 것을 모두 같은 모양으로 보인다)
 #   alias  projects.yaml stack에서 같은 기술로 볼 이름
@@ -15,36 +16,35 @@
 # BATANG 최종 발표 1–46쪽, BILLAGE 최종 발표, 이력서·자기소개서.
 
 categories:
-  - {id: lang, name: 언어}
-  - {id: data, name: 데이터 분석·머신러닝}
-  - {id: llm, name: LLM·생성형 AI}
-  - {id: be, name: 백엔드·데이터베이스}
-  - {id: fe, name: 프론트엔드}
-  - {id: mobile, name: 모바일}
-  - {id: ops, name: 배포·협업}
-  - {id: ai, name: AI 코딩 도구}
+  # group: skill = 기술(먼저, 크게), tool = 개발 도구(따로 묶어 뒤에)
+  - {id: lang, name: 언어, group: skill}
+  - {id: data, name: 데이터 분석·머신러닝, group: skill}
+  - {id: llm, name: 생성형 AI, group: skill}
+  - {id: be, name: 백엔드·데이터베이스, group: skill}
+  - {id: fe, name: 웹·앱, group: skill}
+  - {id: ops, name: 협업·배포, group: tool}
+  - {id: ai, name: AI 코딩 도구, group: tool}
 
 tech:
   # 언어
   - {name: Python, cat: lang, icon: python, color: 3776AB, main: true}
+  - {name: SQL, cat: lang, icon: g-database, color: 336791, main: true, badge_logo: local, note: "SQLD, 프로그래머스 SQL 57문제"}
   - {name: TypeScript, cat: lang, icon: typescript, color: 3178C6, main: true}
   - {name: JavaScript, cat: lang, icon: javascript, color: F7DF1E, main: true}
-  - {name: SQL, cat: lang, icon: "", color: 4479A1, main: true, note: "SQLD, 프로그래머스 SQL 57문제"}
   - {name: Kotlin, cat: lang, icon: kotlin, color: 7F52FF, main: true}
-  - {name: C++ (기초 문법), cat: lang, icon: cplusplus, color: 00599C, main: false}
 
   # 데이터 분석·머신러닝
   - {name: pandas, cat: data, icon: pandas, color: 150458, main: true}
+  - {name: NumPy, cat: data, icon: numpy, color: 013243, main: true}
   - {name: scikit-learn, cat: data, icon: scikitlearn, color: F7931E, main: true}
-  - {name: LightGBM, cat: data, icon: "", color: 2E7D32, main: true}
+  - {name: LightGBM, cat: data, icon: g-tree, color: 2E7D32, main: true, badge_logo: local}
   - {name: GeoPandas, cat: data, icon: geopandas, color: 139C5A, main: true}
-  - {name: NumPy, cat: data, icon: numpy, color: 013243, main: false}
   - {name: Shapely, cat: data, icon: "", color: 5A6270, main: false, hide: true}
   - {name: matplotlib, cat: data, icon: "", color: 11557C, main: false, hide: true}
   - {name: 공공데이터 API, cat: data, icon: "", color: 5A6270, main: false, hide: true}
 
   # LLM·생성형 AI
-  - {name: LLM API, cat: llm, icon: "", color: 5A6270, main: true, alias: [OpenAI API, Claude API]}
+  - {name: LLM API, cat: llm, icon: g-bot, color: 6E56CF, main: true, badge_logo: local, alias: [OpenAI API, Claude API]}
   - {name: Pydantic, cat: llm, icon: pydantic, color: E92063, main: true}
   - {name: instructor, cat: llm, icon: "", color: 5A6270, main: false, hide: true}
   - {name: 이미지 생성 AI, cat: llm, icon: "", color: 5A6270, main: false, hide: true}
@@ -52,12 +52,12 @@ tech:
   # 백엔드·데이터베이스
   - {name: FastAPI, cat: be, icon: fastapi, color: "009688", main: true}
   - {name: Django, cat: be, icon: django, color: 0C4B33, main: true}
-  - {name: SQLite, cat: be, icon: sqlite, color: 003B57, main: true, note: "Django 프로젝트"}
   - {name: MySQL, cat: be, icon: mysql, color: 4479A1, main: true, note: "iM Digital Banker Academy 과정"}
+  - {name: SQLite, cat: be, icon: sqlite, color: 003B57, main: true, note: "Django 프로젝트"}
   - {name: Upstash Redis, cat: be, icon: upstash, color: 00A37A, main: false}
   - {name: skyfield, cat: be, icon: "", color: 5A6270, main: false, hide: true}
 
-  # 프론트엔드
+  # 웹·앱
   - {name: React, cat: fe, icon: react, color: 20232A, main: true, alias: [React 18, React 19], logo_color: 61DAFB}
   - {name: Next.js, cat: fe, icon: nextdotjs, color: 333333, main: true}
   - {name: Vue.js, cat: fe, icon: vuedotjs, color: 4FC08D, main: true}
@@ -71,20 +71,18 @@ tech:
   - {name: Kakao Map API, cat: fe, icon: "", color: 5A6270, main: false, hide: true}
   - {name: SGIS API, cat: fe, icon: "", color: 5A6270, main: false, hide: true}
 
-  # 모바일
-  - {name: Android, cat: mobile, icon: android, color: 2E7D32, main: true}
-  - {name: Flutter (기초), cat: mobile, icon: flutter, color: 02569B, main: false, note: "써 봤으나 완성하지 않음"}
-  - {name: Android Keystore, cat: mobile, icon: "", color: 5A6270, main: false, hide: true}
-  - {name: BiometricPrompt, cat: mobile, icon: "", color: 5A6270, main: false, hide: true}
+  - {name: Android, cat: fe, icon: android, color: 2E7D32, main: true}
+  - {name: Android Keystore, cat: fe, icon: "", color: 5A6270, main: false, hide: true}
+  - {name: BiometricPrompt, cat: fe, icon: "", color: 5A6270, main: false, hide: true}
 
-  # 배포·협업
-  - {name: Vercel, cat: ops, icon: vercel, color: 333333, main: true}
+  # 협업·배포
   - {name: Git, cat: ops, icon: git, color: F03C2E, main: true, note: "모든 개인 프로젝트의 버전 관리"}
   - {name: GitHub, cat: ops, icon: github, color: 333333, main: true, note: "공개 저장소와 프로필 README 관리"}
   - {name: GitLab, cat: ops, icon: gitlab, color: FC6D26, main: true, note: "SSAFY 프로젝트 전체"}
   - {name: Jira, cat: ops, icon: jira, color: 0052CC, main: true}
+  - {name: Vercel, cat: ops, icon: vercel, color: 333333, main: true}
 
   # AI 코딩 도구 (본인이 써 본 도구. 프로젝트 stack과 별개로 이름과 로고만 보인다)
   - {name: Claude Code, cat: ai, icon: claudecode, color: D97757, main: true}
-  - {name: OpenAI Codex, cat: ai, icon: "", color: 333333, main: true, alias: [Codex]}
-  - {name: Google Antigravity (Gemini), cat: ai, icon: googlegemini, color: 8E75B2, main: true}
+  - {name: OpenAI Codex, cat: ai, icon: openai, color: 333333, main: true, badge_logo: local, alias: [Codex]}
+  - {name: Google Antigravity, cat: ai, icon: google, color: 4285F4, main: true}

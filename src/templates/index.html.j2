@@ -107,10 +107,11 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 id="skills-title">기술</h2>
-      <p class="sec-sub">프로젝트에서 직접 쓴 기술과 개발에 쓰는 도구입니다.</p>
     </div>
-    <div class="stack reveal">
-      {% for c in site.tech_cats if c["items"] %}
+    {% for grp, label in [("skill", None), ("tool", "개발 도구")] %}
+    {% if label %}<p class="sgroup reveal">{{ label }}</p>{% endif %}
+    <div class="stack{% if grp == 'tool' %} tools{% endif %} reveal">
+      {% for c in site.tech_cats if c["items"] and c.group == grp %}
       <div class="srow">
         <h3>{{ c.name }}</h3>
         <ul>
@@ -119,7 +120,8 @@
       </div>
       {% endfor %}
     </div>
-    <p class="tcredit">로고: <a href="https://simpleicons.org">Simple Icons</a>(CC0). Android·Git 로고는 CC BY 3.0, JavaScript 로고는 MIT, Vue.js 로고는 CC BY-NC-SA 4.0. 상표는 각 소유자의 것입니다. 공식 로고가 없는 기술은 이름만 적었습니다.</p>
+    {% endfor %}
+    <p class="tcredit">로고 출처: <a href="https://simpleicons.org">Simple Icons</a>(CC0), 일반 아이콘 <a href="https://lucide.dev">Lucide</a>(ISC). Android·Git 로고 CC BY 3.0, JavaScript 로고 MIT, Vue.js 로고 CC BY-NC-SA 4.0. 상표는 각 소유자의 것입니다.</p>
   </div>
 </section>
 
@@ -184,7 +186,7 @@
       <h2 id="act-title">활동</h2>
     </div>
     <div class="acts">
-      {% for a in site.activities %}
+      {% for a in site.acts_main %}
       <article class="act a-{{ a.id }}{% if not a.photo and not draft %} nophoto{% endif %} reveal">
         {% if a.photo %}
         <figure class="photo{% if a.photo_fit == 'contain' %} contain{% endif %}"><a class="zoom" href="{{ root }}{{ a.photo }}" data-cap="{{ a.title }}{% if a.photo_cap %} · {{ a.photo_cap }}{% endif %}">{{ img(a.photo, a.title ~ " 사진") }}</a></figure>
@@ -192,14 +194,22 @@
         <div class="photo slot">사진 자리 · {{ a.photo_slot }}</div>
         {% endif %}
         <div class="act-body">
-          {% if a.when %}<p class="when">{{ a.when }}</p>{% endif %}
+          {% if a.when or a.org %}<p class="when">{{ a.when or "" }}{% if a.when and a.org %} · {% endif %}{{ a.org or "" }}</p>{% endif %}
           <h3>{{ a.title }}</h3>
-          <p>{{ a.body }}</p>
+          {% if a.body %}<p>{{ a.body }}</p>{% endif %}
+          {% if a.photo and a.photo_cap %}<p class="pcap">사진: {{ a.photo_cap }}</p>{% endif %}
           {% if a.link %}<p class="src"><a href="{{ a.link }}">{{ a.link_label }}</a>{% if a.link2 %} · <a href="{{ a.link2 }}">{{ a.link2_label }}</a>{% endif %}</p>{% endif %}
           {% if a.press %}{{ press_cards(a.press) }}{% endif %}
         </div>
       </article>
       {% endfor %}
+      {% if site.acts_snap %}
+      <ul class="snaps reveal" aria-label="사진 기록">
+        {% for a in site.acts_snap %}
+        <li><figure><a class="zoom" href="{{ root }}{{ a.photo }}" data-cap="{{ a.title }} · {{ a.photo_cap }}">{{ img(a.photo, a.title ~ " " ~ a.photo_cap) }}</a><figcaption><b>{{ a.title }}</b>{{ a.photo_cap }}</figcaption></figure></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
     </div>
   </div>
 </section>
